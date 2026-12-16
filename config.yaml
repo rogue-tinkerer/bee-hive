@@ -5,13 +5,19 @@ profile_keywords:
     - aeronautical
     - mechanical engineering
     - materials science
+    - metallurgy
+    - carbon
+    - composites
     - optics
     - photonics
+    - laser
+    - metamaterials
     - fluid dynamics
     - porous media
+    - microfluidics
     - space engineering
     - cubesat
-    - composites
+    - satellite
     - thermal protection
     - ablation
     - propulsion
@@ -24,6 +30,7 @@ profile_keywords:
     - fellowship
     - scholarship
     - research intern
+    - studentship
     - fully funded
   exclude:
     - postdoctoral
@@ -33,22 +40,37 @@ profile_keywords:
     - senior lecturer
     - head of department
     - tenure track
+    - undergraduate only
+    - high school
 
-# High-signal RSS feeds and listing pages to scour daily
 sources:
-  - name: "EURAXESS (PhD & Early-Stage Research - Engineering)"
+  # --- GLOBAL & WEB-WIDE RSS SCOUTS ---
+  - name: "Google News Scout (Aerospace, Materials & Optics Fellowships)"
     type: "rss"
-    url: "https://euraxess.ec.europa.eu/jobs/search/rss?f%5B0%5D=job_research_profile%3A104&f%5B1%5D=job_research_field%3A371"
+    url: "https://news.google.com/rss/search?q=(%22fully+funded%22+OR+fellowship+OR+scholarship)+(%22materials+science%22+OR+aerospace+OR+photonics+OR+optics)+(PhD+OR+MSc+OR+graduate)&hl=en-US&gl=US&ceid=US:en"
+    track: "Global"
+    default_degree: "MSc / Direct PhD"
+    checklist_template: "eu_ms_phd"
+
+  - name: "Google News Scout (IMPRS / EPFL / ETH / KAUST / SINGA Calls)"
+    type: "rss"
+    url: "https://news.google.com/rss/search?q=(IMPRS+OR+EPFL+OR+%22ETH+Zurich%22+OR+KAUST+OR+SINGA+OR+%22Erasmus+Mundus%22)+(fellowship+OR+PhD+OR+scholarship+OR+application)&hl=en-US&gl=US&ceid=US:en"
     track: "Europe"
     default_degree: "Direct PhD / Fellowship"
     checklist_template: "eu_ms_phd"
 
-  - name: "AcademicPositions (Engineering & Materials PhD/MSc)"
-    type: "html"
-    url: "https://academicpositions.com/find-jobs/phd/engineering"
-    link_selector: "a[href*='/ad/']"
-    track: "Europe"
-    default_degree: "Direct PhD"
+  - name: "Scholars4Dev (International Fully Funded MSc/PhD)"
+    type: "rss"
+    url: "https://www.scholars4dev.com/feed/"
+    track: "Global"
+    default_degree: "MSc / PhD"
+    checklist_template: "eu_ms_phd"
+
+  - name: "OpportunityDesk (Global Fellowships & Research Internships)"
+    type: "rss"
+    url: "https://opportunitydesk.org/feed/"
+    track: "Global"
+    default_degree: "Fellowship / MSc"
     checklist_template: "eu_ms_phd"
 
   - name: "OpportunitiesCircle (Fully Funded Scholarships & Fellowships)"
@@ -65,6 +87,63 @@ sources:
     default_degree: "MSc / PhD"
     checklist_template: "us_grad"
 
+  # --- EUROPE & UK FIELD-SPECIFIC PORTALS ---
+  - name: "EURAXESS (PhD & Early-Stage Research - Engineering)"
+    type: "rss"
+    url: "https://euraxess.ec.europa.eu/jobs/search/rss?f%5B0%5D=job_research_profile%3A104&f%5B1%5D=job_research_field%3A371"
+    track: "Europe"
+    default_degree: "Direct PhD / Fellowship"
+    checklist_template: "eu_ms_phd"
+
+  - name: "AcademicPositions (Engineering PhD)"
+    type: "html"
+    url: "https://academicpositions.com/find-jobs/phd/engineering"
+    link_selector: "a[href*='/ad/']"
+    track: "Europe"
+    default_degree: "Direct PhD"
+    checklist_template: "eu_ms_phd"
+
+  - name: "AcademicPositions (Physics & Optics PhD)"
+    type: "html"
+    url: "https://academicpositions.com/find-jobs/phd/physics"
+    link_selector: "a[href*='/ad/']"
+    track: "Europe"
+    default_degree: "Direct PhD"
+    checklist_template: "eu_ms_phd"
+
+  - name: "AcademicPositions (Materials Science PhD)"
+    type: "html"
+    url: "https://academicpositions.com/find-jobs/phd/materials-science"
+    link_selector: "a[href*='/ad/']"
+    track: "Europe"
+    default_degree: "Direct PhD"
+    checklist_template: "eu_ms_phd"
+
+  - name: "FindAPhD (Materials Science Projects)"
+    type: "html"
+    url: "https://www.findaphd.com/phds/materials-science/?10M7M0"
+    link_selector: "a[href*='/phds/project/']"
+    track: "Europe"
+    default_degree: "Direct PhD"
+    checklist_template: "eu_ms_phd"
+
+  - name: "FindAPhD (Aerospace Engineering Projects)"
+    type: "html"
+    url: "https://www.findaphd.com/phds/eu-students/?01g0&Keywords=aerospace+engineering"
+    link_selector: "a[href*='/phds/project/']"
+    track: "Europe"
+    default_degree: "Direct PhD"
+    checklist_template: "eu_ms_phd"
+
+  - name: "DAAD Scholarship Database"
+    type: "html"
+    url: "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/"
+    link_selector: "a[href*='detail']"
+    track: "Europe"
+    default_degree: "MSc / PhD"
+    checklist_template: "eu_ms_phd"
+
+  # --- BANGLADESH / LOCAL FELLOWSHIPS ---
   - name: "UGC Bangladesh (International Scholarships & Notices)"
     type: "html"
     url: "https://ugc.gov.bd/site/view/notices"
@@ -88,14 +167,6 @@ sources:
     track: "Bangladesh / Local"
     default_degree: "Research Fellowship"
     checklist_template: "local_fellowship"
-
-  - name: "DAAD Scholarship Database (RSS/News)"
-    type: "html"
-    url: "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/"
-    link_selector: "a[href*='detail']"
-    track: "Europe"
-    default_degree: "MSc / PhD"
-    checklist_template: "eu_ms_phd"
 
 scoring:
   min_score_to_save: 2
