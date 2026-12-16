@@ -1,0 +1,102 @@
+# Configuration for the Post-BSc Grad School & Fellowship Scouring Pipeline
+profile_keywords:
+  include:
+    - aerospace
+    - aeronautical
+    - mechanical engineering
+    - materials science
+    - optics
+    - photonics
+    - fluid dynamics
+    - porous media
+    - space engineering
+    - cubesat
+    - composites
+    - thermal protection
+    - ablation
+    - propulsion
+    - aerodynamics
+    - robotics
+    - embedded systems
+    - direct phd
+    - master
+    - msc
+    - fellowship
+    - scholarship
+    - research intern
+    - fully funded
+  exclude:
+    - postdoctoral
+    - postdoc
+    - assistant professor
+    - associate professor
+    - senior lecturer
+    - head of department
+    - tenure track
+
+# High-signal RSS feeds and listing pages to scour daily
+sources:
+  - name: "EURAXESS (PhD & Early-Stage Research - Engineering)"
+    type: "rss"
+    url: "https://euraxess.ec.europa.eu/jobs/search/rss?f%5B0%5D=job_research_profile%3A104&f%5B1%5D=job_research_field%3A371"
+    track: "Europe"
+    default_degree: "Direct PhD / Fellowship"
+    checklist_template: "eu_ms_phd"
+
+  - name: "AcademicPositions (Engineering & Materials PhD/MSc)"
+    type: "html"
+    url: "https://academicpositions.com/find-jobs/phd/engineering"
+    link_selector: "a[href*='/ad/']"
+    track: "Europe"
+    default_degree: "Direct PhD"
+    checklist_template: "eu_ms_phd"
+
+  - name: "OpportunitiesCircle (Fully Funded Scholarships & Fellowships)"
+    type: "rss"
+    url: "https://www.opportunitiescircle.com/feed/"
+    track: "Global"
+    default_degree: "MSc / Fellowship"
+    checklist_template: "eu_ms_phd"
+
+  - name: "ScholarshipPositions (Engineering & Science)"
+    type: "rss"
+    url: "https://scholarship-positions.com/feed/"
+    track: "Global"
+    default_degree: "MSc / PhD"
+    checklist_template: "us_grad"
+
+  - name: "UGC Bangladesh (International Scholarships & Notices)"
+    type: "html"
+    url: "https://ugc.gov.bd/site/view/notices"
+    link_selector: "a[href*='notice'], a[href*='scholarship'], a[href*='fellowship']"
+    track: "Bangladesh / Local"
+    default_degree: "Fellowship / Scholarship"
+    checklist_template: "local_fellowship"
+
+  - name: "Ministry of Science and Technology (MOST) Bangladesh"
+    type: "html"
+    url: "https://most.gov.bd/site/view/notices"
+    link_selector: "a[href*='notice'], a[href*='fellowship'], a[href*='nst']"
+    track: "Bangladesh / Local"
+    default_degree: "Research Fellowship"
+    checklist_template: "local_fellowship"
+
+  - name: "SPARRSO Bangladesh Notices"
+    type: "html"
+    url: "https://sparrso.gov.bd/site/view/notices"
+    link_selector: "a[href*='notice'], a[href*='fellowship'], a[href*='research']"
+    track: "Bangladesh / Local"
+    default_degree: "Research Fellowship"
+    checklist_template: "local_fellowship"
+
+  - name: "DAAD Scholarship Database (RSS/News)"
+    type: "html"
+    url: "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/"
+    link_selector: "a[href*='detail']"
+    track: "Europe"
+    default_degree: "MSc / PhD"
+    checklist_template: "eu_ms_phd"
+
+scoring:
+  min_score_to_save: 2
+  max_items_per_source: 25

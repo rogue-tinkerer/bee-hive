@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Grad School & Fellowship Pipeline</title>
+<style>
+  :root {
+    --bg: #0b1120;
+    --surface: #111827;
+    --surface-2: #1e293b;
+    --border: #273449;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-2: #818cf8;
+    --green: #22c55e;
+    --amber: #f59e0b;
+    --red: #ef4444;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  button, input, select, textarea {
+    font-family: inherit;
+    color: var(--text);
+  }
+  header {
+    background: rgba(17, 24, 39, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    padding: 14px 20px;
+  }
+  .header-inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand-icon {
+    width: 38px; height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    display: grid; place-items: center;
+    font-weight: 800; font-size: 18px; color: #0b1120;
+  }
+  .brand h1 { font-size: 1.1rem; font-weight: 700; }
+  .brand small { color: var(--muted); font-size: 0.78rem; display: block; }
+  .header-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .btn {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    padding: 8px 13px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn:hover { border-color: var(--accent); background: #26354d; }
+  .btn-primary {
+    background: linear-gradient(135deg, #0284c7, #4f46e5);
+    border-color: transparent;
+  }
+  .btn-primary:hover { filter: brightness(1.1); }
+  .btn-sm { padding: 5px 9px; font-size: 0.76rem; }
+  .btn-danger { border-color: rgba(239,68,68,0.4); color: #fca5a5; }
+  .btn-danger:hover { background: rgba(239,68,68,0.18); border-color: var(--red); }
+
+  main {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .kpi {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+  }
+  .kpi-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .kpi-val { font-size: 1.55rem; font-weight: 800; margin-top: 4px; }
+  .kpi-sub { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+
+  .tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 18px;
+    padding-bottom: 8px;
+  }
+  .tab {
+    background: transparent;
+    border: 1px solid transparent;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .tab:hover { color: var(--text); background: var(--surface); }
+  .tab.active {
+    color: var(--text);
+    background: var(--surface-2);
+    border-color: var(--accent);
+  }
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+    align-items: center;
+  }
+  .input, select, textarea {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 11px;
+    font-size: 0.86rem;
+    outline: none;
+  }
+  .input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+  .search-input { flex: 1; min-width: 210px; }
+
+  /* Kanban */
+  .kanban {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(250px, 1fr));
+    gap: 12px;
+    overflow-x: auto;
+    padding-bottom: 12px;
+  }
+  .col {
+    background: rgba(17, 24, 39, 0.75);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px;
+    min-height: 420px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .col-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.84rem;
+    font-weight: 700;
+  }
+  .count-pill {
+    background: var(--surface-2);
+    color: var(--muted);
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+  }
+  .card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: border-color 0.15s;
+  }
+  .card:hover { border-color: #475569; }
+  .card-title { font-size: 0.9rem; font-weight: 700; line-height: 1.3; }
+  .card-meta { font-size: 0.77rem; color: var(--muted); }
+  .badges { display: flex; flex-wrap: wrap; gap: 5px; }
+  .badge {
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.15);
+    color: #cbd5e1;
+  }
+  .badge-urgent { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+  .badge-soon { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
+  .badge-ok { background: rgba(34, 197, 94, 0.2); color: #86efac; }
+  .badge-info { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; }
+  .badge-warn { background: rgba(245, 158, 11, 0.18); color: #fde68a; }
+
+  .progress-wrap { margin-top: 2px; }
+  .progress-label { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--muted); margin-bottom: 3px; }
+  .progress-bar { height: 6px; background: #0f172a; border-radius: 999px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--green)); transition: width 0.2s; }
+
+  .card-footer {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 4px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .stage-select {
+    font-size: 0.74rem;
+    padding: 4px 6px;
+    background: #0f172a;
+    max-width: 125px;
+  }
+
+  /* Tables & Grids */
+  .table-wrap {
+    overflow-x: auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+  th { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; background: rgba(30,41,59,0.5); }
+  tr:last-child td { border-bottom: none; }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 16px;
+  }
+  @media (max-width: 900px) {
+    .two-col { grid-template-columns: 1fr; }
+  }
+  .box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+  }
+  .box h3 { font-size: 0.98rem; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+
+  .check-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 10px;
+    border-radius: 8px;
+    background: var(--surface-2);
+    margin-bottom: 8px;
+  }
+  .check-item input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--green); cursor: pointer; }
+  .check-item.done span { text-decoration: line-through; color: var(--muted); }
+  .check-item span { flex: 1; font-size: 0.87rem; }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+  }
+  .field label { display: block; font-size: 0.76rem; color: var(--muted); margin-bottom: 4px; }
+  .field input, .field select, .field textarea { width: 100%; }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0;
+    background: rgba(0, 0, 0, 0.72);
+    display: none;
+    place-items: center;
+    z-index: 100;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: grid; }
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    width: 100%;
+    max-width: 560px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 20px;
+  }
+  .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .empty { text-align: center; padding: 28px 12px; color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-icon">GP</div>
+      <div>
+        <h1>Grad School &amp; Fellowship Pipeline</h1>
+        <small id="lastRunBanner">Loading scout metadata...</small>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-primary" onclick="openAddProgramModal()">+ Add Program</button>
+      <button class="btn" onclick="exportBackup()">Export Backup</button>
+      <label class="btn" style="cursor:pointer;">
+        Import Backup
+        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importBackup(event)" />
+      </label>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="kpi-grid" id="kpiGrid"></section>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="pipeline" onclick="switchTab('pipeline')">1. Opportunities &amp; Kanban</button>
+    <button class="tab" data-tab="checklists" onclick="switchTab('checklists')">2. Program Checklists &amp; LORs</button>
+    <button class="tab" data-tab="vault" onclick="switchTab('vault')">3. Master Document Vault</button>
+    <button class="tab" data-tab="crm" onclick="switchTab('crm')">4. Professor / Lab CRM</button>
+    <button class="tab" data-tab="profile" onclick="switchTab('profile')">5. My Profile &amp; Scout Status</button>
+  </nav>
+
+  <!-- TAB 1: PIPELINE -->
+  <section id="tab-pipeline" class="panel active">
+    <div class="toolbar">
+      <input type="text" id="searchInput" class="input search-input" placeholder="Search title, university, country, tags (e.g. optics, aerospace, funded)..." oninput="renderPipeline()" />
+      <select id="trackFilter" onchange="renderPipeline()">
+        <option value="ALL">All Regions / Tracks</option>
+        <option value="Europe">Europe</option>
+        <option value="Asia / Middle East">Asia / Middle East</option>
+        <option value="North America">North America</option>
+        <option value="Bangladesh / Local">Bangladesh / Local</option>
+        <option value="Global">Global</option>
+      </select>
+      <select id="degreeFilter" onchange="renderPipeline()">
+        <option value="ALL">All Degrees</option>
+        <option value="Direct PhD">Direct PhD</option>
+        <option value="MSc">MSc</option>
+        <option value="Fellowship">Research Fellowship</option>
+      </select>
+      <button class="btn" id="viewToggleBtn" onclick="toggleViewMode()">Switch to List View</button>
+    </div>
+    <div id="pipelineContainer"></div>
+  </section>
+
+  <!-- TAB 2: CHECKLISTS -->
+  <section id="tab-checklists" class="panel">
+    <div class="toolbar">
+      <label style="font-size:0.84rem;color:var(--muted);">Select Program:</label>
+      <select id="checklistProgramSelect" style="min-width:300px;flex:1;" onchange="renderChecklistTab()"></select>
+      <button class="btn btn-sm" onclick="resetProgramChecklist()">Reset to Template</button>
+    </div>
+    <div id="checklistWorkspace"></div>
+  </section>
+
+  <!-- TAB 3: MASTER VAULT -->
+  <section id="tab-vault" class="panel">
+    <div class="toolbar" style="justify-content:space-between;">
+      <p style="font-size:0.86rem;color:var(--muted);">Core reusable documents shared across all grad school and fellowship applications.</p>
+      <button class="btn btn-primary btn-sm" onclick="addMasterDoc()">+ Add Document</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Document</th>
+            <th>Status</th>
+            <th>Expiry Date</th>
+            <th>Drive Link / Notes</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="vaultBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TAB 4: PROFESSOR CRM -->
+  <section id="tab-crm" class="panel">
+    <div class="box" style="margin-bottom:16px;">
+      <h3>Add Prospective Supervisor / Lab</h3>
+      <div class="form-grid">
+        <div class="field"><label>Professor Name</label><input id="crmName" class="input" placeholder="Prof. Jane Doe" /></div>
+        <div class="field"><label>University / Institute</label><input id="crmUni" class="input" placeholder="EPFL / Max Planck / MIT" /></div>
+        <div class="field"><label>Lab / Research Focus</label><input id="crmLab" class="input" placeholder="Porous Media / Photonics" /></div>
+        <div class="field"><label>Email</label><input id="crmEmail" class="input" placeholder="j.doe@uni.edu" /></div>
+        <div class="field">
+          <label>Status</label>
+          <select id="crmStatus">
+            <option>To Contact</option>
+            <option>Emailed</option>
+            <option>Follow-up Due</option>
+            <option>Replied</option>
+            <option>Meeting Scheduled</option>
+            <option>Declined</option>
+          </select>
+        </div>
+        <div class="field"><label>Notes</label><input id="crmNotes" class="input" placeholder="Read 2026 paper on..." /></div>
+      </div>
+      <div style="margin-top:12px;">
+        <button class="btn btn-primary btn-sm" onclick="addProfessor()">+ Add to CRM</button>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Professor &amp; Lab</th>
+            <th>University</th>
+            <th>Status</th>
+            <th>Last Contact</th>
+            <th>Notes</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="crmBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TAB 5: PROFILE & SCOUT -->
+  <section id="tab-profile" class="panel">
+    <div class="two-col">
+      <div class="box">
+        <h3>My Academic Profile (Powers Eligibility Badges)</h3>
+        <div class="form-grid">
+          <div class="field"><label>CGPA (out of 4.00)</label><input id="profCgpa" type="number" step="0.01" class="input" /></div>
+          <div class="field"><label>IELTS Overall (or 0 if not taken)</label><input id="profIelts" type="number" step="0.5" class="input" /></div>
+          <div class="field"><label>GRE Total (or 0 if not taken)</label><input id="profGre" type="number" class="input" /></div>
+          <div class="field"><label>Expected BSc Completion</label><input id="profGrad" type="month" class="input" /></div>
+          <div class="field">
+            <label>Medium of Instruction (MOI) Letter</label>
+            <select id="profMoi">
+              <option value="true">Available</option>
+              <option value="false">Not Yet</option>
+            </select>
+          </div>
+          <div class="field"><label>Publications / Manuscripts</label><input id="profPubs" type="number" class="input" /></div>
+        </div>
+        <div style="margin-top:14px;">
+          <button class="btn btn-primary" onclick="saveProfile()">Save Profile &amp; Recalculate Eligibility</button>
+        </div>
+      </div>
+      <div class="box">
+        <h3>Automated Scouring Engine Status</h3>
+        <div id="scoutStatusBox" style="font-size:0.85rem;color:var(--muted);"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ADD PROGRAM MODAL -->
+<div class="modal-backdrop" id="addModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Add Custom Program / Fellowship</h3>
+      <button class="btn btn-sm" onclick="closeAddProgramModal()">Close</button>
+    </div>
+    <div class="form-grid">
+      <div class="field" style="grid-column:1/-1;"><label>Program Title *</label><input id="mTitle" class="input" placeholder="e.g. ETH Zurich Excellence Scholarship" /></div>
+      <div class="field"><label>Institution *</label><input id="mInst" class="input" placeholder="ETH Zurich" /></div>
+      <div class="field"><label>Country</label><input id="mCountry" class="input" placeholder="Switzerland" /></div>
+      <div class="field">
+        <label>Track / Region</label>
+        <select id="mTrack">
+          <option>Europe</option>
+          <option>Asia / Middle East</option>
+          <option>North America</option>
+          <option>Bangladesh / Local</option>
+          <option>Global</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Degree Type</label>
+        <select id="mDegree">
+          <option>MSc</option>
+          <option>Direct PhD</option>
+          <option>Research Fellowship</option>
+          <option>Direct PhD / MSc</option>
+        </select>
+      </div>
+      <div class="field"><label>Deadline (YYYY-MM-DD or Rolling)</label><input id="mDeadline" type="date" class="input" /></div>
+      <div class="field"><label>Funding</label><input id="mFunding" class="input" placeholder="Fully Funded" /></div>
+      <div class="field">
+        <label>Checklist Template</label>
+        <select id="mTemplate">
+          <option value="eu_ms_phd">European MS / PhD</option>
+          <option value="us_grad">US / Canada Grad School</option>
+          <option value="asia_fellowship">Asia / Middle East Fellowship</option>
+          <option value="local_fellowship">Bangladesh / Local Fellowship</option>
+        </select>
+      </div>
+      <div class="field"><label>Min CGPA (optional)</label><input id="mCgpa" type="number" step="0.05" class="input" placeholder="3.5" /></div>
+      <div class="field" style="grid-column:1/-1;"><label>Portal URL</label><input id="mUrl" class="input" placeholder="https://..." /></div>
+      <div class="field" style="grid-column:1/-1;"><label>Tags (comma-separated)</label><input id="mTags" class="input" placeholder="aerospace, materials, optics" /></div>
+    </div>
+    <div style="margin-top:16px;display:flex;justify-content:flex-end;gap:8px;">
+      <button class="btn" onclick="closeAddProgramModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="saveNewProgram()">Add Program</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const EMBEDDED_SEED = [{"id": "curated-imprs-light-to-life", "title": "IMPRS Physics of Light / From Light to Life (Direct-Entry PhD / Integrated MSc-PhD)", "institution": "Max Planck Institute for the Science of Light (MPL)", "country": "Germany", "track": "Europe", "degree_type": "Direct PhD / Integrated MSc-PhD", "funding": "Fully Funded (TV\u00f6D / Stipend)", "deadline": "2027-01-31", "url": "https://mpl.mpg.de/study-work-or-visit/imprs-physics-of-light/", "tags": ["optics", "photonics", "physics", "direct phd", "fully funded"], "requirements": {"min_cgpa": 3.5, "english": "IELTS 6.5 / TOEFL 90 (or MOI)", "gre": "Not Required", "moi_accepted": true}, "checklist_template": "eu_ms_phd", "source": "Curated Core Program", "discovered_at": "2026-12-16", "summary": "Direct-entry MSc-to-PhD and PhD track in optics, photonics, and biophotonics at Max Planck."}, {"id": "curated-epfl-e3", "title": "EPFL Excellence in Engineering (E3) & Master Excellence Fellowships", "institution": "EPFL (\u00c9cole Polytechnique F\u00e9d\u00e9rale de Lausanne)", "country": "Switzerland", "track": "Europe", "degree_type": "Research Fellowship / MSc", "funding": "Fully Funded Stipend + Travel", "deadline": "2027-02-01", "url": "https://www.epfl.ch/education/master/study/master-excellence-fellowships/", "tags": ["aerospace", "materials science", "optics", "engineering", "fellowship"], "requirements": {"min_cgpa": 3.6, "english": "IELTS 7.0 / TOEFL 95", "gre": "Not Required", "moi_accepted": false}, "checklist_template": "eu_ms_phd", "source": "Curated Core Program", "discovered_at": "2026-12-16", "summary": "Competitive engineering research fellowship and Master's excellence funding in Lausanne."}, {"id": "curated-erasmus-mundus", "title": "Erasmus Mundus Joint Masters (SpaceMaster / AMASE Materials / Europhotonics)", "institution": "European Commission Consortium", "country": "EU (Multi-Country)", "track": "Europe", "degree_type": "MSc", "funding": "Fully Funded (\u20ac1,400/mo + Tuition)", "deadline": "2027-01-15", "url": "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en", "tags": ["space engineering", "materials science", "photonics", "aerospace", "fully funded"], "requirements": {"min_cgpa": 3.3, "english": "IELTS 6.5 / TOEFL 90", "gre": "Not Required", "moi_accepted": false}, "checklist_template": "eu_ms_phd", "source": "Curated Core Program", "discovered_at": "2026-12-16", "summary": "Joint European MSc degrees in Space Science (SpaceMaster), Advanced Materials (AMASE), and Photonics."}, {"id": "curated-kaust-msphd", "title": "KAUST Fellowship (MS / MS-PhD in Mechanical, Aerospace & Materials)", "institution": "King Abdullah University of Science and Technology", "country": "Saudi Arabia", "track": "Asia / Middle East", "degree_type": "Direct PhD / MSc", "funding": "Fully Funded ($20k-$30k/yr + Housing)", "deadline": "2027-01-11", "url": "https://admissions.kaust.edu.sa/", "tags": ["fluid dynamics", "materials science", "porous media", "optics", "fully funded"], "requirements": {"min_cgpa": 3.5, "english": "IELTS 6.5 / TOEFL 79", "gre": "Optional (Recommended)", "moi_accepted": false}, "checklist_template": "asia_fellowship", "source": "Curated Core Program", "discovered_at": "2026-12-16", "summary": "Every admitted student receives the KAUST Fellowship covering full tuition, stipend, housing, and relocation."}, {"id": "curated-nus-singa", "title": "SINGA (Singapore International Graduate Award) - Direct PhD", "institution": "NUS / NTU / A*STAR", "country": "Singapore", "track": "Asia / Middle East", "degree_type": "Direct PhD", "funding": "Fully Funded (S$2,700-3,200/mo + Tuition)", "deadline": "2027-06-01", "url": "https://www.a-star.edu.sg/Scholarships/for-graduate-studies/singapore-international-graduate-award-singa", "tags": ["materials science", "aerospace", "photonics", "direct phd", "fully funded"], "requirements": {"min_cgpa": 3.5, "english": "IELTS 6.5 / TOEFL 85 (Optional at initial stage)", "gre": "Optional", "moi_accepted": true}, "checklist_template": "asia_fellowship", "source": "Curated Core Program", "discovered_at": "2026-12-16", "summary": "Direct-entry PhD right after BSc in Science and Engineering across NUS, NTU, SUTD, and A*STAR labs."}, {"id": "curated-most-nst", "title": "NST Fellowship (National Science & Technology Fellowship)", "institution": "Ministry of Science and Technology (MOST)", "country": "Bangladesh", "track": "Bangladesh / Local", "degree_type": "Research Fellowship / MSc", "funding": "Government Research Stipend", "deadline": "2027-06-30", "url": "https://most.gov.bd/", "tags": ["engineering", "materials science", "fellowship", "bangladesh"], "requirements": {"min_cgpa": 3.0, "english": "Not Required", "gre": "Not Required", "moi_accepted": true}, "checklist_template": "local_fellowship", "source": "Curated Core Program", "discovered_at": "2026-12-16", "summary": "Annual national research fellowship for MSc/MPhil/PhD researchers in engineering and physical sciences."}, {"id": "curated-sparrso-fellowship", "title": "SPARRSO Space & Remote Sensing Research Fellowship", "institution": "Bangladesh Space Research and Remote Sensing Organization", "country": "Bangladesh", "track": "Bangladesh / Local", "degree_type": "Research Fellowship", "funding": "Funded Research Grant", "deadline": "2027-10-15", "url": "https://sparrso.gov.bd/", "tags": ["space engineering", "cubesat", "aerospace", "remote sensing", "fellowship"], "requirements": {"min_cgpa": 3.25, "english": "Not Required", "gre": "Not Required", "moi_accepted": true}, "checklist_template": "local_fellowship", "source": "Curated Core Program", "discovered_at": "2026-12-16", "summary": "Post-BSc research fellowship focused on CubeSat, satellite payload, and space technology development."}, {"id": "curated-daad-research", "title": "DAAD Study Scholarships & Research Grants for Graduates", "institution": "DAAD (German Academic Exchange Service)", "country": "Germany", "track": "Europe", "degree_type": "MSc / Research Fellowship", "funding": "Fully Funded (\u20ac992-\u20ac1,300/mo + Travel)", "deadline": "2027-10-31", "url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/", "tags": ["aerospace", "materials science", "optics", "fully funded"], "requirements": {"min_cgpa": 3.3, "english": "IELTS 6.5 / TOEFL 90", "gre": "Not Required", "moi_accepted": false}, "checklist_template": "eu_ms_phd", "source": "Curated Core Program", "discovered_at": "2026-12-16", "summary": "Flagship German government scholarship for MSc degrees and short/long-term research stays."}];
+
+const STAGES = ["Discovered", "Shortlisted", "Preparing Docs", "Applied", "Interview / Result"];
+
+const CHECKLIST_TEMPLATES = {
+  eu_ms_phd: [
+    "Tailored Academic CV (Europass / LaTeX Research CV)",
+    "Statement of Purpose / Motivation Letter",
+    "Research Proposal / Summary of BSc Thesis",
+    "Official BSc Transcript + Grading Scale Explanation",
+    "Provisional Degree Certificate / Enrollment Letter",
+    "English Proficiency (IELTS/TOEFL or MOI Letter)",
+    "2–3 Academic Letters of Recommendation (LORs)",
+    "Passport Bio-Page Scan",
+    "Portfolio / GitHub / Publications PDF"
+  ],
+  us_grad: [
+    "Statement of Purpose (SOP - Tailored to Target Lab)",
+    "Personal History / Diversity Statement (if requested)",
+    "Academic CV (Publications, Projects, Hardware/CFD)",
+    "Official / Unofficial BSc Transcripts",
+    "Official IELTS / TOEFL Score Report Sent",
+    "GRE General Score Report (if required)",
+    "3 Letters of Recommendation Submitted on Portal",
+    "Application Fee Paid or Fee Waiver Approved"
+  ],
+  asia_fellowship: [
+    "Online Application Form Completed",
+    "Statement of Purpose / Research Interest Statement",
+    "Academic CV with Research & Prototype Highlights",
+    "Official BSc Transcript & Degree / Provisional Certificate",
+    "English Test Report (IELTS/TOEFL) or MOI",
+    "2–3 Referee Recommendations Submitted",
+    "Passport Scan & Digital Photo",
+    "Supervisor Pre-Acceptance / Lab Matching (if applicable)"
+  ],
+  local_fellowship: [
+    "Official Application Form (Online / Printed)",
+    "Research Proposal Aligned with National Priority / Agency",
+    "Attested BSc Transcript & Provisional Certificate",
+    "Attested SSC & HSC Certificates and Marksheets",
+    "Supervisor Consent / Forwarding Letter from Department Head",
+    "National ID (NID) Copy & Passport-Size Photographs",
+    "CV with Technical Projects & Publications",
+    "No-Objection Certificate / Undertaking (if required)"
+  ]
+};
+
+const DEFAULT_MASTER_VAULT = [
+  { id: "v1", name: "Official BSc Transcript (Latest Semester)", status: "In Progress", expiry: "", notes: "Request stamped copy + grading scale" },
+  { id: "v2", name: "Provisional / Final BSc Degree Certificate", status: "Missing", expiry: "", notes: "Collect immediately after final defense" },
+  { id: "v3", name: "SSC & HSC Certificates + Marksheets (Scanned PDF)", status: "Ready", expiry: "", notes: "Required for local fellowships & some EU portals" },
+  { id: "v4", name: "Master Academic CV (LaTeX / PDF)", status: "In Progress", expiry: "", notes: "Include thesis, publications, DBF/hardware leadership" },
+  { id: "v5", name: "Passport (Bio-Page High-Res Scan)", status: "Ready", expiry: "2030-01-01", notes: "Check 6-month validity rule" },
+  { id: "v6", name: "IELTS Academic / TOEFL iBT Score Report", status: "Missing", expiry: "", notes: "Valid for 2 years from test date" },
+  { id: "v7", name: "Medium of Instruction (MOI) Letter", status: "In Progress", expiry: "", notes: "Get on official university letterhead" },
+  { id: "v8", name: "GRE Score Report (if targeting US)", status: "Missing", expiry: "", notes: "Valid for 5 years" },
+  { id: "v9", name: "Digital Passport-Size Photo (White BG)", status: "Ready", expiry: "", notes: "300 DPI JPEG/PNG" },
+  { id: "v10", name: "Research Portfolio / Preprints & Code Links", status: "In Progress", expiry: "", notes: "Compiled PDF + GitHub links" }
+];
+
+const STORAGE_KEY = "grad_fellowship_pipeline_v1";
+
+let allOpportunities = [];
+let lastRunMeta = null;
+let viewMode = "kanban";
+
+let userState = loadState();
+
+function defaultState() {
+  return {
+    stages: { "curated-imprs-light-to-life": "Shortlisted", "curated-epfl-e3": "Shortlisted" },
+    customPrograms: [],
+    checklists: {},
+    lors: {},
+    sopNotes: {},
+    masterVault: JSON.parse(JSON.stringify(DEFAULT_MASTER_VAULT)),
+    crm: [],
+    profile: { cgpa: 3.60, ielts: 0, gre: 0, grad: "2027-02", moi: true, pubs: 1 }
+  };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return defaultState();
+    const parsed = JSON.parse(raw);
+    return Object.assign(defaultState(), parsed);
+  } catch (e) {
+    return defaultState();
+  }
+}
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(userState));
+}
+
+async function init() {
+  try {
+    const res = await fetch("data/opportunities.json?t=" + Date.now());
+    if (res.ok) {
+      allOpportunities = await res.json();
+    } else {
+      allOpportunities = EMBEDDED_SEED;
+    }
+  } catch (e) {
+    allOpportunities = EMBEDDED_SEED;
+  }
+
+  try {
+    const metaRes = await fetch("data/last_run.json?t=" + Date.now());
+    if (metaRes.ok) {
+      lastRunMeta = await metaRes.json();
+    }
+  } catch (e) {
+    lastRunMeta = null;
+  }
+
+  updateHeaderBanner();
+  populateProfileForm();
+  renderAll();
+}
+
+function getMergedPrograms() {
+  const map = new Map();
+  allOpportunities.forEach(p => map.set(p.id, p));
+  userState.customPrograms.forEach(p => map.set(p.id, p));
+  return Array.from(map.values());
+}
+
+function getStage(id) {
+  return userState.stages[id] || "Discovered";
+}
+
+function setStage(id, stage) {
+  userState.stages[id] = stage;
+  saveState();
+  renderAll();
+}
+
+function daysUntil(deadlineStr) {
+  if (!deadlineStr || !/^\d{4}-\d{2}-\d{2}$/.test(deadlineStr)) return null;
+  const now = new Date();
+  now.setHours(0,0,0,0);
+  const d = new Date(deadlineStr + "T00:00:00");
+  return Math.round((d - now) / 86400000);
+}
+
+function getChecklistFor(prog) {
+  if (!userState.checklists[prog.id]) {
+    const tpl = CHECKLIST_TEMPLATES[prog.checklist_template] || CHECKLIST_TEMPLATES.eu_ms_phd;
+    userState.checklists[prog.id] = tpl.map((text, idx) => ({
+      id: "c-" + idx,
+      text,
+      done: false
+    }));
+  }
+  return userState.checklists[prog.id];
+}
+
+function getReadiness(prog) {
+  const list = getChecklistFor(prog);
+  const done = list.filter(x => x.done).length;
+  return { done, total: list.length, pct: list.length ? Math.round((done / list.length) * 100) : 0 };
+}
+
+function evaluateEligibility(prog) {
+  const p = userState.profile;
+  const req = prog.requirements || {};
+  const gaps = [];
+  if (req.min_cgpa && p.cgpa && p.cgpa < req.min_cgpa) {
+    gaps.push(`CGPA ${p.cgpa} < ${req.min_cgpa}`);
+  }
+  const eng = (req.english || "").toLowerCase();
+  if ((eng.includes("ielts") || eng.includes("toefl")) && !req.moi_accepted && (!p.ielts || p.ielts < 6.5)) {
+    gaps.push("Needs IELTS/TOEFL");
+  }
+  if ((req.gre || "").toLowerCase() === "required" && (!p.gre || p.gre < 300)) {
+    gaps.push("Needs GRE");
+  }
+  if (gaps.length === 0) return { label: "Eligible Match", cls: "badge-ok" };
+  return { label: gaps[0], cls: "badge-warn" };
+}
+
+function updateHeaderBanner() {
+  const el = document.getElementById("lastRunBanner");
+  if (lastRunMeta) {
+    el.textContent = `Last Auto-Scour: ${lastRunMeta.last_run_utc} • ${lastRunMeta.total_opportunities} notices tracked`;
+  } else {
+    el.textContent = "Local / Offline Mode • Push to GitHub to enable daily auto-scouring";
+  }
+}
+
+function renderKPIs() {
+  const progs = getMergedPrograms();
+  const active = progs.filter(p => ["Shortlisted", "Preparing Docs"].includes(getStage(p.id))).length;
+  const applied = progs.filter(p => ["Applied", "Interview / Result"].includes(getStage(p.id))).length;
+  const urgent = progs.filter(p => {
+    const d = daysUntil(p.deadline);
+    return d !== null && d >= 0 && d <= 30 && getStage(p.id) !== "Applied";
+  }).length;
+  const vaultReady = userState.masterVault.filter(v => v.status === "Ready").length;
+  const vaultPct = userState.masterVault.length ? Math.round((vaultReady / userState.masterVault.length) * 100) : 0;
+
+  document.getElementById("kpiGrid").innerHTML = `
+    <div class="kpi"><div class="kpi-label">Tracked Notices</div><div class="kpi-val">${progs.length}</div><div class="kpi-sub">Auto-scoured + Curated</div></div>
+    <div class="kpi"><div class="kpi-label">Active Prep</div><div class="kpi-val" style="color:var(--accent)">${active}</div><div class="kpi-sub">Shortlisted &amp; Preparing</div></div>
+    <div class="kpi"><div class="kpi-label">Submitted</div><div class="kpi-val" style="color:var(--green)">${applied}</div><div class="kpi-sub">Applied / Interviews</div></div>
+    <div class="kpi"><div class="kpi-label">Due &le; 30 Days</div><div class="kpi-val" style="color:${urgent ? 'var(--red)' : 'var(--text)'}">${urgent}</div><div class="kpi-sub">Upcoming deadlines</div></div>
+    <div class="kpi"><div class="kpi-label">Master Vault</div><div class="kpi-val">${vaultPct}%</div><div class="kpi-sub">${vaultReady}/${userState.masterVault.length} core docs ready</div></div>
+  `;
+}
+
+function filteredPrograms() {
+  const q = (document.getElementById("searchInput").value || "").toLowerCase();
+  const tr = document.getElementById("trackFilter").value;
+  const deg = document.getElementById("degreeFilter").value;
+  return getMergedPrograms().filter(p => {
+    if (tr !== "ALL" && p.track !== tr) return false;
+    if (deg !== "ALL" && !(p.degree_type || "").toLowerCase().includes(deg.toLowerCase())) return false;
+    if (q) {
+      const blob = `${p.title} ${p.institution} ${p.country} ${(p.tags||[]).join(" ")} ${p.funding}`.toLowerCase();
+      if (!blob.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function deadlineBadge(deadlineStr) {
+  const d = daysUntil(deadlineStr);
+  if (d === null) return `<span class="badge">${deadlineStr || "Check Portal"}</span>`;
+  if (d < 0) return `<span class="badge badge-urgent">Closed (${deadlineStr})</span>`;
+  if (d <= 14) return `<span class="badge badge-urgent">Due in ${d}d (${deadlineStr})</span>`;
+  if (d <= 45) return `<span class="badge badge-soon">Due in ${d}d (${deadlineStr})</span>`;
+  return `<span class="badge badge-ok">${d}d left (${deadlineStr})</span>`;
+}
+
+function renderPipeline() {
+  const progs = filteredPrograms();
+  const container = document.getElementById("pipelineContainer");
+  if (viewMode === "kanban") {
+    let html = `<div class="kanban">`;
+    STAGES.forEach(stage => {
+      const items = progs.filter(p => getStage(p.id) === stage);
+      html += `<div class="col">
+        <div class="col-header"><span>${stage}</span><span class="count-pill">${items.length}</span></div>`;
+      if (!items.length) {
+        html += `<div class="empty">No programs here</div>`;
+      } else {
+        items.forEach(p => {
+          const elig = evaluateEligibility(p);
+          const ready = getReadiness(p);
+          html += `
+            <div class="card">
+              <div class="card-title"><a href="${p.url}" target="_blank" rel="noopener">${escapeHtml(p.title)}</a></div>
+              <div class="card-meta">${escapeHtml(p.institution)} • ${escapeHtml(p.country)}</div>
+              <div class="badges">
+                ${deadlineBadge(p.deadline)}
+                <span class="badge badge-info">${escapeHtml(p.degree_type)}</span>
+                <span class="badge ${elig.cls}">${elig.label}</span>
+              </div>
+              <div class="card-meta" style="color:#cbd5e1;">${escapeHtml(p.funding || "")}</div>
+              <div class="progress-wrap">
+                <div class="progress-label"><span>Docs Readiness</span><span>${ready.done}/${ready.total} (${ready.pct}%)</span></div>
+                <div class="progress-bar"><div class="progress-fill" style="width:${ready.pct}%"></div></div>
+              </div>
+              <div class="card-footer">
+                <select class="stage-select" onchange="setStage('${p.id}', this.value)">
+                  ${STAGES.map(s => `<option value="${s}" ${s === stage ? "selected" : ""}>${s}</option>`).join("")}
+                </select>
+                <button class="btn btn-sm" onclick="openProgramChecklist('${p.id}')">Checklist</button>
+              </div>
+            </div>`;
+        });
+      }
+      html += `</div>`;
+    });
+    html += `</div>`;
+    container.innerHTML = html;
+  } else {
+    let rows = progs.map(p => {
+      const stage = getStage(p.id);
+      const elig = evaluateEligibility(p);
+      const ready = getReadiness(p);
+      return `<tr>
+        <td><strong><a href="${p.url}" target="_blank" rel="noopener">${escapeHtml(p.title)}</a></strong><br><small style="color:var(--muted)">${escapeHtml(p.institution)} (${escapeHtml(p.country)})</small></td>
+        <td>${escapeHtml(p.degree_type)}<br><small style="color:var(--muted)">${escapeHtml(p.funding)}</small></td>
+        <td>${deadlineBadge(p.deadline)}</td>
+        <td><span class="badge ${elig.cls}">${elig.label}</span></td>
+        <td>${ready.done}/${ready.total} (${ready.pct}%)</td>
+        <td>
+          <select class="stage-select" onchange="setStage('${p.id}', this.value)">
+            ${STAGES.map(s => `<option value="${s}" ${s === stage ? "selected" : ""}>${s}</option>`).join("")}
+          </select>
+        </td>
+        <td><button class="btn btn-sm" onclick="openProgramChecklist('${p.id}')">Checklist</button></td>
+      </tr>`;
+    }).join("");
+    container.innerHTML = `<div class="table-wrap"><table>
+      <thead><tr><th>Program</th><th>Type &amp; Funding</th><th>Deadline</th><th>Eligibility</th><th>Docs</th><th>Stage</th><th></th></tr></thead>
+      <tbody>${rows || '<tr><td colspan="7" class="empty">No matching programs</td></tr>'}</tbody>
+    </table></div>`;
+  }
+}
+
+function toggleViewMode() {
+  viewMode = viewMode === "kanban" ? "list" : "kanban";
+  document.getElementById("viewToggleBtn").textContent = viewMode === "kanban" ? "Switch to List View" : "Switch to Kanban View";
+  renderPipeline();
+}
+
+function openProgramChecklist(id) {
+  switchTab("checklists");
+  const sel = document.getElementById("checklistProgramSelect");
+  sel.value = id;
+  renderChecklistTab();
+}
+
+function populateChecklistSelector() {
+  const progs = getMergedPrograms();
+  const sel = document.getElementById("checklistProgramSelect");
+  const prev = sel.value;
+  sel.innerHTML = progs.map(p => `<option value="${p.id}">[${getStage(p.id)}] ${escapeHtml(p.title)}</option>`).join("");
+  if (prev && progs.some(p => p.id === prev)) sel.value = prev;
+}
+
+function renderChecklistTab() {
+  const sel = document.getElementById("checklistProgramSelect");
+  const prog = getMergedPrograms().find(p => p.id === sel.value);
+  const ws = document.getElementById("checklistWorkspace");
+  if (!prog) { ws.innerHTML = `<div class="empty">No program selected.</div>`; return; }
+
+  const items = getChecklistFor(prog);
+  const ready = getReadiness(prog);
+  const lors = userState.lors[prog.id] || [];
+  const sop = userState.sopNotes[prog.id] || { limit: "1000 words", status: "Not Started", notes: "" };
+
+  ws.innerHTML = `
+    <div class="two-col">
+      <div class="box">
+        <h3>
+          <span>Document Checklist (${ready.done}/${ready.total} — ${ready.pct}%)</span>
+          <a href="${prog.url}" target="_blank" rel="noopener" style="font-size:0.8rem;">Open Portal &rarr;</a>
+        </h3>
+        <div class="progress-bar" style="margin-bottom:14px;"><div class="progress-fill" style="width:${ready.pct}%"></div></div>
+        ${items.map((it, idx) => `
+          <div class="check-item ${it.done ? 'done' : ''}">
+            <input type="checkbox" ${it.done ? "checked" : ""} onchange="toggleCheckItem('${prog.id}', ${idx})" />
+            <span>${escapeHtml(it.text)}</span>
+            <button class="btn btn-sm btn-danger" onclick="deleteCheckItem('${prog.id}', ${idx})">&times;</button>
+          </div>
+        `).join("")}
+        <div style="display:flex;gap:8px;margin-top:12px;">
+          <input id="newCheckText" class="input" style="flex:1;" placeholder="Add custom document requirement..." />
+          <button class="btn btn-primary btn-sm" onclick="addCheckItem('${prog.id}')">+ Add</button>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="box">
+          <h3>LOR (Recommendation Letter) Tracker</h3>
+          ${lors.length ? lors.map((l, idx) => `
+            <div class="check-item" style="flex-wrap:wrap;">
+              <div style="flex:1;min-width:140px;">
+                <strong>${escapeHtml(l.name)}</strong><br>
+                <small style="color:var(--muted)">${escapeHtml(l.email)}</small>
+              </div>
+              <select style="font-size:0.78rem;padding:4px 6px;" onchange="updateLorStatus('${prog.id}', ${idx}, this.value)">
+                ${["Not Asked","Requested","Reminded","Submitted"].map(st => `<option ${st === l.status ? "selected" : ""}>${st}</option>`).join("")}
+              </select>
+              <button class="btn btn-sm btn-danger" onclick="deleteLor('${prog.id}', ${idx})">&times;</button>
+            </div>
+          `).join("") : '<div class="empty" style="padding:12px;">No referees assigned yet.</div>'}
+          <div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;">
+            <input id="lorName" class="input" style="flex:1;min-width:120px;" placeholder="Prof. Name" />
+            <input id="lorEmail" class="input" style="flex:1;min-width:120px;" placeholder="Email" />
+            <button class="btn btn-primary btn-sm" onclick="addLor('${prog.id}')">+ Add</button>
+          </div>
+        </div>
+
+        <div class="box">
+          <h3>SOP / Research Proposal Notes</h3>
+          <div class="form-grid" style="margin-bottom:10px;">
+            <div class="field"><label>Word / Page Limit</label><input id="sopLimit" class="input" value="${escapeHtml(sop.limit)}" /></div>
+            <div class="field">
+              <label>Draft Status</label>
+              <select id="sopStatus">
+                ${["Not Started","Outline","Draft 1","Polished","Final"].map(s => `<option ${s === sop.status ? "selected" : ""}>${s}</option>`).join("")}
+              </select>
+            </div>
+          </div>
+          <div class="field"><label>Draft Link &amp; Key Angles to Highlight</label><textarea id="sopNotes" rows="4" class="input">${escapeHtml(sop.notes)}</textarea></div>
+          <div style="margin-top:10px;"><button class="btn btn-primary btn-sm" onclick="saveSopNotes('${prog.id}')">Save SOP Notes</button></div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function toggleCheckItem(progId, idx) {
+  userState.checklists[progId][idx].done = !userState.checklists[progId][idx].done;
+  saveState(); renderAll();
+}
+function addCheckItem(progId) {
+  const inp = document.getElementById("newCheckText");
+  if (!inp.value.trim()) return;
+  userState.checklists[progId].push({ id: "c-" + Date.now(), text: inp.value.trim(), done: false });
+  saveState(); renderAll();
+}
+function deleteCheckItem(progId, idx) {
+  userState.checklists[progId].splice(idx, 1);
+  saveState(); renderAll();
+}
+function resetProgramChecklist() {
+  const id = document.getElementById("checklistProgramSelect").value;
+  delete userState.checklists[id];
+  saveState(); renderAll();
+}
+function addLor(progId) {
+  const name = document.getElementById("lorName").value.trim();
+  const email = document.getElementById("lorEmail").value.trim();
+  if (!name) return;
+  if (!userState.lors[progId]) userState.lors[progId] = [];
+  userState.lors[progId].push({ name, email, status: "Not Asked" });
+  saveState(); renderChecklistTab();
+}
+function updateLorStatus(progId, idx, status) {
+  userState.lors[progId][idx].status = status;
+  saveState();
+}
+function deleteLor(progId, idx) {
+  userState.lors[progId].splice(idx, 1);
+  saveState(); renderChecklistTab();
+}
+function saveSopNotes(progId) {
+  userState.sopNotes[progId] = {
+    limit: document.getElementById("sopLimit").value,
+    status: document.getElementById("sopStatus").value,
+    notes: document.getElementById("sopNotes").value
+  };
+  saveState();
+  alert("SOP notes saved!");
+}
+
+/* MASTER VAULT */
+function renderVault() {
+  const tbody = document.getElementById("vaultBody");
+  tbody.innerHTML = userState.masterVault.map((doc, idx) => `
+    <tr>
+      <td><strong>${escapeHtml(doc.name)}</strong></td>
+      <td>
+        <select onchange="updateVault(${idx}, 'status', this.value)">
+          ${["Missing","In Progress","Ready"].map(s => `<option ${s === doc.status ? "selected" : ""}>${s}</option>`).join("")}
+        </select>
+      </td>
+      <td><input type="date" class="input" style="padding:5px 8px;" value="${doc.expiry || ''}" onchange="updateVault(${idx}, 'expiry', this.value)" /></td>
+      <td><input class="input" style="width:100%;padding:5px 8px;" value="${escapeHtml(doc.notes || '')}" onchange="updateVault(${idx}, 'notes', this.value)" /></td>
+      <td><button class="btn btn-sm btn-danger" onclick="deleteVault(${idx})">&times;</button></td>
+    </tr>
+  `).join("");
+}
+function updateVault(idx, field, val) {
+  userState.masterVault[idx][field] = val;
+  saveState(); renderKPIs();
+}
+function addMasterDoc() {
+  const name = prompt("Document name (e.g. Verified Thesis Abstract, Bank Solvency):");
+  if (!name) return;
+  userState.masterVault.push({ id: "v-" + Date.now(), name: name.trim(), status: "Missing", expiry: "", notes: "" });
+  saveState(); renderVault(); renderKPIs();
+}
+function deleteVault(idx) {
+  userState.masterVault.splice(idx, 1);
+  saveState(); renderVault(); renderKPIs();
+}
+
+/* PROFESSOR CRM */
+function renderCRM() {
+  const tbody = document.getElementById("crmBody");
+  if (!userState.crm.length) {
+    tbody.innerHTML = `<tr><td colspan="6" class="empty">No professors added yet. Track your cold emails and follow-ups here.</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = userState.crm.map((c, idx) => `
+    <tr>
+      <td><strong>${escapeHtml(c.name)}</strong><br><small style="color:var(--muted)">${escapeHtml(c.lab)}</small>${c.email ? `<br><a href="mailto:${escapeHtml(c.email)}" style="font-size:0.78rem;">${escapeHtml(c.email)}</a>` : ""}</td>
+      <td>${escapeHtml(c.uni)}</td>
+      <td>
+        <select onchange="updateCrmStatus(${idx}, this.value)">
+          ${["To Contact","Emailed","Follow-up Due","Replied","Meeting Scheduled","Declined"].map(s => `<option ${s === c.status ? "selected" : ""}>${s}</option>`).join("")}
+        </select>
+      </td>
+      <td>${escapeHtml(c.date || "-")}</td>
+      <td>${escapeHtml(c.notes || "")}</td>
+      <td><button class="btn btn-sm btn-danger" onclick="deleteCrm(${idx})">&times;</button></td>
+    </tr>
+  `).join("");
+}
+function addProfessor() {
+  const name = document.getElementById("crmName").value.trim();
+  if (!name) return alert("Enter professor name.");
+  userState.crm.unshift({
+    name,
+    uni: document.getElementById("crmUni").value.trim(),
+    lab: document.getElementById("crmLab").value.trim(),
+    email: document.getElementById("crmEmail").value.trim(),
+    status: document.getElementById("crmStatus").value,
+    notes: document.getElementById("crmNotes").value.trim(),
+    date: new Date().toISOString().slice(0, 10)
+  });
+  ["crmName","crmUni","crmLab","crmEmail","crmNotes"].forEach(id => document.getElementById(id).value = "");
+  saveState(); renderCRM();
+}
+function updateCrmStatus(idx, status) {
+  userState.crm[idx].status = status;
+  userState.crm[idx].date = new Date().toISOString().slice(0, 10);
+  saveState(); renderCRM();
+}
+function deleteCrm(idx) {
+  userState.crm.splice(idx, 1);
+  saveState(); renderCRM();
+}
+
+/* PROFILE & SCOUT STATUS */
+function populateProfileForm() {
+  const p = userState.profile;
+  document.getElementById("profCgpa").value = p.cgpa ?? "";
+  document.getElementById("profIelts").value = p.ielts ?? "";
+  document.getElementById("profGre").value = p.gre ?? "";
+  document.getElementById("profGrad").value = p.grad ?? "";
+  document.getElementById("profMoi").value = String(!!p.moi);
+  document.getElementById("profPubs").value = p.pubs ?? 0;
+}
+function saveProfile() {
+  userState.profile = {
+    cgpa: parseFloat(document.getElementById("profCgpa").value) || 0,
+    ielts: parseFloat(document.getElementById("profIelts").value) || 0,
+    gre: parseInt(document.getElementById("profGre").value, 10) || 0,
+    grad: document.getElementById("profGrad").value,
+    moi: document.getElementById("profMoi").value === "true",
+    pubs: parseInt(document.getElementById("profPubs").value, 10) || 0
+  };
+  saveState(); renderPipeline();
+  alert("Profile saved and eligibility badges updated!");
+}
+function renderScoutStatus() {
+  const box = document.getElementById("scoutStatusBox");
+  if (!lastRunMeta) {
+    box.innerHTML = `<p>Upload this repo to GitHub and enable <strong>GitHub Actions</strong> + <strong>GitHub Pages</strong> to activate daily automated scouring.</p>`;
+    return;
+  }
+  const srcList = (lastRunMeta.sources || []).map(s =>
+    `<li style="margin-bottom:4px;"><strong>${escapeHtml(s.source)}</strong>: ${s.status === "ok" ? `OK (scanned ${s.scanned}, +${s.new} new)` : `Error`}</li>`
+  ).join("");
+  box.innerHTML = `
+    <p><strong>Last Run:</strong> ${escapeHtml(lastRunMeta.last_run_utc)}</p>
+    <p><strong>Total Tracked:</strong> ${lastRunMeta.total_opportunities} | <strong>New Last Run:</strong> ${lastRunMeta.new_found_last_run}</p>
+    <ul style="margin-top:10px;padding-left:18px;">${srcList || "<li>Initial seed data loaded. Run the GitHub Action to scour live feeds.</li>"}</ul>
+  `;
+}
+
+/* ADD PROGRAM MODAL */
+function openAddProgramModal() { document.getElementById("addModal").classList.add("open"); }
+function closeAddProgramModal() { document.getElementById("addModal").classList.remove("open"); }
+function saveNewProgram() {
+  const title = document.getElementById("mTitle").value.trim();
+  const inst = document.getElementById("mInst").value.trim();
+  if (!title || !inst) return alert("Please enter both Title and Institution.");
+  const prog = {
+    id: "custom-" + Date.now(),
+    title,
+    institution: inst,
+    country: document.getElementById("mCountry").value.trim() || "TBD",
+    track: document.getElementById("mTrack").value,
+    degree_type: document.getElementById("mDegree").value,
+    deadline: document.getElementById("mDeadline").value || "Check Portal",
+    funding: document.getElementById("mFunding").value.trim() || "Check Portal",
+    url: document.getElementById("mUrl").value.trim() || "#",
+    tags: (document.getElementById("mTags").value || "").split(",").map(s => s.trim()).filter(Boolean),
+    requirements: {
+      min_cgpa: parseFloat(document.getElementById("mCgpa").value) || null,
+      english: "Check Portal",
+      gre: "Not Specified",
+      moi_accepted: false
+    },
+    checklist_template: document.getElementById("mTemplate").value,
+    source: "Manual Entry",
+    discovered_at: new Date().toISOString().slice(0, 10)
+  };
+  userState.customPrograms.unshift(prog);
+  userState.stages[prog.id] = "Shortlisted";
+  saveState();
+  closeAddProgramModal();
+  renderAll();
+}
+
+/* BACKUP / RESTORE */
+function exportBackup() {
+  const blob = new Blob([JSON.stringify(userState, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "grad-pipeline-backup-" + new Date().toISOString().slice(0,10) + ".json";
+  a.click();
+}
+function importBackup(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(reader.result);
+      userState = Object.assign(defaultState(), parsed);
+      saveState();
+      populateProfileForm();
+      renderAll();
+      alert("Backup restored successfully!");
+    } catch (e) {
+      alert("Invalid backup JSON file.");
+    }
+  };
+  reader.readAsText(file);
+}
+
+function switchTab(name) {
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.tab === name));
+  document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + name));
+  if (name === "checklists") renderChecklistTab();
+  if (name === "vault") renderVault();
+  if (name === "crm") renderCRM();
+  if (name === "profile") renderScoutStatus();
+}
+
+function escapeHtml(str) {
+  return String(str ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+}
+
+function renderAll() {
+  renderKPIs();
+  renderPipeline();
+  populateChecklistSelector();
+  renderChecklistTab();
+  renderVault();
+  renderCRM();
+  renderScoutStatus();
+}
+
+init();
+</script>
+</body>
+</html>
