@@ -168,6 +168,35 @@ sources:
     default_degree: "Research Fellowship"
     checklist_template: "local_fellowship"
 
+  # --- SCHOLARSHIP UNION ---
+  - name: "Scholarship Union (Fully Funded)"
+    type: "rss"
+    url: "https://scholarshipunion.com/category/scholarship-type/fully-funded-scholarships/feed/"
+    track: "Global"
+    default_degree: "MSc / Direct PhD"
+    checklist_template: "eu_ms_phd"
+
+  - name: "Scholarship Union (Masters)"
+    type: "rss"
+    url: "https://scholarshipunion.com/category/study-levels/masters-scholarships/feed/"
+    track: "Global"
+    default_degree: "MSc"
+    checklist_template: "eu_ms_phd"
+
+  - name: "Scholarship Union (PhD)"
+    type: "rss"
+    url: "https://scholarshipunion.com/category/phd-scholarships/feed/"
+    track: "Global"
+    default_degree: "Direct PhD"
+    checklist_template: "eu_ms_phd"
+
+  - name: "Scholarship Union (Fellowships)"
+    type: "rss"
+    url: "https://scholarshipunion.com/category/study-levels/fellowships/feed/"
+    track: "Global"
+    default_degree: "Research Fellowship"
+    checklist_template: "eu_ms_phd"
+    
 scoring:
   min_score_to_save: 2
   max_items_per_source: 25
