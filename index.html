@@ -3,47 +3,62 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Grad School & Fellowship Pipeline</title>
+<title>BeeHive — Grad School & Fellowship Pipeline</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpolygon points='32,3 58,18 58,46 32,61 6,46 6,18' fill='%23f59e0b' stroke='%2318140d' stroke-width='4'/%3E%3Cpolygon points='32,14 48,23 48,41 32,50 16,41 16,23' fill='%2318140d'/%3E%3Cpolygon points='32,22 41,27 41,37 32,42 23,37 23,27' fill='%23fbbf24'/%3E%3C/svg%3E" />
 <style>
   :root {
-    --bg: #0b1120;
-    --surface: #111827;
-    --surface-2: #1e293b;
-    --border: #273449;
-    --text: #f1f5f9;
-    --muted: #94a3b8;
-    --accent: #38bdf8;
-    --accent-2: #818cf8;
+    --bg: #0c0a07;
+    --surface: #15120c;
+    --surface-2: #1f1a11;
+    --surface-3: #2b2417;
+    --border: #382e1d;
+    --border-bright: #574528;
+    --text: #fef9ef;
+    --muted: #b3a48b;
+    --honey: #f59e0b;
+    --honey-bright: #fbbf24;
+    --honey-deep: #d97706;
+    --nectar: #fde68a;
     --green: #22c55e;
     --amber: #f59e0b;
     --red: #ef4444;
-    --radius: 12px;
+    --radius: 13px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-    background: var(--bg);
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(ellipse 80% 420px at 50% -80px, rgba(245, 158, 11, 0.16), transparent 70%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cpath d='M28 66L0 50L0 16L28 0L56 16L56 50L28 66L28 100' fill='none' stroke='%23f59e0b' stroke-opacity='0.065' stroke-width='1.1'/%3E%3Cpath d='M28 0L28 34L0 50L0 84L28 100L56 84L56 50L28 34' fill='none' stroke='%23fbbf24' stroke-opacity='0.04' stroke-width='1'/%3E%3C/svg%3E");
+    background-attachment: fixed;
     color: var(--text);
     line-height: 1.5;
     min-height: 100vh;
   }
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  button, input, select, textarea {
-    font-family: inherit;
-    color: var(--text);
-  }
+  a { color: var(--honey-bright); text-decoration: none; }
+  a:hover { color: var(--nectar); text-decoration: underline; }
+  button, input, select, textarea { font-family: inherit; color: var(--text); }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: #100d08; }
+  ::-webkit-scrollbar-thumb { background: #3b301d; border-radius: 999px; }
+  ::-webkit-scrollbar-thumb:hover { background: #5a4829; }
+
+  /* Header */
   header {
-    background: rgba(17, 24, 39, 0.92);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--border);
+    background: rgba(16, 13, 8, 0.9);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(245, 158, 11, 0.24);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
     position: sticky;
     top: 0;
     z-index: 40;
-    padding: 14px 20px;
+    padding: 11px 20px;
   }
   .header-inner {
-    max-width: 1440px;
+    max-width: 1540px;
     margin: 0 auto;
     display: flex;
     flex-wrap: wrap;
@@ -51,126 +66,362 @@
     align-items: center;
     justify-content: space-between;
   }
-  .brand {
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .hex-logo {
+    width: 44px; height: 44px;
+    display: grid; place-items: center;
+    filter: drop-shadow(0 3px 12px rgba(245, 158, 11, 0.35));
+    flex-shrink: 0;
+  }
+  .brand-title {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .brand h1 {
+    font-size: 1.25rem;
+    font-weight: 850;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, #fef3c7 0%, #fbbf24 55%, #f59e0b 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .brand-tag {
+    font-size: 0.67rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(245, 158, 11, 0.16);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    color: var(--nectar);
+  }
+  .brand small { color: var(--muted); font-size: 0.75rem; display: block; margin-top: 1px; }
+
+  /* Hexagonal Profile Switcher */
+  .profile-switcher {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 7px;
+    background: var(--surface-2);
+    border: 1px solid var(--border-bright);
+    border-radius: 999px;
+    padding: 4px 8px 4px 5px;
   }
-  .brand-icon {
-    width: 38px; height: 38px;
-    border-radius: 10px;
-    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  .hex-avatar {
+    width: 30px; height: 32px;
+    clip-path: polygon(50% 0%, 96% 25%, 96% 75%, 50% 100%, 4% 75%, 4% 25%);
+    background: linear-gradient(135deg, #fbbf24, #d97706);
+    color: #15120c;
+    font-weight: 900;
+    font-size: 0.74rem;
     display: grid; place-items: center;
-    font-weight: 800; font-size: 18px; color: #0b1120;
+    flex-shrink: 0;
   }
-  .brand h1 { font-size: 1.1rem; font-weight: 700; }
-  .brand small { color: var(--muted); font-size: 0.78rem; display: block; }
-  .header-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .profile-switcher select {
+    background: transparent;
+    border: none;
+    padding: 3px 4px;
+    font-size: 0.83rem;
+    font-weight: 700;
+    max-width: 185px;
+    cursor: pointer;
+    color: var(--text);
+  }
+  .profile-switcher select option { background: var(--surface); color: var(--text); }
+
+  .header-actions { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+
+  /* Buttons */
   .btn {
     background: var(--surface-2);
     border: 1px solid var(--border);
-    padding: 8px 13px;
-    border-radius: 8px;
-    font-size: 0.85rem;
+    padding: 7px 12px;
+    border-radius: 9px;
+    font-size: 0.83rem;
     font-weight: 600;
     cursor: pointer;
     transition: all 0.15s ease;
-    display: inline-flex; align-items: center; gap: 6px;
+    display: inline-flex; align-items: center; gap: 5px;
   }
-  .btn:hover { border-color: var(--accent); background: #26354d; }
+  .btn:hover { border-color: var(--honey); background: var(--surface-3); }
   .btn-primary {
-    background: linear-gradient(135deg, #0284c7, #4f46e5);
+    background: linear-gradient(135deg, #fbbf24, #d97706);
     border-color: transparent;
+    color: #140f07;
+    font-weight: 800;
+    box-shadow: 0 3px 14px rgba(245, 158, 11, 0.3);
   }
-  .btn-primary:hover { filter: brightness(1.1); }
-  .btn-sm { padding: 5px 9px; font-size: 0.76rem; }
-  .btn-danger { border-color: rgba(239,68,68,0.4); color: #fca5a5; }
+  .btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); color: #140f07; }
+  .btn-star {
+    background: rgba(245, 158, 11, 0.14);
+    border-color: rgba(245, 158, 11, 0.45);
+    color: var(--nectar);
+  }
+  .btn-star:hover { background: rgba(245, 158, 11, 0.26); border-color: var(--honey-bright); }
+  .btn-success {
+    background: rgba(34, 197, 94, 0.15);
+    border-color: rgba(34, 197, 94, 0.45);
+    color: #86efac;
+  }
+  .btn-success:hover { background: rgba(34, 197, 94, 0.26); }
+  .btn-sm { padding: 5px 10px; font-size: 0.76rem; border-radius: 7px; }
+  .btn-xs { padding: 3px 8px; font-size: 0.72rem; border-radius: 6px; }
+  .btn-danger { border-color: rgba(239,68,68,0.35); color: #fca5a5; }
   .btn-danger:hover { background: rgba(239,68,68,0.18); border-color: var(--red); }
 
-  main {
-    max-width: 1440px;
-    margin: 0 auto;
-    padding: 20px;
+  main { max-width: 1540px; margin: 0 auto; padding: 16px 20px 56px; }
+
+  /* Preferences Bar (Hive Control Comb) */
+  .prefs-panel {
+    background: linear-gradient(135deg, rgba(24, 19, 12, 0.95), rgba(37, 29, 17, 0.92));
+    border: 1px solid rgba(245, 158, 11, 0.28);
+    border-radius: var(--radius);
+    padding: 13px 16px;
+    margin-bottom: 15px;
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.28);
   }
+  .prefs-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .prefs-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 0.89rem;
+    font-weight: 700;
+  }
+  .prefs-body {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(245, 158, 11, 0.14);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+  }
+  .prefs-body.collapsed { display: none; }
+  .pref-group-label {
+    font-size: 0.71rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--honey-bright);
+    font-weight: 700;
+    margin-bottom: 7px;
+    display: block;
+  }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .toggle-pill {
+    background: #100d08;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.14s;
+  }
+  .toggle-pill:hover { color: var(--text); border-color: var(--border-bright); }
+  .toggle-pill.on {
+    background: rgba(245, 158, 11, 0.2);
+    border-color: var(--honey);
+    color: #fef3c7;
+  }
+  .toggle-pill.on-green {
+    background: rgba(34, 197, 94, 0.18);
+    border-color: var(--green);
+    color: #bbf7d0;
+  }
+  .kw-pill {
+    background: rgba(251, 191, 36, 0.13);
+    border: 1px solid rgba(251, 191, 36, 0.34);
+    color: var(--nectar);
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .kw-pill button {
+    background: none; border: none; color: var(--nectar); cursor: pointer; font-size: 0.85rem; line-height: 1;
+  }
+
+  /* KPI Honeycomb Cells */
   .kpi-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-    gap: 12px;
-    margin-bottom: 18px;
+    gap: 11px;
+    margin-bottom: 16px;
   }
   .kpi {
-    background: var(--surface);
+    background: rgba(21, 18, 12, 0.92);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 14px 16px;
+    padding: 13px 15px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.14s, border-color 0.15s, box-shadow 0.15s;
   }
-  .kpi-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
-  .kpi-val { font-size: 1.55rem; font-weight: 800; margin-top: 4px; }
-  .kpi-sub { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+  .kpi::after {
+    content: "";
+    position: absolute;
+    right: -12px;
+    bottom: -14px;
+    width: 44px;
+    height: 48px;
+    clip-path: polygon(50% 0%, 96% 25%, 96% 75%, 50% 100%, 4% 75%, 4% 25%);
+    background: rgba(245, 158, 11, 0.08);
+    pointer-events: none;
+  }
+  .kpi:hover {
+    border-color: var(--honey);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(245, 158, 11, 0.12);
+  }
+  .kpi-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; }
+  .kpi-val { font-size: 1.55rem; font-weight: 850; margin-top: 2px; }
+  .kpi-sub { font-size: 0.73rem; color: var(--muted); margin-top: 2px; }
 
+  /* Tabs */
   .tabs {
     display: flex;
     gap: 6px;
     overflow-x: auto;
     border-bottom: 1px solid var(--border);
-    margin-bottom: 18px;
+    margin-bottom: 15px;
     padding-bottom: 8px;
   }
   .tab {
     background: transparent;
     border: 1px solid transparent;
     padding: 8px 14px;
-    border-radius: 8px;
-    font-size: 0.88rem;
+    border-radius: 9px;
+    font-size: 0.86rem;
     font-weight: 600;
     color: var(--muted);
     cursor: pointer;
     white-space: nowrap;
+    display: inline-flex; align-items: center; gap: 7px;
+    transition: all 0.15s;
   }
   .tab:hover { color: var(--text); background: var(--surface); }
   .tab.active {
-    color: var(--text);
-    background: var(--surface-2);
-    border-color: var(--accent);
+    color: #fef3c7;
+    background: rgba(245, 158, 11, 0.14);
+    border-color: rgba(245, 158, 11, 0.55);
+  }
+  .tab-pill {
+    background: rgba(245, 158, 11, 0.18);
+    color: var(--nectar);
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-size: 0.71rem;
+    font-weight: 700;
   }
   .panel { display: none; }
   .panel.active { display: block; }
 
+  /* Toolbar & Chips */
   .toolbar {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 16px;
+    gap: 8px;
+    margin-bottom: 10px;
     align-items: center;
   }
   .input, select, textarea {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: 9px;
     padding: 8px 11px;
-    font-size: 0.86rem;
+    font-size: 0.84rem;
     outline: none;
   }
-  .input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+  .input:focus, select:focus, textarea:focus { border-color: var(--honey); box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.14); }
   .search-input { flex: 1; min-width: 210px; }
 
-  /* Kanban */
+  .segmented {
+    display: inline-flex;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 2px;
+  }
+  .segmented button {
+    background: transparent;
+    border: none;
+    padding: 6px 11px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--muted);
+    border-radius: 7px;
+    cursor: pointer;
+  }
+  .segmented button.active {
+    background: linear-gradient(135deg, rgba(251, 191, 36, 0.24), rgba(217, 119, 6, 0.24));
+    color: #fef3c7;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 14px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .chip-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .chip {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.14s;
+  }
+  .chip:hover { color: var(--text); border-color: var(--border-bright); }
+  .chip.active {
+    background: rgba(245, 158, 11, 0.18);
+    border-color: var(--honey);
+    color: #fef3c7;
+  }
+
+  /* Kanban & Track Comb Boards */
   .kanban {
     display: grid;
-    grid-template-columns: repeat(5, minmax(250px, 1fr));
+    grid-template-columns: repeat(5, minmax(265px, 1fr));
     gap: 12px;
     overflow-x: auto;
     padding-bottom: 12px;
   }
+  .track-board {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 14px;
+  }
   .col {
-    background: rgba(17, 24, 39, 0.75);
+    background: rgba(21, 18, 12, 0.88);
     border: 1px solid var(--border);
+    border-top: 3px solid var(--col-color, var(--honey));
     border-radius: var(--radius);
     padding: 12px;
-    min-height: 420px;
+    min-height: 370px;
     display: flex;
     flex-direction: column;
     gap: 10px;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .col.drag-over {
+    background: rgba(245, 158, 11, 0.09);
+    border-color: var(--honey-bright);
   }
   .col-header {
     display: flex;
@@ -178,15 +429,18 @@
     align-items: center;
     padding-bottom: 8px;
     border-bottom: 1px solid var(--border);
-    font-size: 0.84rem;
+    font-size: 0.85rem;
     font-weight: 700;
+    gap: 8px;
   }
   .count-pill {
     background: var(--surface-2);
-    color: var(--muted);
-    padding: 2px 8px;
+    border: 1px solid var(--border);
+    color: var(--nectar);
+    padding: 1px 8px;
     border-radius: 999px;
-    font-size: 0.74rem;
+    font-size: 0.73rem;
+    font-weight: 700;
   }
   .card {
     background: var(--surface-2);
@@ -195,75 +449,85 @@
     padding: 12px;
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    transition: border-color 0.15s;
+    gap: 7px;
+    cursor: grab;
+    transition: transform 0.13s, border-color 0.15s, box-shadow 0.15s;
   }
-  .card:hover { border-color: #475569; }
-  .card-title { font-size: 0.9rem; font-weight: 700; line-height: 1.3; }
-  .card-meta { font-size: 0.77rem; color: var(--muted); }
+  .card:hover {
+    border-color: rgba(245, 158, 11, 0.55);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.36);
+  }
+  .card.dragging { opacity: 0.45; }
+  .card-top { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
+  .card-title { font-size: 0.88rem; font-weight: 700; line-height: 1.32; }
+  .card-meta { font-size: 0.75rem; color: var(--muted); }
   .badges { display: flex; flex-wrap: wrap; gap: 5px; }
   .badge {
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     font-weight: 700;
     padding: 2px 7px;
     border-radius: 999px;
-    background: rgba(148, 163, 184, 0.15);
-    color: #cbd5e1;
+    background: rgba(179, 164, 139, 0.14);
+    color: #e2d5bf;
   }
+  .badge-match-high { background: rgba(34, 197, 94, 0.2); color: #86efac; border: 1px solid rgba(34,197,94,0.38); }
+  .badge-match-mid { background: rgba(245, 158, 11, 0.22); color: #fde68a; border: 1px solid rgba(245,158,11,0.42); }
+  .badge-match-low { background: rgba(179, 164, 139, 0.14); color: #b3a48b; }
+  .badge-new { background: rgba(251, 191, 36, 0.28); color: #fef3c7; border: 1px solid rgba(251,191,36,0.5); }
   .badge-urgent { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
   .badge-soon { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
-  .badge-ok { background: rgba(34, 197, 94, 0.2); color: #86efac; }
-  .badge-info { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; }
-  .badge-warn { background: rgba(245, 158, 11, 0.18); color: #fde68a; }
+  .badge-ok { background: rgba(34, 197, 94, 0.18); color: #86efac; }
+  .badge-info { background: rgba(245, 158, 11, 0.15); color: #fde68a; }
+  .badge-warn { background: rgba(234, 88, 12, 0.22); color: #fdba74; }
 
   .progress-wrap { margin-top: 2px; }
-  .progress-label { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--muted); margin-bottom: 3px; }
-  .progress-bar { height: 6px; background: #0f172a; border-radius: 999px; overflow: hidden; }
-  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--green)); transition: width 0.2s; }
+  .progress-label { display: flex; justify-content: space-between; font-size: 0.71rem; color: var(--muted); margin-bottom: 3px; }
+  .progress-bar { height: 6px; background: #0c0a07; border-radius: 999px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, #f59e0b, #fbbf24, #22c55e); transition: width 0.2s; }
 
-  .card-footer {
+  .card-actions {
     display: flex;
-    gap: 6px;
+    flex-wrap: wrap;
+    gap: 5px;
     align-items: center;
     justify-content: space-between;
-    margin-top: 4px;
+    margin-top: 3px;
     padding-top: 8px;
-    border-top: 1px solid rgba(255,255,255,0.06);
+    border-top: 1px solid rgba(245, 158, 11, 0.1);
   }
-  .stage-select {
-    font-size: 0.74rem;
-    padding: 4px 6px;
-    background: #0f172a;
-    max-width: 125px;
-  }
+  .stage-select { font-size: 0.73rem; padding: 4px 6px; background: #0c0a07; max-width: 118px; }
 
-  /* Tables & Grids */
+  /* Tables & Boxes */
   .table-wrap {
     overflow-x: auto;
-    background: var(--surface);
+    background: rgba(21, 18, 12, 0.94);
     border: 1px solid var(--border);
     border-radius: var(--radius);
   }
-  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
   th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid var(--border); }
-  th { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; background: rgba(30,41,59,0.5); }
+  th { font-size: 0.73rem; color: var(--nectar); text-transform: uppercase; letter-spacing: 0.05em; background: rgba(31, 26, 17, 0.85); }
   tr:last-child td { border-bottom: none; }
 
-  .two-col {
-    display: grid;
-    grid-template-columns: 1.35fr 1fr;
-    gap: 16px;
-  }
-  @media (max-width: 900px) {
-    .two-col { grid-template-columns: 1fr; }
-  }
+  .two-col { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; }
+  @media (max-width: 920px) { .two-col { grid-template-columns: 1fr; } }
   .box {
-    background: var(--surface);
+    background: rgba(21, 18, 12, 0.94);
     border: 1px solid var(--border);
     border-radius: var(--radius);
     padding: 16px;
   }
-  .box h3 { font-size: 0.98rem; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+  .box h3 { font-size: 0.96rem; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .section-divider {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--honey-bright);
+    margin: 16px 0 10px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid var(--border);
+  }
 
   .check-item {
     display: flex;
@@ -272,24 +536,66 @@
     padding: 9px 10px;
     border-radius: 8px;
     background: var(--surface-2);
+    border: 1px solid rgba(245, 158, 11, 0.08);
     margin-bottom: 8px;
   }
-  .check-item input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--green); cursor: pointer; }
+  .check-item input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--honey); cursor: pointer; }
   .check-item.done span { text-decoration: line-through; color: var(--muted); }
-  .check-item span { flex: 1; font-size: 0.87rem; }
+  .check-item span { flex: 1; font-size: 0.85rem; }
 
-  .form-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 12px;
-  }
-  .field label { display: block; font-size: 0.76rem; color: var(--muted); margin-bottom: 4px; }
+  .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 11px; }
+  .field label { display: block; font-size: 0.74rem; color: var(--muted); margin-bottom: 4px; }
   .field input, .field select, .field textarea { width: 100%; }
+
+  /* Smart Paste Box */
+  .paste-box {
+    background: rgba(245, 158, 11, 0.08);
+    border: 1px dashed rgba(245, 158, 11, 0.5);
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 14px;
+  }
+  .paste-box label { font-size: 0.78rem; font-weight: 700; color: var(--nectar); display: block; margin-bottom: 6px; }
+
+  /* Email Template Cards */
+  .tpl-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 11px;
+    margin-bottom: 10px;
+  }
+  .tpl-card pre {
+    white-space: pre-wrap;
+    font-family: inherit;
+    font-size: 0.79rem;
+    color: #e7dcc8;
+    margin-top: 6px;
+    background: #0c0a07;
+    padding: 9px;
+    border-radius: 7px;
+    border: 1px solid rgba(245, 158, 11, 0.12);
+  }
+
+  /* Profile Cards */
+  .profile-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+  .profile-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+  }
+  .profile-row.active-prof { border-color: var(--honey); background: rgba(245, 158, 11, 0.1); }
 
   /* Modal */
   .modal-backdrop {
     position: fixed; inset: 0;
-    background: rgba(0, 0, 0, 0.72);
+    background: rgba(6, 5, 3, 0.8);
+    backdrop-filter: blur(4px);
     display: none;
     place-items: center;
     z-index: 100;
@@ -298,16 +604,49 @@
   .modal-backdrop.open { display: grid; }
   .modal {
     background: var(--surface);
-    border: 1px solid var(--border);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
     border-radius: 14px;
     width: 100%;
-    max-width: 560px;
+    max-width: 620px;
     max-height: 90vh;
     overflow-y: auto;
     padding: 20px;
   }
   .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-  .empty { text-align: center; padding: 28px 12px; color: var(--muted); font-size: 0.85rem; }
+  .empty { text-align: center; padding: 26px 12px; color: var(--muted); font-size: 0.84rem; }
+
+  /* Footer */
+  footer {
+    max-width: 1540px;
+    margin: 0 auto;
+    padding: 18px 20px 28px;
+    text-align: center;
+    font-size: 0.76rem;
+    color: var(--muted);
+    border-top: 1px solid rgba(245, 158, 11, 0.12);
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #1f1a11;
+    border: 1px solid var(--honey);
+    color: var(--nectar);
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+    z-index: 200;
+    opacity: 0;
+    transform: translateY(12px);
+    pointer-events: none;
+    transition: all 0.2s ease;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
 </style>
 </head>
 <body>
@@ -315,17 +654,43 @@
 <header>
   <div class="header-inner">
     <div class="brand">
-      <div class="brand-icon">GP</div>
+      <div class="hex-logo" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="44" height="44" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="honeyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fde68a"/>
+              <stop offset="50%" stop-color="#fbbf24"/>
+              <stop offset="100%" stop-color="#d97706"/>
+            </linearGradient>
+          </defs>
+          <polygon points="32,3 58,18 58,46 32,61 6,46 6,18" fill="url(#honeyGrad)" stroke="#15120c" stroke-width="2.5"/>
+          <polygon points="32,12 50,22 50,42 32,52 14,42 14,22" fill="#15120c"/>
+          <!-- Inner honeycomb triad -->
+          <polygon points="32,18 40,22.5 40,31.5 32,36 24,31.5 24,22.5" fill="url(#honeyGrad)"/>
+          <polygon points="23,32 31,36.5 31,45 23,49 16,44.5 16,36.5" fill="#f59e0b" opacity="0.82"/>
+          <polygon points="41,32 48,36.5 48,44.5 41,49 33,45 33,36.5" fill="#fbbf24" opacity="0.9"/>
+        </svg>
+      </div>
       <div>
-        <h1>Grad School &amp; Fellowship Pipeline</h1>
-        <small id="lastRunBanner">Loading scout metadata...</small>
+        <div class="brand-title">
+          <h1>BeeHive</h1>
+          <span class="brand-tag">Grad &amp; Fellowship Scout</span>
+        </div>
+        <small id="lastRunBanner">Loading hive scout metadata...</small>
       </div>
     </div>
+
     <div class="header-actions">
-      <button class="btn btn-primary" onclick="openAddProgramModal()">+ Add Program</button>
-      <button class="btn" onclick="exportBackup()">Export Backup</button>
+      <div class="profile-switcher" title="Switch or create BeeHive user profiles">
+        <div class="hex-avatar" id="headerAvatar">U</div>
+        <select id="headerProfileSelect" onchange="switchProfile(this.value)"></select>
+        <button class="btn btn-xs btn-star" onclick="openNewProfileModal()">+ New</button>
+      </div>
+      <button class="btn btn-primary" onclick="openAddProgramModal()">+ Add / Paste Notice</button>
+      <button class="btn" onclick="exportCSV()">CSV</button>
+      <button class="btn" onclick="exportActiveProfileBackup()">Backup</button>
       <label class="btn" style="cursor:pointer;">
-        Import Backup
+        Restore
         <input type="file" id="importFile" accept=".json" style="display:none" onchange="importBackup(event)" />
       </label>
     </div>
@@ -333,25 +698,63 @@
 </header>
 
 <main>
+  <!-- DASHBOARD PREFERENCES PANEL -->
+  <section class="prefs-panel">
+    <div class="prefs-header">
+      <div class="prefs-title">
+        <span style="color:var(--honey-bright);">&#x2B22;</span>
+        <span id="prefsGreeting">BeeHive Preferences</span>
+        <span class="badge badge-info" id="prefsSummaryBadge">All Tracks</span>
+      </div>
+      <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;">
+        <button class="btn btn-xs" id="btnOnlyMyTracks" onclick="togglePrefFlag('onlyPreferredTracks')">My Tracks Only: OFF</button>
+        <button class="btn btn-xs" id="btnHideClosed" onclick="togglePrefFlag('hideClosed')">Hide Closed: ON</button>
+        <button class="btn btn-xs btn-star" onclick="shortlistTopMatches()">★ Shortlist Top Matches (&ge;70%)</button>
+        <button class="btn btn-xs" id="prefsCollapseBtn" onclick="togglePrefsPanel()">Hide Preferences</button>
+      </div>
+    </div>
+
+    <div class="prefs-body" id="prefsBody">
+      <div>
+        <span class="pref-group-label">1. Preferred Tracks / Regions (Click to Toggle)</span>
+        <div class="pill-row" id="prefTracksPills"></div>
+      </div>
+      <div>
+        <span class="pref-group-label">2. Target Degrees &amp; Funding</span>
+        <div class="pill-row" id="prefDegreesPills"></div>
+        <div class="pill-row" style="margin-top:7px;" id="prefFundingPills"></div>
+      </div>
+      <div>
+        <span class="pref-group-label">3. Research Keywords (Powers Your Match Score)</span>
+        <div class="pill-row" id="prefKeywordsPills" style="margin-bottom:7px;"></div>
+        <div style="display:flex;gap:6px;">
+          <input id="newPrefKw" class="input" style="padding:5px 9px;font-size:0.78rem;flex:1;" placeholder="Add keyword (e.g. photonics, robotics)..." onkeydown="if(event.key==='Enter') addPrefKeyword()" />
+          <button class="btn btn-xs btn-primary" onclick="addPrefKeyword()">+ Add</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="kpi-grid" id="kpiGrid"></section>
 
   <nav class="tabs">
-    <button class="tab active" data-tab="pipeline" onclick="switchTab('pipeline')">1. Opportunities &amp; Kanban</button>
-    <button class="tab" data-tab="checklists" onclick="switchTab('checklists')">2. Program Checklists &amp; LORs</button>
-    <button class="tab" data-tab="vault" onclick="switchTab('vault')">3. Master Document Vault</button>
-    <button class="tab" data-tab="crm" onclick="switchTab('crm')">4. Professor / Lab CRM</button>
-    <button class="tab" data-tab="profile" onclick="switchTab('profile')">5. My Profile &amp; Scout Status</button>
+    <button class="tab active" data-tab="pipeline" onclick="switchTab('pipeline')">1. Honeycomb Pipeline <span class="tab-pill" id="pill-pipeline">0</span></button>
+    <button class="tab" data-tab="checklists" onclick="switchTab('checklists')">2. Checklists &amp; LORs</button>
+    <button class="tab" data-tab="vault" onclick="switchTab('vault')">3. Master Vault <span class="tab-pill" id="pill-vault">0%</span></button>
+    <button class="tab" data-tab="crm" onclick="switchTab('crm')">4. Professor CRM <span class="tab-pill" id="pill-crm">0</span></button>
+    <button class="tab" data-tab="profile" onclick="switchTab('profile')">5. Detailed Profile &amp; Hive Accounts</button>
   </nav>
 
   <!-- TAB 1: PIPELINE -->
   <section id="tab-pipeline" class="panel active">
     <div class="toolbar">
-      <input type="text" id="searchInput" class="input search-input" placeholder="Search title, university, country, tags (e.g. optics, aerospace, funded)..." oninput="renderPipeline()" />
+      <input type="text" id="searchInput" class="input search-input" placeholder="Search title, university, country, tags... (Press '/' to search)" oninput="renderPipeline()" />
       <select id="trackFilter" onchange="renderPipeline()">
-        <option value="ALL">All Regions / Tracks</option>
+        <option value="ALL">Filter: All Tracks</option>
+        <option value="MY_TRACKS">Filter: ★ My Preferred Tracks</option>
         <option value="Europe">Europe</option>
-        <option value="Asia / Middle East">Asia / Middle East</option>
         <option value="North America">North America</option>
+        <option value="Asia / Middle East">Asia / Middle East</option>
         <option value="Bangladesh / Local">Bangladesh / Local</option>
         <option value="Global">Global</option>
       </select>
@@ -361,17 +764,42 @@
         <option value="MSc">MSc</option>
         <option value="Fellowship">Research Fellowship</option>
       </select>
-      <button class="btn" id="viewToggleBtn" onclick="toggleViewMode()">Switch to List View</button>
+      <select id="sortSelect" onchange="onSortChange()">
+        <option value="match">Sort: Best Match (For Me)</option>
+        <option value="deadline">Sort: Soonest Deadline</option>
+        <option value="track">Sort: By Track (A–Z)</option>
+        <option value="newest">Sort: Newest Discovered</option>
+        <option value="readiness">Sort: Doc Readiness</option>
+        <option value="title">Sort: Title (A–Z)</option>
+      </select>
+      <div class="segmented" id="viewModeGroup">
+        <button data-view="kanban" class="active" onclick="setViewMode('kanban')">Kanban</button>
+        <button data-view="tracks" onclick="setViewMode('tracks')">By Track</button>
+        <button data-view="list" onclick="setViewMode('list')">List</button>
+      </div>
     </div>
+
+    <div class="chips">
+      <div class="chip-group" id="quickChips">
+        <button class="chip active" data-chip="ALL" onclick="setQuickChip('ALL')">All Active</button>
+        <button class="chip" data-chip="SHORTLIST" onclick="setQuickChip('SHORTLIST')">★ My Shortlist (<span id="shortlistCount">0</span>)</button>
+        <button class="chip" data-chip="BEST_MATCH" onclick="setQuickChip('BEST_MATCH')">Best Match (&ge;70%)</button>
+        <button class="chip" data-chip="ELIGIBLE" onclick="setQuickChip('ELIGIBLE')">Eligible Match</button>
+        <button class="chip" data-chip="FUNDED" onclick="setQuickChip('FUNDED')">Fully Funded</button>
+        <button class="chip" data-chip="URGENT" onclick="setQuickChip('URGENT')">Due &le; 30d</button>
+        <button class="chip" data-chip="ARCHIVED" onclick="setQuickChip('ARCHIVED')">Archived (<span id="archivedCount">0</span>)</button>
+      </div>
+    </div>
+
     <div id="pipelineContainer"></div>
   </section>
 
   <!-- TAB 2: CHECKLISTS -->
   <section id="tab-checklists" class="panel">
     <div class="toolbar">
-      <label style="font-size:0.84rem;color:var(--muted);">Select Program:</label>
-      <select id="checklistProgramSelect" style="min-width:300px;flex:1;" onchange="renderChecklistTab()"></select>
-      <button class="btn btn-sm" onclick="resetProgramChecklist()">Reset to Template</button>
+      <label style="font-size:0.84rem;color:var(--muted);">Program:</label>
+      <select id="checklistProgramSelect" style="min-width:280px;flex:1;" onchange="renderChecklistTab()"></select>
+      <button class="btn btn-sm" onclick="resetProgramChecklist()">Reset Template</button>
     </div>
     <div id="checklistWorkspace"></div>
   </section>
@@ -379,7 +807,7 @@
   <!-- TAB 3: MASTER VAULT -->
   <section id="tab-vault" class="panel">
     <div class="toolbar" style="justify-content:space-between;">
-      <p style="font-size:0.86rem;color:var(--muted);">Core reusable documents shared across all grad school and fellowship applications.</p>
+      <p style="font-size:0.85rem;color:var(--muted);">Core reusable documents stored in BeeHive for <strong id="vaultOwnerName" style="color:var(--nectar);">this profile</strong>.</p>
       <button class="btn btn-primary btn-sm" onclick="addMasterDoc()">+ Add Document</button>
     </div>
     <div class="table-wrap">
@@ -400,30 +828,51 @@
 
   <!-- TAB 4: PROFESSOR CRM -->
   <section id="tab-crm" class="panel">
-    <div class="box" style="margin-bottom:16px;">
-      <h3>Add Prospective Supervisor / Lab</h3>
-      <div class="form-grid">
-        <div class="field"><label>Professor Name</label><input id="crmName" class="input" placeholder="Prof. Jane Doe" /></div>
-        <div class="field"><label>University / Institute</label><input id="crmUni" class="input" placeholder="EPFL / Max Planck / MIT" /></div>
-        <div class="field"><label>Lab / Research Focus</label><input id="crmLab" class="input" placeholder="Porous Media / Photonics" /></div>
-        <div class="field"><label>Email</label><input id="crmEmail" class="input" placeholder="j.doe@uni.edu" /></div>
-        <div class="field">
-          <label>Status</label>
-          <select id="crmStatus">
-            <option>To Contact</option>
-            <option>Emailed</option>
-            <option>Follow-up Due</option>
-            <option>Replied</option>
-            <option>Meeting Scheduled</option>
-            <option>Declined</option>
-          </select>
+    <div class="two-col" style="margin-bottom:16px;">
+      <div class="box">
+        <h3>Add Prospective Supervisor / Lab</h3>
+        <div class="form-grid">
+          <div class="field"><label>Professor Name *</label><input id="crmName" class="input" placeholder="Prof. Jane Doe" /></div>
+          <div class="field"><label>University / Institute</label><input id="crmUni" class="input" placeholder="EPFL / Max Planck / MIT" /></div>
+          <div class="field"><label>Lab / Research Focus</label><input id="crmLab" class="input" placeholder="Porous Media / Photonics" /></div>
+          <div class="field"><label>Email</label><input id="crmEmail" class="input" placeholder="j.doe@uni.edu" /></div>
+          <div class="field">
+            <label>Status</label>
+            <select id="crmStatus">
+              <option>To Contact</option>
+              <option>Emailed</option>
+              <option>Follow-up Due</option>
+              <option>Replied</option>
+              <option>Meeting Scheduled</option>
+              <option>Declined</option>
+            </select>
+          </div>
+          <div class="field"><label>Notes</label><input id="crmNotes" class="input" placeholder="Read recent paper on..." /></div>
         </div>
-        <div class="field"><label>Notes</label><input id="crmNotes" class="input" placeholder="Read 2026 paper on..." /></div>
+        <div style="margin-top:12px;">
+          <button class="btn btn-primary btn-sm" onclick="addProfessor()">+ Add to CRM</button>
+        </div>
       </div>
-      <div style="margin-top:12px;">
-        <button class="btn btn-primary btn-sm" onclick="addProfessor()">+ Add to CRM</button>
+
+      <div class="box">
+        <h3>Auto-Personalized Cold-Email Templates</h3>
+        <div class="tpl-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:0.82rem;color:var(--nectar);">1. Direct PhD / Funded Lab Inquiry</strong>
+            <button class="btn btn-xs btn-star" onclick="copyTemplate('tpl1')">Copy</button>
+          </div>
+          <pre id="tpl1"></pre>
+        </div>
+        <div class="tpl-card" style="margin-bottom:0;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:0.82rem;color:var(--nectar);">2. LinkedIn Opening Follow-Up</strong>
+            <button class="btn btn-xs btn-star" onclick="copyTemplate('tpl2')">Copy</button>
+          </div>
+          <pre id="tpl2"></pre>
+        </div>
       </div>
     </div>
+
     <div class="table-wrap">
       <table>
         <thead>
@@ -441,54 +890,158 @@
     </div>
   </section>
 
-  <!-- TAB 5: PROFILE & SCOUT -->
+  <!-- TAB 5: DETAILED PROFILE & ACCOUNTS -->
   <section id="tab-profile" class="panel">
     <div class="two-col">
       <div class="box">
-        <h3>My Academic Profile (Powers Eligibility Badges)</h3>
+        <h3>
+          <span>Detailed Academic Profile</span>
+          <button class="btn btn-primary btn-sm" onclick="saveProfile()">Save All Profile Details</button>
+        </h3>
+
+        <div class="section-divider" style="margin-top:4px;">Identity &amp; Education</div>
         <div class="form-grid">
-          <div class="field"><label>CGPA (out of 4.00)</label><input id="profCgpa" type="number" step="0.01" class="input" /></div>
-          <div class="field"><label>IELTS Overall (or 0 if not taken)</label><input id="profIelts" type="number" step="0.5" class="input" /></div>
-          <div class="field"><label>GRE Total (or 0 if not taken)</label><input id="profGre" type="number" class="input" /></div>
+          <div class="field"><label>Full Name</label><input id="profName" class="input" placeholder="Your Name" /></div>
+          <div class="field"><label>Email</label><input id="profEmail" class="input" placeholder="you@university.edu" /></div>
+          <div class="field"><label>University / Institution</label><input id="profUni" class="input" placeholder="e.g. MIST, BUET, MIT" /></div>
+          <div class="field"><label>Degree &amp; Major</label><input id="profMajor" class="input" placeholder="BSc in Aeronautical Engineering" /></div>
+          <div class="field"><label>CGPA</label><input id="profCgpa" type="number" step="0.01" class="input" /></div>
+          <div class="field"><label>CGPA Scale</label><input id="profScale" type="number" step="0.1" class="input" placeholder="4.00" /></div>
           <div class="field"><label>Expected BSc Completion</label><input id="profGrad" type="month" class="input" /></div>
+          <div class="field"><label>Target Intake Term</label><input id="profIntake" class="input" placeholder="Fall 2027" /></div>
+          <div class="field"><label>Nationality / Country</label><input id="profCountry" class="input" placeholder="Bangladesh" /></div>
+          <div class="field"><label>Portfolio / GitHub / Scholar URL</label><input id="profPortfolio" class="input" placeholder="https://github.com/..." /></div>
+        </div>
+
+        <div class="section-divider">Test Scores &amp; Eligibility</div>
+        <div class="form-grid">
           <div class="field">
-            <label>Medium of Instruction (MOI) Letter</label>
-            <select id="profMoi">
-              <option value="true">Available</option>
-              <option value="false">Not Yet</option>
+            <label>English Test Type</label>
+            <select id="profEngType">
+              <option value="IELTS">IELTS Academic</option>
+              <option value="TOEFL">TOEFL iBT</option>
+              <option value="None">Not Taken Yet</option>
             </select>
           </div>
-          <div class="field"><label>Publications / Manuscripts</label><input id="profPubs" type="number" class="input" /></div>
+          <div class="field"><label>English Score (IELTS / TOEFL)</label><input id="profIelts" type="number" step="0.5" class="input" placeholder="e.g. 7.5 or 100" /></div>
+          <div class="field">
+            <label>Medium of Instruction (MOI)</label>
+            <select id="profMoi">
+              <option value="true">Available</option>
+              <option value="false">Not Available</option>
+            </select>
+          </div>
+          <div class="field"><label>GRE Total (0 if not taken)</label><input id="profGre" type="number" class="input" placeholder="320" /></div>
+          <div class="field"><label>GRE Quant / Verbal (optional)</label><input id="profGreSplit" class="input" placeholder="Q: 165, V: 155" /></div>
+          <div class="field"><label>Publications / Preprints Count</label><input id="profPubs" type="number" class="input" /></div>
         </div>
-        <div style="margin-top:14px;">
-          <button class="btn btn-primary" onclick="saveProfile()">Save Profile &amp; Recalculate Eligibility</button>
+
+        <div class="section-divider">Research Focus &amp; Bio (Powers Match Score &amp; Emails)</div>
+        <div class="form-grid">
+          <div class="field" style="grid-column:1/-1;"><label>BSc Thesis / Capstone Topic</label><input id="profThesis" class="input" placeholder="e.g. Capillary rise in porous media & ablative composites" /></div>
+          <div class="field" style="grid-column:1/-1;"><label>Technical Skills (comma-separated)</label><input id="profSkills" class="input" placeholder="SolidWorks, Ansys Fluent, Python, MATLAB, PCB Design, Optics" /></div>
+          <div class="field" style="grid-column:1/-1;"><label>Short Bio / Research Statement Summary</label><textarea id="profBio" rows="3" class="input" placeholder="Brief summary of your research goals, lab experience, and achievements..."></textarea></div>
+        </div>
+
+        <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="saveProfile()">Save All Profile Details</button>
+          <button class="btn" onclick="exportActiveProfileBackup()">Export My Profile JSON</button>
         </div>
       </div>
-      <div class="box">
-        <h3>Automated Scouring Engine Status</h3>
-        <div id="scoutStatusBox" style="font-size:0.85rem;color:var(--muted);"></div>
+
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="box">
+          <h3>
+            <span>BeeHive Profiles (Multi-User)</span>
+            <button class="btn btn-star btn-xs" onclick="openNewProfileModal()">+ Create Profile</button>
+          </h3>
+          <p style="font-size:0.79rem;color:var(--muted);margin-bottom:10px;">
+            Anyone can create their own BeeHive profile with isolated tracks, checklists, vaults, and CRM.
+          </p>
+          <div class="profile-list" id="profileListBox"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-xs" onclick="exportFullWorkspace()">Export All Profiles</button>
+            <label class="btn btn-xs" style="cursor:pointer;">
+              Import Profile / Backup
+              <input type="file" accept=".json" style="display:none" onchange="importBackup(event)" />
+            </label>
+          </div>
+        </div>
+
+        <div class="box">
+          <h3>Automated Hive Scout Status</h3>
+          <div id="scoutStatusBox" style="font-size:0.84rem;color:var(--muted);"></div>
+        </div>
       </div>
     </div>
   </section>
 </main>
 
-<!-- ADD PROGRAM MODAL -->
-<div class="modal-backdrop" id="addModal">
+<footer>
+  <span style="color:var(--honey);">&#x2B22;</span> <strong>BeeHive</strong> — Automated Grad School &amp; Fellowship Pipeline • Private browser storage with daily GitHub Actions scouting
+</footer>
+
+<!-- NEW PROFILE MODAL -->
+<div class="modal-backdrop" id="newProfileModal" onclick="if(event.target===this) closeNewProfileModal()">
   <div class="modal">
     <div class="modal-header">
-      <h3>Add Custom Program / Fellowship</h3>
-      <button class="btn btn-sm" onclick="closeAddProgramModal()">Close</button>
+      <h3>&#x2B22; Create a BeeHive Profile</h3>
+      <button class="btn btn-sm" onclick="closeNewProfileModal()">Close</button>
     </div>
+    <p style="font-size:0.83rem;color:var(--muted);margin-bottom:14px;">
+      Pick a starter field preset to auto-populate research keywords and preferred tracks—you can customize every detail afterward.
+    </p>
     <div class="form-grid">
-      <div class="field" style="grid-column:1/-1;"><label>Program Title *</label><input id="mTitle" class="input" placeholder="e.g. ETH Zurich Excellence Scholarship" /></div>
-      <div class="field"><label>Institution *</label><input id="mInst" class="input" placeholder="ETH Zurich" /></div>
+      <div class="field"><label>Full Name *</label><input id="npName" class="input" placeholder="e.g. Ayesha Rahman" /></div>
+      <div class="field"><label>University</label><input id="npUni" class="input" placeholder="e.g. BUET / MIST / DU" /></div>
+      <div class="field"><label>Degree &amp; Major *</label><input id="npMajor" class="input" placeholder="e.g. BSc Computer Science" /></div>
+      <div class="field"><label>CGPA (out of 4.0)</label><input id="npCgpa" type="number" step="0.01" class="input" value="3.50" /></div>
+      <div class="field" style="grid-column:1/-1;">
+        <label>Field Preset (Auto-sets Keywords &amp; Match Scoring)</label>
+        <select id="npPreset">
+          <option value="aero_mat">Aerospace, Materials Science &amp; Optics/Photonics</option>
+          <option value="cs_ai">Computer Science, AI, ML &amp; Robotics</option>
+          <option value="eee_hw">Electrical, Embedded Systems &amp; Hardware</option>
+          <option value="bio_chem">Biomedical, Chemistry &amp; Life Sciences</option>
+          <option value="general">General STEM / Custom Blank</option>
+        </select>
+      </div>
+      <div class="field" style="grid-column:1/-1;">
+        <label>Preferred Tracks</label>
+        <div class="pill-row" id="npTrackPills"></div>
+      </div>
+    </div>
+    <div style="margin-top:16px;display:flex;justify-content:flex-end;gap:8px;">
+      <button class="btn" onclick="closeNewProfileModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="createNewProfile()">Create &amp; Switch Profile</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD / SMART-PASTE MODAL -->
+<div class="modal-backdrop" id="addModal" onclick="if(event.target===this) closeAddProgramModal()">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>&#x2B22; Add Program or Paste LinkedIn Notice</h3>
+      <button class="btn btn-sm" onclick="closeAddProgramModal()">Esc / Close</button>
+    </div>
+
+    <div class="paste-box">
+      <label>Quick-Extract from LinkedIn Post or Job Notice (Paste raw text below)</label>
+      <textarea id="rawPasteText" rows="3" class="input" style="width:100%;margin-bottom:8px;" placeholder="Paste a professor's LinkedIn post, email call, or scholarship blurb here..."></textarea>
+      <button class="btn btn-star btn-sm" onclick="parsePastedNotice()">Auto-Fill Fields from Text</button>
+    </div>
+
+    <div class="form-grid">
+      <div class="field" style="grid-column:1/-1;"><label>Program / Position Title *</label><input id="mTitle" class="input" placeholder="e.g. Funded PhD in Optical Metamaterials" /></div>
+      <div class="field"><label>Institution / PI *</label><input id="mInst" class="input" placeholder="ETH Zurich / Prof. Smith" /></div>
       <div class="field"><label>Country</label><input id="mCountry" class="input" placeholder="Switzerland" /></div>
       <div class="field">
         <label>Track / Region</label>
         <select id="mTrack">
           <option>Europe</option>
-          <option>Asia / Middle East</option>
           <option>North America</option>
+          <option>Asia / Middle East</option>
           <option>Bangladesh / Local</option>
           <option>Global</option>
         </select>
@@ -496,38 +1049,87 @@
       <div class="field">
         <label>Degree Type</label>
         <select id="mDegree">
-          <option>MSc</option>
           <option>Direct PhD</option>
+          <option>MSc</option>
           <option>Research Fellowship</option>
           <option>Direct PhD / MSc</option>
         </select>
       </div>
-      <div class="field"><label>Deadline (YYYY-MM-DD or Rolling)</label><input id="mDeadline" type="date" class="input" /></div>
+      <div class="field"><label>Deadline</label><input id="mDeadline" type="date" class="input" /></div>
       <div class="field"><label>Funding</label><input id="mFunding" class="input" placeholder="Fully Funded" /></div>
       <div class="field">
         <label>Checklist Template</label>
         <select id="mTemplate">
           <option value="eu_ms_phd">European MS / PhD</option>
+          <option value="linkedin_pi">Direct PI / LinkedIn Opening</option>
           <option value="us_grad">US / Canada Grad School</option>
           <option value="asia_fellowship">Asia / Middle East Fellowship</option>
           <option value="local_fellowship">Bangladesh / Local Fellowship</option>
         </select>
       </div>
       <div class="field"><label>Min CGPA (optional)</label><input id="mCgpa" type="number" step="0.05" class="input" placeholder="3.5" /></div>
-      <div class="field" style="grid-column:1/-1;"><label>Portal URL</label><input id="mUrl" class="input" placeholder="https://..." /></div>
-      <div class="field" style="grid-column:1/-1;"><label>Tags (comma-separated)</label><input id="mTags" class="input" placeholder="aerospace, materials, optics" /></div>
+      <div class="field" style="grid-column:1/-1;"><label>Portal or LinkedIn Post URL</label><input id="mUrl" class="input" placeholder="https://www.linkedin.com/posts/..." /></div>
+      <div class="field" style="grid-column:1/-1;"><label>Tags (comma-separated)</label><input id="mTags" class="input" placeholder="linkedin, optics, funded" /></div>
     </div>
     <div style="margin-top:16px;display:flex;justify-content:flex-end;gap:8px;">
       <button class="btn" onclick="closeAddProgramModal()">Cancel</button>
-      <button class="btn btn-primary" onclick="saveNewProgram()">Add Program</button>
+      <button class="btn btn-primary" onclick="saveNewProgram()">Save to Shortlist</button>
     </div>
   </div>
 </div>
 
-<script>
-const EMBEDDED_SEED = [{"id": "curated-imprs-light-to-life", "title": "IMPRS Physics of Light / From Light to Life (Direct-Entry PhD / Integrated MSc-PhD)", "institution": "Max Planck Institute for the Science of Light (MPL)", "country": "Germany", "track": "Europe", "degree_type": "Direct PhD / Integrated MSc-PhD", "funding": "Fully Funded (TV\u00f6D / Stipend)", "deadline": "2027-01-31", "url": "https://mpl.mpg.de/study-work-or-visit/imprs-physics-of-light/", "tags": ["optics", "photonics", "physics", "direct phd", "fully funded"], "requirements": {"min_cgpa": 3.5, "english": "IELTS 6.5 / TOEFL 90 (or MOI)", "gre": "Not Required", "moi_accepted": true}, "checklist_template": "eu_ms_phd", "source": "Curated Core Program", "discovered_at": "2026-12-16", "summary": "Direct-entry MSc-to-PhD and PhD track in optics, photonics, and biophotonics at Max Planck."}, {"id": "curated-epfl-e3", "title": "EPFL Excellence in Engineering (E3) & Master Excellence Fellowships", "institution": "EPFL (\u00c9cole Polytechnique F\u00e9d\u00e9rale de Lausanne)", "country": "Switzerland", "track": "Europe", "degree_type": "Research Fellowship / MSc", "funding": "Fully Funded Stipend + Travel", "deadline": "2027-02-01", "url": "https://www.epfl.ch/education/master/study/master-excellence-fellowships/", "tags": ["aerospace", "materials science", "optics", "engineering", "fellowship"], "requirements": {"min_cgpa": 3.6, "english": "IELTS 7.0 / TOEFL 95", "gre": "Not Required", "moi_accepted": false}, "checklist_template": "eu_ms_phd", "source": "Curated Core Program", "discovered_at": "2026-12-16", "summary": "Competitive engineering research fellowship and Master's excellence funding in Lausanne."}, {"id": "curated-erasmus-mundus", "title": "Erasmus Mundus Joint Masters (SpaceMaster / AMASE Materials / Europhotonics)", "institution": "European Commission Consortium", "country": "EU (Multi-Country)", "track": "Europe", "degree_type": "MSc", "funding": "Fully Funded (\u20ac1,400/mo + Tuition)", "deadline": "2027-01-15", "url": "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en", "tags": ["space engineering", "materials science", "photonics", "aerospace", "fully funded"], "requirements": {"min_cgpa": 3.3, "english": "IELTS 6.5 / TOEFL 90", "gre": "Not Required", "moi_accepted": false}, "checklist_template": "eu_ms_phd", "source": "Curated Core Program", "discovered_at": "2026-12-16", "summary": "Joint European MSc degrees in Space Science (SpaceMaster), Advanced Materials (AMASE), and Photonics."}, {"id": "curated-kaust-msphd", "title": "KAUST Fellowship (MS / MS-PhD in Mechanical, Aerospace & Materials)", "institution": "King Abdullah University of Science and Technology", "country": "Saudi Arabia", "track": "Asia / Middle East", "degree_type": "Direct PhD / MSc", "funding": "Fully Funded ($20k-$30k/yr + Housing)", "deadline": "2027-01-11", "url": "https://admissions.kaust.edu.sa/", "tags": ["fluid dynamics", "materials science", "porous media", "optics", "fully funded"], "requirements": {"min_cgpa": 3.5, "english": "IELTS 6.5 / TOEFL 79", "gre": "Optional (Recommended)", "moi_accepted": false}, "checklist_template": "asia_fellowship", "source": "Curated Core Program", "discovered_at": "2026-12-16", "summary": "Every admitted student receives the KAUST Fellowship covering full tuition, stipend, housing, and relocation."}, {"id": "curated-nus-singa", "title": "SINGA (Singapore International Graduate Award) - Direct PhD", "institution": "NUS / NTU / A*STAR", "country": "Singapore", "track": "Asia / Middle East", "degree_type": "Direct PhD", "funding": "Fully Funded (S$2,700-3,200/mo + Tuition)", "deadline": "2027-06-01", "url": "https://www.a-star.edu.sg/Scholarships/for-graduate-studies/singapore-international-graduate-award-singa", "tags": ["materials science", "aerospace", "photonics", "direct phd", "fully funded"], "requirements": {"min_cgpa": 3.5, "english": "IELTS 6.5 / TOEFL 85 (Optional at initial stage)", "gre": "Optional", "moi_accepted": true}, "checklist_template": "asia_fellowship", "source": "Curated Core Program", "discovered_at": "2026-12-16", "summary": "Direct-entry PhD right after BSc in Science and Engineering across NUS, NTU, SUTD, and A*STAR labs."}, {"id": "curated-most-nst", "title": "NST Fellowship (National Science & Technology Fellowship)", "institution": "Ministry of Science and Technology (MOST)", "country": "Bangladesh", "track": "Bangladesh / Local", "degree_type": "Research Fellowship / MSc", "funding": "Government Research Stipend", "deadline": "2027-06-30", "url": "https://most.gov.bd/", "tags": ["engineering", "materials science", "fellowship", "bangladesh"], "requirements": {"min_cgpa": 3.0, "english": "Not Required", "gre": "Not Required", "moi_accepted": true}, "checklist_template": "local_fellowship", "source": "Curated Core Program", "discovered_at": "2026-12-16", "summary": "Annual national research fellowship for MSc/MPhil/PhD researchers in engineering and physical sciences."}, {"id": "curated-sparrso-fellowship", "title": "SPARRSO Space & Remote Sensing Research Fellowship", "institution": "Bangladesh Space Research and Remote Sensing Organization", "country": "Bangladesh", "track": "Bangladesh / Local", "degree_type": "Research Fellowship", "funding": "Funded Research Grant", "deadline": "2027-10-15", "url": "https://sparrso.gov.bd/", "tags": ["space engineering", "cubesat", "aerospace", "remote sensing", "fellowship"], "requirements": {"min_cgpa": 3.25, "english": "Not Required", "gre": "Not Required", "moi_accepted": true}, "checklist_template": "local_fellowship", "source": "Curated Core Program", "discovered_at": "2026-12-16", "summary": "Post-BSc research fellowship focused on CubeSat, satellite payload, and space technology development."}, {"id": "curated-daad-research", "title": "DAAD Study Scholarships & Research Grants for Graduates", "institution": "DAAD (German Academic Exchange Service)", "country": "Germany", "track": "Europe", "degree_type": "MSc / Research Fellowship", "funding": "Fully Funded (\u20ac992-\u20ac1,300/mo + Travel)", "deadline": "2027-10-31", "url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/", "tags": ["aerospace", "materials science", "optics", "fully funded"], "requirements": {"min_cgpa": 3.3, "english": "IELTS 6.5 / TOEFL 90", "gre": "Not Required", "moi_accepted": false}, "checklist_template": "eu_ms_phd", "source": "Curated Core Program", "discovered_at": "2026-12-16", "summary": "Flagship German government scholarship for MSc degrees and short/long-term research stays."}];
+<div class="toast" id="toast"></div>
 
-const STAGES = ["Discovered", "Shortlisted", "Preparing Docs", "Applied", "Interview / Result"];
+<script>
+const EMBEDDED_SEED = [{"id": "curated-imprs-light-to-life", "title": "IMPRS Physics of Light / From Light to Life (Direct-Entry PhD / Integrated MSc-PhD)", "institution": "Max Planck Institute for the Science of Light (MPL)", "country": "Germany", "track": "Europe", "degree_type": "Direct PhD / Integrated MSc-PhD", "funding": "Fully Funded (TV\u00f6D / Stipend)", "deadline": "2027-01-31", "url": "https://mpl.mpg.de/study-work-or-visit/imprs-physics-of-light/", "tags": ["optics", "photonics", "physics", "direct phd", "fully funded"], "requirements": {"min_cgpa": 3.5, "english": "IELTS 6.5 / TOEFL 90 (or MOI)", "gre": "Not Required", "moi_accepted": true}, "checklist_template": "eu_ms_phd", "source": "Curated Core Program", "discovered_at": "2026-12-16", "summary": "Direct-entry MSc-to-PhD and PhD track in optics, photonics, and biophotonics at Max Planck."}, {"id": "curated-epfl-e3", "title": "EPFL Excellence in Engineering (E3) & Master Excellence Fellowships", "institution": "EPFL (\u00c9cole Polytechnique F\u00e9d\u00e9rale de Lausanne)", "country": "Switzerland", "track": "Europe", "degree_type": "Research Fellowship / MSc", "funding": "Fully Funded Stipend + Travel", "deadline": "2027-02-01", "url": "https://www.epfl.ch/education/master/study/master-excellence-fellowships/", "tags": ["aerospace", "materials science", "optics", "engineering", "robotics", "fellowship"], "requirements": {"min_cgpa": 3.6, "english": "IELTS 7.0 / TOEFL 95", "gre": "Not Required", "moi_accepted": false}, "checklist_template": "eu_ms_phd", "source": "Curated Core Program", "discovered_at": "2026-12-16", "summary": "Competitive engineering research fellowship and Master's excellence funding in Lausanne."}, {"id": "curated-erasmus-mundus", "title": "Erasmus Mundus Joint Masters (SpaceMaster / AMASE Materials / Europhotonics / AI)", "institution": "European Commission Consortium", "country": "EU (Multi-Country)", "track": "Europe", "degree_type": "MSc", "funding": "Fully Funded (\u20ac1,400/mo + Tuition)", "deadline": "2027-01-15", "url": "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en", "tags": ["space engineering", "materials science", "photonics", "aerospace", "computer science", "fully funded"], "requirements": {"min_cgpa": 3.3, "english": "IELTS 6.5 / TOEFL 90", "gre": "Not Required", "moi_accepted": false}, "checklist_template": "eu_ms_phd", "source": "Curated Core Program", "discovered_at": "2026-12-16", "summary": "Joint European MSc degrees in Space Science, Advanced Materials, Photonics, and Interdisciplinary STEM."}, {"id": "curated-kaust-msphd", "title": "KAUST Fellowship (MS / MS-PhD in Mechanical, Aerospace, Materials & CS)", "institution": "King Abdullah University of Science and Technology", "country": "Saudi Arabia", "track": "Asia / Middle East", "degree_type": "Direct PhD / MSc", "funding": "Fully Funded ($20k-$30k/yr + Housing)", "deadline": "2027-01-11", "url": "https://admissions.kaust.edu.sa/", "tags": ["fluid dynamics", "materials science", "porous media", "optics", "computer science", "fully funded"], "requirements": {"min_cgpa": 3.5, "english": "IELTS 6.5 / TOEFL 79", "gre": "Optional (Recommended)", "moi_accepted": false}, "checklist_template": "asia_fellowship", "source": "Curated Core Program", "discovered_at": "2026-12-16", "summary": "Every admitted student receives the KAUST Fellowship covering full tuition, stipend, housing, and relocation."}, {"id": "curated-nus-singa", "title": "SINGA (Singapore International Graduate Award) - Direct PhD", "institution": "NUS / NTU / A*STAR", "country": "Singapore", "track": "Asia / Middle East", "degree_type": "Direct PhD", "funding": "Fully Funded (S$2,700-3,200/mo + Tuition)", "deadline": "2027-06-01", "url": "https://www.a-star.edu.sg/Scholarships/for-graduate-studies/singapore-international-graduate-award-singa", "tags": ["materials science", "aerospace", "photonics", "biomedical", "computer science", "direct phd", "fully funded"], "requirements": {"min_cgpa": 3.5, "english": "IELTS 6.5 / TOEFL 85 (Optional at initial stage)", "gre": "Optional", "moi_accepted": true}, "checklist_template": "asia_fellowship", "source": "Curated Core Program", "discovered_at": "2026-12-16", "summary": "Direct-entry PhD right after BSc in Science and Engineering across NUS, NTU, SUTD, and A*STAR labs."}, {"id": "curated-most-nst", "title": "NST Fellowship (National Science & Technology Fellowship)", "institution": "Ministry of Science and Technology (MOST)", "country": "Bangladesh", "track": "Bangladesh / Local", "degree_type": "Research Fellowship / MSc", "funding": "Government Research Stipend", "deadline": "2027-06-30", "url": "https://most.gov.bd/", "tags": ["engineering", "materials science", "biology", "physics", "fellowship", "bangladesh"], "requirements": {"min_cgpa": 3.0, "english": "Not Required", "gre": "Not Required", "moi_accepted": true}, "checklist_template": "local_fellowship", "source": "Curated Core Program", "discovered_at": "2026-12-16", "summary": "Annual national research fellowship for MSc/MPhil/PhD researchers in engineering and physical sciences."}, {"id": "curated-sparrso-fellowship", "title": "SPARRSO Space & Remote Sensing Research Fellowship", "institution": "Bangladesh Space Research and Remote Sensing Organization", "country": "Bangladesh", "track": "Bangladesh / Local", "degree_type": "Research Fellowship", "funding": "Funded Research Grant", "deadline": "2027-10-15", "url": "https://sparrso.gov.bd/", "tags": ["space engineering", "cubesat", "aerospace", "remote sensing", "fellowship"], "requirements": {"min_cgpa": 3.25, "english": "Not Required", "gre": "Not Required", "moi_accepted": true}, "checklist_template": "local_fellowship", "source": "Curated Core Program", "discovered_at": "2026-12-16", "summary": "Post-BSc research fellowship focused on CubeSat, satellite payload, and space technology development."}, {"id": "curated-daad-research", "title": "DAAD Study Scholarships & Research Grants for Graduates", "institution": "DAAD (German Academic Exchange Service)", "country": "Germany", "track": "Europe", "degree_type": "MSc / Research Fellowship", "funding": "Fully Funded (\u20ac992-\u20ac1,300/mo + Travel)", "deadline": "2027-10-31", "url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/", "tags": ["aerospace", "materials science", "optics", "engineering", "fully funded"], "requirements": {"min_cgpa": 3.3, "english": "IELTS 6.5 / TOEFL 90", "gre": "Not Required", "moi_accepted": false}, "checklist_template": "eu_ms_phd", "source": "Curated Core Program", "discovered_at": "2026-12-16", "summary": "Flagship German government scholarship for MSc degrees and short/long-term research stays."}, {"id": "curated-fulbright-foreign", "title": "Fulbright Foreign Student Program (MSc / PhD in USA)", "institution": "U.S. Department of State / IIE", "country": "United States", "track": "North America", "degree_type": "MSc / Direct PhD", "funding": "Fully Funded (Tuition + Stipend + Airfare)", "deadline": "2027-05-15", "url": "https://foreign.fulbrightonline.org/", "tags": ["engineering", "science", "aerospace", "materials science", "computer science", "fully funded"], "requirements": {"min_cgpa": 3.5, "english": "IELTS 7.0 / TOEFL 90", "gre": "Required", "moi_accepted": false}, "checklist_template": "us_grad", "source": "Curated Core Program", "discovered_at": "2026-12-16", "summary": "Flagship U.S. government graduate fellowship open to international BSc graduates across all disciplines."}, {"id": "curated-mitacs-accelerate", "title": "Canada Graduate Research Fellowships & Direct-Entry MSc/PhD Funding", "institution": "Canadian Research Universities (UofT / UBC / McGill / Waterloo)", "country": "Canada", "track": "North America", "degree_type": "MSc / Direct PhD", "funding": "Funded Assistantship (RA/TA + Tuition)", "deadline": "2027-01-15", "url": "https://www.mitacs.ca/our-programs/", "tags": ["aerospace", "robotics", "materials science", "computer science", "optics", "funded"], "requirements": {"min_cgpa": 3.5, "english": "IELTS 7.0 / TOEFL 93", "gre": "Optional", "moi_accepted": false}, "checklist_template": "us_grad", "source": "Curated Core Program", "discovered_at": "2026-12-16", "summary": "Thesis-based funded graduate research degrees and industry-linked fellowships across Canadian labs."}];
+
+const ALL_TRACKS = ["Europe", "North America", "Asia / Middle East", "Bangladesh / Local", "Global"];
+const ALL_DEGREES = ["MSc", "Direct PhD", "Research Fellowship"];
+const FUNDING_MODES = [
+  { id: "any", label: "Any Funding" },
+  { id: "funded", label: "Fully Funded / Stipend Preferred" }
+];
+
+const FIELD_PRESETS = {
+  aero_mat: {
+    major: "BSc in Aeronautical Engineering",
+    keywords: ["aerospace", "materials science", "optics", "photonics", "fluid dynamics", "porous media", "space engineering", "cubesat"],
+    skills: "SolidWorks, Ansys Fluent, MATLAB, Python, 3D Printing, PCB Design, Experimental Fluid Mechanics",
+    tracks: ["Europe", "Asia / Middle East", "Bangladesh / Local"]
+  },
+  cs_ai: {
+    major: "BSc in Computer Science & Engineering",
+    keywords: ["computer science", "machine learning", "ai", "robotics", "systems", "vision", "fellowship"],
+    skills: "Python, PyTorch, C++, Linux, Distributed Systems, Git",
+    tracks: ["North America", "Europe", "Asia / Middle East"]
+  },
+  eee_hw: {
+    major: "BSc in Electrical & Electronic Engineering",
+    keywords: ["embedded systems", "photonics", "optics", "robotics", "semiconductor", "signal processing", "engineering"],
+    skills: "STM32, ESP32, KiCad, MATLAB, Verilog, Signal Processing",
+    tracks: ["Europe", "North America", "Asia / Middle East"]
+  },
+  bio_chem: {
+    major: "BSc in Biomedical / Chemical Engineering",
+    keywords: ["biomedical", "biology", "materials science", "chemistry", "microfluidics", "photonics", "fellowship"],
+    skills: "Lab Characterization, Microscopy, Data Analysis, Python, Spectroscopy",
+    tracks: ["Europe", "North America", "Global"]
+  },
+  general: {
+    major: "BSc in Engineering / Science",
+    keywords: ["engineering", "science", "fully funded", "fellowship", "master", "direct phd"],
+    skills: "Research Methods, Technical Writing, Python, Data Analysis",
+    tracks: ["Europe", "North America", "Asia / Middle East", "Global"]
+  }
+};
+
+const STAGES = [
+  { name: "Discovered", color: "#9c8b6f" },
+  { name: "Shortlisted", color: "#fbbf24" },
+  { name: "Preparing Docs", color: "#f59e0b" },
+  { name: "Applied", color: "#22c55e" },
+  { name: "Interview / Result", color: "#ea580c" }
+];
 
 const CHECKLIST_TEMPLATES = {
   eu_ms_phd: [
@@ -541,10 +1143,18 @@ const CHECKLIST_TEMPLATES = {
     "Passport Bio-Page Scan",
     "Portfolio / GitHub / Publications PDF"
   ],
+  linkedin_pi: [
+    "Tailored 2-Page Research CV (Highlighting Relevant Lab Skills)",
+    "Concise Cover Email / 1-Page Research Pitch to PI",
+    "Unofficial BSc Transcript PDF",
+    "Thesis Abstract / Prototype Portfolio Link",
+    "2 Referee Names & Emails Ready",
+    "Formal Portal Application (if requested after PI reply)"
+  ],
   us_grad: [
     "Statement of Purpose (SOP - Tailored to Target Lab)",
     "Personal History / Diversity Statement (if requested)",
-    "Academic CV (Publications, Projects, Hardware/CFD)",
+    "Academic CV (Publications, Projects, Research)",
     "Official / Unofficial BSc Transcripts",
     "Official IELTS / TOEFL Score Report Sent",
     "GRE General Score Report (if required)",
@@ -554,7 +1164,7 @@ const CHECKLIST_TEMPLATES = {
   asia_fellowship: [
     "Online Application Form Completed",
     "Statement of Purpose / Research Interest Statement",
-    "Academic CV with Research & Prototype Highlights",
+    "Academic CV with Research Highlights",
     "Official BSc Transcript & Degree / Provisional Certificate",
     "English Test Report (IELTS/TOEFL) or MOI",
     "2–3 Referee Recommendations Submitted",
@@ -563,11 +1173,11 @@ const CHECKLIST_TEMPLATES = {
   ],
   local_fellowship: [
     "Official Application Form (Online / Printed)",
-    "Research Proposal Aligned with National Priority / Agency",
+    "Research Proposal Aligned with Agency Priority",
     "Attested BSc Transcript & Provisional Certificate",
-    "Attested SSC & HSC Certificates and Marksheets",
+    "Attested Secondary & Higher Secondary Certificates",
     "Supervisor Consent / Forwarding Letter from Department Head",
-    "National ID (NID) Copy & Passport-Size Photographs",
+    "National ID Copy & Passport-Size Photographs",
     "CV with Technical Projects & Publications",
     "No-Objection Certificate / Undertaking (if required)"
   ]
@@ -576,93 +1186,449 @@ const CHECKLIST_TEMPLATES = {
 const DEFAULT_MASTER_VAULT = [
   { id: "v1", name: "Official BSc Transcript (Latest Semester)", status: "In Progress", expiry: "", notes: "Request stamped copy + grading scale" },
   { id: "v2", name: "Provisional / Final BSc Degree Certificate", status: "Missing", expiry: "", notes: "Collect immediately after final defense" },
-  { id: "v3", name: "SSC & HSC Certificates + Marksheets (Scanned PDF)", status: "Ready", expiry: "", notes: "Required for local fellowships & some EU portals" },
-  { id: "v4", name: "Master Academic CV (LaTeX / PDF)", status: "In Progress", expiry: "", notes: "Include thesis, publications, DBF/hardware leadership" },
+  { id: "v3", name: "Secondary & High School Certificates (Scanned PDF)", status: "Ready", expiry: "", notes: "Required for local fellowships & some EU portals" },
+  { id: "v4", name: "Master Academic CV (LaTeX / PDF)", status: "In Progress", expiry: "", notes: "Include thesis, publications, and projects" },
   { id: "v5", name: "Passport (Bio-Page High-Res Scan)", status: "Ready", expiry: "2030-01-01", notes: "Check 6-month validity rule" },
   { id: "v6", name: "IELTS Academic / TOEFL iBT Score Report", status: "Missing", expiry: "", notes: "Valid for 2 years from test date" },
-  { id: "v7", name: "Medium of Instruction (MOI) Letter", status: "In Progress", expiry: "", notes: "Get on official university letterhead" },
+  { id: "v7", name: "Medium of Instruction (MOI) Letter", status: "In Progress", expiry: "", notes: "Official university letterhead" },
   { id: "v8", name: "GRE Score Report (if targeting US)", status: "Missing", expiry: "", notes: "Valid for 5 years" },
   { id: "v9", name: "Digital Passport-Size Photo (White BG)", status: "Ready", expiry: "", notes: "300 DPI JPEG/PNG" },
   { id: "v10", name: "Research Portfolio / Preprints & Code Links", status: "In Progress", expiry: "", notes: "Compiled PDF + GitHub links" }
 ];
 
-const STORAGE_KEY = "grad_fellowship_pipeline_v1";
+const WORKSPACE_KEY = "grad_fellowship_workspace_v2";
+const LEGACY_V1_KEY = "grad_fellowship_pipeline_v1";
 
 let allOpportunities = [];
 let lastRunMeta = null;
 let viewMode = "kanban";
+let activeChip = "ALL";
+let draggedId = null;
+let prefsCollapsed = false;
+let modalSelectedTracks = ["Europe", "North America", "Asia / Middle East"];
 
-let userState = loadState();
+let workspace = loadWorkspace();
 
-function defaultState() {
+function makeDefaultUserAccount(opts = {}) {
+  const preset = FIELD_PRESETS[opts.preset || "aero_mat"] || FIELD_PRESETS.general;
   return {
-    stages: { "curated-imprs-light-to-life": "Shortlisted", "curated-epfl-e3": "Shortlisted" },
-    customPrograms: [],
-    checklists: {},
-    lors: {},
-    sopNotes: {},
-    masterVault: JSON.parse(JSON.stringify(DEFAULT_MASTER_VAULT)),
-    crm: [],
-    profile: { cgpa: 3.60, ielts: 0, gre: 0, grad: "2027-02", moi: true, pubs: 1 }
+    id: opts.id || ("user-" + Date.now() + "-" + Math.floor(Math.random() * 1000)),
+    createdAt: new Date().toISOString().slice(0, 10),
+    profile: {
+      name: opts.name || "My Profile",
+      email: opts.email || "",
+      uni: opts.uni || "",
+      major: opts.major || preset.major,
+      cgpa: opts.cgpa ?? 3.60,
+      scale: opts.scale ?? 4.00,
+      grad: opts.grad || "2027-02",
+      intake: opts.intake || "Fall 2027",
+      country: opts.country || "",
+      portfolio: opts.portfolio || "",
+      engType: opts.engType || "IELTS",
+      ielts: opts.ielts ?? 0,
+      moi: opts.moi ?? true,
+      gre: opts.gre ?? 0,
+      greSplit: opts.greSplit || "",
+      pubs: opts.pubs ?? 0,
+      thesis: opts.thesis || "",
+      skills: opts.skills || preset.skills,
+      bio: opts.bio || ""
+    },
+    preferences: {
+      preferredTracks: opts.tracks ? [...opts.tracks] : [...preset.tracks],
+      targetDegrees: ["MSc", "Direct PhD", "Research Fellowship"],
+      fundingMode: "funded",
+      keywords: [...preset.keywords],
+      onlyPreferredTracks: false,
+      hideClosed: true,
+      defaultSort: "match"
+    },
+    stages: opts.stages || { "curated-imprs-light-to-life": "Shortlisted", "curated-epfl-e3": "Shortlisted" },
+    archivedIds: opts.archivedIds || [],
+    customPrograms: opts.customPrograms || [],
+    checklists: opts.checklists || {},
+    lors: opts.lors || {},
+    sopNotes: opts.sopNotes || {},
+    masterVault: opts.masterVault || JSON.parse(JSON.stringify(DEFAULT_MASTER_VAULT)),
+    crm: opts.crm || []
   };
 }
 
-function loadState() {
+function loadWorkspace() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return defaultState();
-    const parsed = JSON.parse(raw);
-    return Object.assign(defaultState(), parsed);
+    const raw = localStorage.getItem(WORKSPACE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.users) && parsed.users.length) {
+        if (!parsed.users.some(u => u.id === parsed.activeUserId)) {
+          parsed.activeUserId = parsed.users[0].id;
+        }
+        return parsed;
+      }
+    }
+    const v1Raw = localStorage.getItem(LEGACY_V1_KEY);
+    if (v1Raw) {
+      const v1 = JSON.parse(v1Raw);
+      const migrated = makeDefaultUserAccount({
+        id: "user-primary",
+        name: "Primary Profile",
+        cgpa: v1.profile?.cgpa ?? 3.60,
+        ielts: v1.profile?.ielts ?? 0,
+        gre: v1.profile?.gre ?? 0,
+        grad: v1.profile?.grad || "2027-02",
+        moi: v1.profile?.moi ?? true,
+        pubs: v1.profile?.pubs ?? 1,
+        stages: v1.stages,
+        archivedIds: v1.archivedIds,
+        customPrograms: v1.customPrograms,
+        checklists: v1.checklists,
+        lors: v1.lors,
+        sopNotes: v1.sopNotes,
+        masterVault: v1.masterVault,
+        crm: v1.crm
+      });
+      return { activeUserId: migrated.id, users: [migrated] };
+    }
   } catch (e) {
-    return defaultState();
+    console.warn("Workspace load fallback:", e);
   }
+  const first = makeDefaultUserAccount({ id: "user-default", name: "Default Researcher" });
+  return { activeUserId: first.id, users: [first] };
 }
 
-function saveState() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(userState));
+function saveWorkspace() {
+  localStorage.setItem(WORKSPACE_KEY, JSON.stringify(workspace));
+}
+
+function activeUser() {
+  return workspace.users.find(u => u.id === workspace.activeUserId) || workspace.users[0];
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
 }
 
 async function init() {
   try {
     const res = await fetch("data/opportunities.json?t=" + Date.now());
-    if (res.ok) {
-      allOpportunities = await res.json();
-    } else {
-      allOpportunities = EMBEDDED_SEED;
-    }
+    allOpportunities = res.ok ? await res.json() : EMBEDDED_SEED;
   } catch (e) {
     allOpportunities = EMBEDDED_SEED;
   }
 
   try {
     const metaRes = await fetch("data/last_run.json?t=" + Date.now());
-    if (metaRes.ok) {
-      lastRunMeta = await metaRes.json();
-    }
+    if (metaRes.ok) lastRunMeta = await metaRes.json();
   } catch (e) {
     lastRunMeta = null;
   }
 
   updateHeaderBanner();
-  populateProfileForm();
+  syncUIWithActiveUser();
   renderAll();
+}
+
+function syncUIWithActiveUser() {
+  const u = activeUser();
+  document.getElementById("sortSelect").value = u.preferences.defaultSort || "match";
+  populateProfileForm();
+  renderHeaderSwitcher();
+}
+
+function getInitials(name) {
+  const parts = (name || "U").trim().split(/\s+/);
+  return ((parts[0]?.[0] || "") + (parts[1]?.[0] || "")).toUpperCase() || "U";
+}
+
+function renderHeaderSwitcher() {
+  const u = activeUser();
+  document.getElementById("headerAvatar").textContent = getInitials(u.profile.name);
+  const sel = document.getElementById("headerProfileSelect");
+  sel.innerHTML = workspace.users.map(usr =>
+    `<option value="${usr.id}" ${usr.id === u.id ? "selected" : ""}>${escapeHtml(usr.profile.name)}</option>`
+  ).join("");
+}
+
+function switchProfile(userId) {
+  if (!workspace.users.some(u => u.id === userId)) return;
+  workspace.activeUserId = userId;
+  saveWorkspace();
+  syncUIWithActiveUser();
+  renderAll();
+  showToast(`Switched to ${activeUser().profile.name}`);
+}
+
+function openNewProfileModal() {
+  modalSelectedTracks = ["Europe", "North America", "Asia / Middle East"];
+  renderModalTrackPills();
+  document.getElementById("npName").value = "";
+  document.getElementById("npUni").value = "";
+  document.getElementById("npMajor").value = "";
+  document.getElementById("newProfileModal").classList.add("open");
+}
+function closeNewProfileModal() {
+  document.getElementById("newProfileModal").classList.remove("open");
+}
+function renderModalTrackPills() {
+  document.getElementById("npTrackPills").innerHTML = ALL_TRACKS.map(tr => {
+    const on = modalSelectedTracks.includes(tr);
+    return `<button type="button" class="toggle-pill ${on ? 'on' : ''}" onclick="toggleModalTrack('${tr}')">${on ? '✓ ' : ''}${tr}</button>`;
+  }).join("");
+}
+function toggleModalTrack(tr) {
+  if (modalSelectedTracks.includes(tr)) {
+    modalSelectedTracks = modalSelectedTracks.filter(x => x !== tr);
+  } else {
+    modalSelectedTracks.push(tr);
+  }
+  renderModalTrackPills();
+}
+function createNewProfile() {
+  const name = document.getElementById("npName").value.trim();
+  const major = document.getElementById("npMajor").value.trim();
+  const presetKey = document.getElementById("npPreset").value;
+  if (!name) return showToast("Please enter a name for the profile");
+
+  const newAcc = makeDefaultUserAccount({
+    name,
+    uni: document.getElementById("npUni").value.trim(),
+    major: major || FIELD_PRESETS[presetKey].major,
+    cgpa: parseFloat(document.getElementById("npCgpa").value) || 3.50,
+    preset: presetKey,
+    tracks: modalSelectedTracks.length ? modalSelectedTracks : ["Europe", "Global"],
+    stages: {}
+  });
+  workspace.users.push(newAcc);
+  workspace.activeUserId = newAcc.id;
+  saveWorkspace();
+  closeNewProfileModal();
+  syncUIWithActiveUser();
+  renderAll();
+  showToast(`Welcome to BeeHive, ${name}!`);
+}
+function deleteProfile(userId) {
+  if (workspace.users.length <= 1) return showToast("You must keep at least one profile");
+  const target = workspace.users.find(u => u.id === userId);
+  if (!confirm(`Delete profile "${target?.profile?.name}" and all its saved checklists/CRM?`)) return;
+  workspace.users = workspace.users.filter(u => u.id !== userId);
+  if (workspace.activeUserId === userId) workspace.activeUserId = workspace.users[0].id;
+  saveWorkspace();
+  syncUIWithActiveUser();
+  renderAll();
+  showToast("Profile deleted");
+}
+
+/* PREFERENCES PANEL */
+function togglePrefsPanel() {
+  prefsCollapsed = !prefsCollapsed;
+  document.getElementById("prefsBody").classList.toggle("collapsed", prefsCollapsed);
+  document.getElementById("prefsCollapseBtn").textContent = prefsCollapsed ? "Customize Preferences" : "Hide Preferences";
+}
+
+function renderPreferencesPanel() {
+  const u = activeUser();
+  const pr = u.preferences;
+  document.getElementById("prefsGreeting").textContent = `${u.profile.name}'s Hive Preferences`;
+  document.getElementById("prefsSummaryBadge").textContent =
+    pr.preferredTracks.length ? `${pr.preferredTracks.length} Preferred Track(s) • ${pr.keywords.length} Keywords` : "All Tracks";
+
+  const btnTracks = document.getElementById("btnOnlyMyTracks");
+  btnTracks.textContent = `My Tracks Only: ${pr.onlyPreferredTracks ? "ON" : "OFF"}`;
+  btnTracks.classList.toggle("btn-success", !!pr.onlyPreferredTracks);
+
+  const btnClosed = document.getElementById("btnHideClosed");
+  btnClosed.textContent = `Hide Closed: ${pr.hideClosed ? "ON" : "OFF"}`;
+  btnClosed.classList.toggle("btn-success", !!pr.hideClosed);
+
+  document.getElementById("prefTracksPills").innerHTML = ALL_TRACKS.map(tr => {
+    const on = pr.preferredTracks.includes(tr);
+    return `<button class="toggle-pill ${on ? 'on' : ''}" onclick="togglePrefTrack('${tr}')">${on ? '✓ ' : ''}${tr}</button>`;
+  }).join("");
+
+  document.getElementById("prefDegreesPills").innerHTML = ALL_DEGREES.map(deg => {
+    const on = pr.targetDegrees.includes(deg);
+    return `<button class="toggle-pill ${on ? 'on-green' : ''}" onclick="togglePrefDegree('${deg}')">${on ? '✓ ' : ''}${deg}</button>`;
+  }).join("");
+
+  document.getElementById("prefFundingPills").innerHTML = FUNDING_MODES.map(fm => {
+    const on = pr.fundingMode === fm.id;
+    return `<button class="toggle-pill ${on ? 'on' : ''}" onclick="setFundingMode('${fm.id}')">${fm.label}</button>`;
+  }).join("");
+
+  document.getElementById("prefKeywordsPills").innerHTML = pr.keywords.length
+    ? pr.keywords.map((kw, i) => `<span class="kw-pill">${escapeHtml(kw)} <button onclick="removePrefKeyword(${i})">&times;</button></span>`).join("")
+    : `<span style="font-size:0.76rem;color:var(--muted);">No keywords yet — add interests below.</span>`;
+}
+
+function togglePrefTrack(tr) {
+  const pr = activeUser().preferences;
+  if (pr.preferredTracks.includes(tr)) {
+    pr.preferredTracks = pr.preferredTracks.filter(x => x !== tr);
+  } else {
+    pr.preferredTracks.push(tr);
+  }
+  saveWorkspace(); renderAll();
+}
+function togglePrefDegree(deg) {
+  const pr = activeUser().preferences;
+  if (pr.targetDegrees.includes(deg)) {
+    pr.targetDegrees = pr.targetDegrees.filter(x => x !== deg);
+  } else {
+    pr.targetDegrees.push(deg);
+  }
+  saveWorkspace(); renderAll();
+}
+function setFundingMode(mode) {
+  activeUser().preferences.fundingMode = mode;
+  saveWorkspace(); renderAll();
+}
+function togglePrefFlag(flag) {
+  const pr = activeUser().preferences;
+  pr[flag] = !pr[flag];
+  saveWorkspace(); renderAll();
+}
+function addPrefKeyword() {
+  const inp = document.getElementById("newPrefKw");
+  const raw = inp.value.trim();
+  if (!raw) return;
+  const pr = activeUser().preferences;
+  raw.split(",").map(s => s.trim().toLowerCase()).filter(Boolean).forEach(kw => {
+    if (!pr.keywords.includes(kw)) pr.keywords.push(kw);
+  });
+  inp.value = "";
+  saveWorkspace(); renderAll();
+  showToast("Keywords updated & match scores recalculated");
+}
+function removePrefKeyword(idx) {
+  activeUser().preferences.keywords.splice(idx, 1);
+  saveWorkspace(); renderAll();
+}
+
+/* PERSONALIZED MATCH SCORE ENGINE */
+function computeMatchScore(prog) {
+  const u = activeUser();
+  const pr = u.preferences;
+  const elig = evaluateEligibility(prog);
+  let score = 0;
+  const reasons = [];
+
+  if (!pr.preferredTracks.length || pr.preferredTracks.includes(prog.track)) {
+    score += 25;
+    reasons.push(`Track: ${prog.track}`);
+  } else if (prog.track === "Global") {
+    score += 15;
+  }
+
+  const degStr = (prog.degree_type || "").toLowerCase();
+  const degHit = !pr.targetDegrees.length || pr.targetDegrees.some(d => degStr.includes(d.toLowerCase()) || (d === "Research Fellowship" && degStr.includes("fellowship")));
+  if (degHit) {
+    score += 20;
+    reasons.push("Degree match");
+  }
+
+  const blob = `${prog.title} ${prog.summary || ""} ${(prog.tags || []).join(" ")}`.toLowerCase();
+  const skillTokens = (u.profile.skills || "").split(",").map(s => s.trim().toLowerCase()).filter(s => s.length > 2);
+  const searchPool = Array.from(new Set([...pr.keywords, ...skillTokens]));
+  const hits = searchPool.filter(k => k && blob.includes(k.toLowerCase()));
+  if (hits.length > 0) {
+    score += Math.min(30, 12 + hits.length * 6);
+    reasons.push(`Matches: ${hits.slice(0, 3).join(", ")}`);
+  }
+
+  const fundLow = (prog.funding || "").toLowerCase();
+  const isFunded = fundLow.includes("fund") || fundLow.includes("stipend") || fundLow.includes("grant");
+  if (pr.fundingMode === "any" || isFunded) {
+    score += 10;
+  }
+
+  if (elig.ok) {
+    score += 15;
+    reasons.push("Meets requirements");
+  } else {
+    score += 5;
+  }
+
+  score = Math.max(0, Math.min(100, Math.round(score)));
+  const cls = score >= 75 ? "badge-match-high" : (score >= 50 ? "badge-match-mid" : "badge-match-low");
+  return { score, cls, tooltip: reasons.join(" • ") || "General listing" };
 }
 
 function getMergedPrograms() {
+  const u = activeUser();
   const map = new Map();
   allOpportunities.forEach(p => map.set(p.id, p));
-  userState.customPrograms.forEach(p => map.set(p.id, p));
+  u.customPrograms.forEach(p => map.set(p.id, p));
   return Array.from(map.values());
 }
 
-function getStage(id) {
-  return userState.stages[id] || "Discovered";
-}
+function getStage(id) { return activeUser().stages[id] || "Discovered"; }
 
 function setStage(id, stage) {
-  userState.stages[id] = stage;
-  saveState();
+  const u = activeUser();
+  u.stages[id] = stage;
+  u.archivedIds = (u.archivedIds || []).filter(x => x !== id);
+  saveWorkspace();
   renderAll();
+  showToast(`Moved to "${stage}"`);
+}
+
+function toggleShortlist(id) {
+  const cur = getStage(id);
+  if (cur === "Discovered") {
+    setStage(id, "Shortlisted");
+  } else if (cur === "Shortlisted") {
+    setStage(id, "Discovered");
+  } else {
+    showToast(`Already in "${cur}"`);
+  }
+}
+
+function shortlistTopMatches() {
+  const progs = filteredAndSortedPrograms();
+  const u = activeUser();
+  let count = 0;
+  progs.forEach(p => {
+    if (getStage(p.id) === "Discovered" && computeMatchScore(p).score >= 70) {
+      u.stages[p.id] = "Shortlisted";
+      count++;
+    }
+  });
+  if (count > 0) {
+    saveWorkspace();
+    renderAll();
+    showToast(`Shortlisted ${count} top-matching program(s)!`);
+  } else {
+    showToast("All visible 70%+ matches are already shortlisted.");
+  }
+}
+
+function toggleArchive(id) {
+  const u = activeUser();
+  const list = u.archivedIds || [];
+  if (list.includes(id)) {
+    u.archivedIds = list.filter(x => x !== id);
+    showToast("Restored from archive");
+  } else {
+    u.archivedIds = [...list, id];
+    showToast("Archived notice");
+  }
+  saveWorkspace();
+  renderAll();
+}
+
+function deleteCustomProgram(id) {
+  if (!confirm("Delete this custom program permanently?")) return;
+  const u = activeUser();
+  u.customPrograms = u.customPrograms.filter(p => p.id !== id);
+  delete u.stages[id];
+  saveWorkspace();
+  renderAll();
+  showToast("Custom program deleted");
 }
 
 function daysUntil(deadlineStr) {
@@ -673,16 +1639,18 @@ function daysUntil(deadlineStr) {
   return Math.round((d - now) / 86400000);
 }
 
+function isNewRecently(discoveredStr) {
+  const d = daysUntil(discoveredStr);
+  return d !== null && d >= -7 && d <= 0;
+}
+
 function getChecklistFor(prog) {
-  if (!userState.checklists[prog.id]) {
+  const u = activeUser();
+  if (!u.checklists[prog.id]) {
     const tpl = CHECKLIST_TEMPLATES[prog.checklist_template] || CHECKLIST_TEMPLATES.eu_ms_phd;
-    userState.checklists[prog.id] = tpl.map((text, idx) => ({
-      id: "c-" + idx,
-      text,
-      done: false
-    }));
+    u.checklists[prog.id] = tpl.map((text, idx) => ({ id: "c-" + idx, text, done: false }));
   }
-  return userState.checklists[prog.id];
+  return u.checklists[prog.id];
 }
 
 function getReadiness(prog) {
@@ -692,114 +1660,263 @@ function getReadiness(prog) {
 }
 
 function evaluateEligibility(prog) {
-  const p = userState.profile;
+  const p = activeUser().profile;
   const req = prog.requirements || {};
   const gaps = [];
-  if (req.min_cgpa && p.cgpa && p.cgpa < req.min_cgpa) {
-    gaps.push(`CGPA ${p.cgpa} < ${req.min_cgpa}`);
+  const normCgpa = (p.cgpa && p.scale && p.scale > 0) ? (p.cgpa / p.scale) * 4.0 : p.cgpa;
+  if (req.min_cgpa && normCgpa && normCgpa < req.min_cgpa) {
+    gaps.push(`CGPA < ${req.min_cgpa}`);
   }
   const eng = (req.english || "").toLowerCase();
-  if ((eng.includes("ielts") || eng.includes("toefl")) && !req.moi_accepted && (!p.ielts || p.ielts < 6.5)) {
+  const hasEnglishScore = (p.engType === "IELTS" && p.ielts >= 6.5) || (p.engType === "TOEFL" && p.ielts >= 85);
+  const moiSatisfies = req.moi_accepted && p.moi;
+  if ((eng.includes("ielts") || eng.includes("toefl")) && !hasEnglishScore && !moiSatisfies) {
     gaps.push("Needs IELTS/TOEFL");
   }
   if ((req.gre || "").toLowerCase() === "required" && (!p.gre || p.gre < 300)) {
     gaps.push("Needs GRE");
   }
-  if (gaps.length === 0) return { label: "Eligible Match", cls: "badge-ok" };
-  return { label: gaps[0], cls: "badge-warn" };
+  if (gaps.length === 0) return { ok: true, label: "Eligible", cls: "badge-ok" };
+  return { ok: false, label: gaps[0], cls: "badge-warn" };
 }
 
 function updateHeaderBanner() {
   const el = document.getElementById("lastRunBanner");
   if (lastRunMeta) {
-    el.textContent = `Last Auto-Scour: ${lastRunMeta.last_run_utc} • ${lastRunMeta.total_opportunities} notices tracked`;
+    el.textContent = `Last Hive Scout: ${lastRunMeta.last_run_utc} • ${lastRunMeta.total_opportunities} notices collected`;
   } else {
-    el.textContent = "Local / Offline Mode • Push to GitHub to enable daily auto-scouring";
+    el.textContent = "Multi-User Personalized Grad & Fellowship Hive • Daily auto-scouring ready";
   }
 }
 
 function renderKPIs() {
-  const progs = getMergedPrograms();
-  const active = progs.filter(p => ["Shortlisted", "Preparing Docs"].includes(getStage(p.id))).length;
-  const applied = progs.filter(p => ["Applied", "Interview / Result"].includes(getStage(p.id))).length;
+  const u = activeUser();
+  const archivedSet = new Set(u.archivedIds || []);
+  const progs = getMergedPrograms().filter(p => !archivedSet.has(p.id));
+  const shortlisted = progs.filter(p => ["Shortlisted", "Preparing Docs"].includes(getStage(p.id))).length;
+  const bestMatches = progs.filter(p => computeMatchScore(p).score >= 70).length;
   const urgent = progs.filter(p => {
     const d = daysUntil(p.deadline);
     return d !== null && d >= 0 && d <= 30 && getStage(p.id) !== "Applied";
   }).length;
-  const vaultReady = userState.masterVault.filter(v => v.status === "Ready").length;
-  const vaultPct = userState.masterVault.length ? Math.round((vaultReady / userState.masterVault.length) * 100) : 0;
+  const vaultReady = u.masterVault.filter(v => v.status === "Ready").length;
+  const vaultPct = u.masterVault.length ? Math.round((vaultReady / u.masterVault.length) * 100) : 0;
+
+  document.getElementById("pill-pipeline").textContent = progs.length;
+  document.getElementById("pill-vault").textContent = vaultPct + "%";
+  document.getElementById("pill-crm").textContent = u.crm.length;
+  document.getElementById("archivedCount").textContent = archivedSet.size;
+  document.getElementById("shortlistCount").textContent = shortlisted;
 
   document.getElementById("kpiGrid").innerHTML = `
-    <div class="kpi"><div class="kpi-label">Tracked Notices</div><div class="kpi-val">${progs.length}</div><div class="kpi-sub">Auto-scoured + Curated</div></div>
-    <div class="kpi"><div class="kpi-label">Active Prep</div><div class="kpi-val" style="color:var(--accent)">${active}</div><div class="kpi-sub">Shortlisted &amp; Preparing</div></div>
-    <div class="kpi"><div class="kpi-label">Submitted</div><div class="kpi-val" style="color:var(--green)">${applied}</div><div class="kpi-sub">Applied / Interviews</div></div>
-    <div class="kpi"><div class="kpi-label">Due &le; 30 Days</div><div class="kpi-val" style="color:${urgent ? 'var(--red)' : 'var(--text)'}">${urgent}</div><div class="kpi-sub">Upcoming deadlines</div></div>
-    <div class="kpi"><div class="kpi-label">Master Vault</div><div class="kpi-val">${vaultPct}%</div><div class="kpi-sub">${vaultReady}/${userState.masterVault.length} core docs ready</div></div>
+    <div class="kpi" onclick="setQuickChip('ALL')"><div class="kpi-label">Active Notices</div><div class="kpi-val">${progs.length}</div><div class="kpi-sub">Across all hive tracks</div></div>
+    <div class="kpi" onclick="setQuickChip('BEST_MATCH')"><div class="kpi-label">Top Matches (&ge;70%)</div><div class="kpi-val" style="color:var(--green)">${bestMatches}</div><div class="kpi-sub">Tailored to ${escapeHtml(u.profile.name)}</div></div>
+    <div class="kpi" onclick="setQuickChip('SHORTLIST')"><div class="kpi-label">My Shortlist</div><div class="kpi-val" style="color:var(--honey-bright)">${shortlisted}</div><div class="kpi-sub">Shortlisted &amp; Preparing</div></div>
+    <div class="kpi" onclick="setQuickChip('URGENT')"><div class="kpi-label">Due &le; 30 Days</div><div class="kpi-val" style="color:${urgent ? 'var(--red)' : 'var(--text)'}">${urgent}</div><div class="kpi-sub">Upcoming deadlines</div></div>
+    <div class="kpi" onclick="switchTab('vault')"><div class="kpi-label">Master Vault</div><div class="kpi-val" style="color:var(--nectar)">${vaultPct}%</div><div class="kpi-sub">${vaultReady}/${u.masterVault.length} core docs ready</div></div>
   `;
 }
 
-function filteredPrograms() {
+function setQuickChip(chip) {
+  activeChip = chip;
+  document.querySelectorAll("#quickChips .chip").forEach(c => c.classList.toggle("active", c.dataset.chip === chip));
+  switchTab("pipeline");
+  renderPipeline();
+}
+
+function onSortChange() {
+  activeUser().preferences.defaultSort = document.getElementById("sortSelect").value;
+  saveWorkspace();
+  renderPipeline();
+}
+
+function setViewMode(mode) {
+  viewMode = mode;
+  document.querySelectorAll("#viewModeGroup button").forEach(b => b.classList.toggle("active", b.dataset.view === mode));
+  renderPipeline();
+}
+
+function filteredAndSortedPrograms() {
+  const u = activeUser();
+  const pr = u.preferences;
   const q = (document.getElementById("searchInput").value || "").toLowerCase();
   const tr = document.getElementById("trackFilter").value;
   const deg = document.getElementById("degreeFilter").value;
-  return getMergedPrograms().filter(p => {
-    if (tr !== "ALL" && p.track !== tr) return false;
+  const sortBy = document.getElementById("sortSelect").value;
+  const archivedSet = new Set(u.archivedIds || []);
+
+  const list = getMergedPrograms().filter(p => {
+    const isArch = archivedSet.has(p.id);
+    if (activeChip === "ARCHIVED") {
+      if (!isArch) return false;
+    } else if (isArch) {
+      return false;
+    }
+
+    if (pr.hideClosed && activeChip !== "ARCHIVED") {
+      const d = daysUntil(p.deadline);
+      if (d !== null && d < 0) return false;
+    }
+
+    if (pr.onlyPreferredTracks && pr.preferredTracks.length && !pr.preferredTracks.includes(p.track)) {
+      return false;
+    }
+
+    if (activeChip === "SHORTLIST" && !["Shortlisted", "Preparing Docs"].includes(getStage(p.id))) return false;
+    if (activeChip === "BEST_MATCH" && computeMatchScore(p).score < 70) return false;
+    if (activeChip === "ELIGIBLE" && !evaluateEligibility(p).ok) return false;
+    if (activeChip === "FUNDED" && !(p.funding || "").toLowerCase().includes("fund") && !(p.funding || "").toLowerCase().includes("stipend")) return false;
+    if (activeChip === "URGENT") {
+      const d = daysUntil(p.deadline);
+      if (d === null || d < 0 || d > 30) return false;
+    }
+
+    if (tr === "MY_TRACKS") {
+      if (pr.preferredTracks.length && !pr.preferredTracks.includes(p.track)) return false;
+    } else if (tr !== "ALL" && p.track !== tr) {
+      return false;
+    }
+
     if (deg !== "ALL" && !(p.degree_type || "").toLowerCase().includes(deg.toLowerCase())) return false;
     if (q) {
-      const blob = `${p.title} ${p.institution} ${p.country} ${(p.tags||[]).join(" ")} ${p.funding}`.toLowerCase();
+      const blob = `${p.title} ${p.institution} ${p.country} ${p.track} ${(p.tags||[]).join(" ")} ${p.funding}`.toLowerCase();
       if (!blob.includes(q)) return false;
     }
     return true;
   });
+
+  list.sort((a, b) => {
+    if (sortBy === "match") {
+      return computeMatchScore(b).score - computeMatchScore(a).score;
+    }
+    if (sortBy === "deadline") {
+      const da = daysUntil(a.deadline);
+      const db = daysUntil(b.deadline);
+      const va = da === null ? 99999 : (da < 0 ? 88888 : da);
+      const vb = db === null ? 99999 : (db < 0 ? 88888 : db);
+      return va - vb;
+    }
+    if (sortBy === "track") {
+      const cmp = (a.track || "").localeCompare(b.track || "");
+      return cmp !== 0 ? cmp : computeMatchScore(b).score - computeMatchScore(a).score;
+    }
+    if (sortBy === "newest") {
+      return (b.discovered_at || "").localeCompare(a.discovered_at || "");
+    }
+    if (sortBy === "readiness") {
+      return getReadiness(b).pct - getReadiness(a).pct;
+    }
+    return (a.title || "").localeCompare(b.title || "");
+  });
+
+  return list;
 }
 
 function deadlineBadge(deadlineStr) {
   const d = daysUntil(deadlineStr);
   if (d === null) return `<span class="badge">${deadlineStr || "Check Portal"}</span>`;
   if (d < 0) return `<span class="badge badge-urgent">Closed (${deadlineStr})</span>`;
-  if (d <= 14) return `<span class="badge badge-urgent">Due in ${d}d (${deadlineStr})</span>`;
-  if (d <= 45) return `<span class="badge badge-soon">Due in ${d}d (${deadlineStr})</span>`;
-  return `<span class="badge badge-ok">${d}d left (${deadlineStr})</span>`;
+  if (d <= 14) return `<span class="badge badge-urgent">Due ${d}d (${deadlineStr})</span>`;
+  if (d <= 45) return `<span class="badge badge-soon">Due ${d}d (${deadlineStr})</span>`;
+  return `<span class="badge badge-ok">${d}d left</span>`;
+}
+
+function onCardDragStart(ev, id) { draggedId = id; ev.currentTarget.classList.add("dragging"); }
+function onCardDragEnd(ev) {
+  ev.currentTarget.classList.remove("dragging");
+  document.querySelectorAll(".col").forEach(c => c.classList.remove("drag-over"));
+}
+function onColDragOver(ev) { ev.preventDefault(); ev.currentTarget.classList.add("drag-over"); }
+function onColDragLeave(ev) { ev.currentTarget.classList.remove("drag-over"); }
+function onColDrop(ev, stageName) {
+  ev.preventDefault();
+  ev.currentTarget.classList.remove("drag-over");
+  if (draggedId && getStage(draggedId) !== stageName) setStage(draggedId, stageName);
+  draggedId = null;
+}
+
+function renderCardHtml(p, stage, showTrackBadge = false) {
+  const elig = evaluateEligibility(p);
+  const ready = getReadiness(p);
+  const match = computeMatchScore(p);
+  const isCustom = p.id.startsWith("custom-");
+  return `
+    <div class="card" draggable="${viewMode === 'kanban'}" ondragstart="onCardDragStart(event, '${p.id}')" ondragend="onCardDragEnd(event)">
+      <div class="card-top">
+        <div class="card-title"><a href="${p.url}" target="_blank" rel="noopener">${escapeHtml(p.title)}</a></div>
+        <span class="badge ${match.cls}" title="${escapeHtml(match.tooltip)}">${match.score}%</span>
+      </div>
+      <div class="card-meta">${escapeHtml(p.institution)} • ${escapeHtml(p.country)}</div>
+      <div class="badges">
+        ${isNewRecently(p.discovered_at) ? '<span class="badge badge-new">NEW</span>' : ''}
+        ${showTrackBadge ? `<span class="badge">${escapeHtml(p.track)}</span>` : ''}
+        ${deadlineBadge(p.deadline)}
+        <span class="badge badge-info">${escapeHtml(p.degree_type)}</span>
+        <span class="badge ${elig.cls}">${elig.label}</span>
+      </div>
+      <div class="card-meta" style="color:#e7dcc8;">${escapeHtml(p.funding || "")}</div>
+      <div class="progress-wrap">
+        <div class="progress-label"><span>Docs Readiness</span><span>${ready.done}/${ready.total} (${ready.pct}%)</span></div>
+        <div class="progress-bar"><div class="progress-fill" style="width:${ready.pct}%"></div></div>
+      </div>
+      <div class="card-actions">
+        ${stage === "Discovered"
+          ? `<button class="btn btn-star btn-xs" onclick="setStage('${p.id}', 'Shortlisted')">★ Shortlist</button>`
+          : `<select class="stage-select" onchange="setStage('${p.id}', this.value)">
+              ${STAGES.map(s => `<option value="${s.name}" ${s.name === stage ? "selected" : ""}>${s.name}</option>`).join("")}
+            </select>`
+        }
+        <div style="display:flex;gap:4px;">
+          <button class="btn btn-xs" onclick="openProgramChecklist('${p.id}')">Checklist</button>
+          <button class="btn btn-xs" title="Archive / Hide" onclick="toggleArchive('${p.id}')">Hide</button>
+          ${isCustom ? `<button class="btn btn-xs btn-danger" title="Delete" onclick="deleteCustomProgram('${p.id}')">&times;</button>` : ''}
+        </div>
+      </div>
+    </div>`;
 }
 
 function renderPipeline() {
-  const progs = filteredPrograms();
+  const progs = filteredAndSortedPrograms();
   const container = document.getElementById("pipelineContainer");
-  if (viewMode === "kanban") {
+  const u = activeUser();
+  const archivedSet = new Set(u.archivedIds || []);
+
+  if (viewMode === "kanban" && activeChip !== "ARCHIVED") {
     let html = `<div class="kanban">`;
-    STAGES.forEach(stage => {
+    STAGES.forEach(st => {
+      const stage = st.name;
       const items = progs.filter(p => getStage(p.id) === stage);
-      html += `<div class="col">
+      html += `<div class="col" style="--col-color:${st.color}" ondragover="onColDragOver(event)" ondragleave="onColDragLeave(event)" ondrop="onColDrop(event, '${stage}')">
         <div class="col-header"><span>${stage}</span><span class="count-pill">${items.length}</span></div>`;
-      if (!items.length) {
-        html += `<div class="empty">No programs here</div>`;
-      } else {
-        items.forEach(p => {
-          const elig = evaluateEligibility(p);
-          const ready = getReadiness(p);
-          html += `
-            <div class="card">
-              <div class="card-title"><a href="${p.url}" target="_blank" rel="noopener">${escapeHtml(p.title)}</a></div>
-              <div class="card-meta">${escapeHtml(p.institution)} • ${escapeHtml(p.country)}</div>
-              <div class="badges">
-                ${deadlineBadge(p.deadline)}
-                <span class="badge badge-info">${escapeHtml(p.degree_type)}</span>
-                <span class="badge ${elig.cls}">${elig.label}</span>
-              </div>
-              <div class="card-meta" style="color:#cbd5e1;">${escapeHtml(p.funding || "")}</div>
-              <div class="progress-wrap">
-                <div class="progress-label"><span>Docs Readiness</span><span>${ready.done}/${ready.total} (${ready.pct}%)</span></div>
-                <div class="progress-bar"><div class="progress-fill" style="width:${ready.pct}%"></div></div>
-              </div>
-              <div class="card-footer">
-                <select class="stage-select" onchange="setStage('${p.id}', this.value)">
-                  ${STAGES.map(s => `<option value="${s}" ${s === stage ? "selected" : ""}>${s}</option>`).join("")}
-                </select>
-                <button class="btn btn-sm" onclick="openProgramChecklist('${p.id}')">Checklist</button>
-              </div>
-            </div>`;
-        });
-      }
+      html += items.length ? items.map(p => renderCardHtml(p, stage, true)).join("") : `<div class="empty">Drop cells here</div>`;
+      html += `</div>`;
+    });
+    html += `</div>`;
+    container.innerHTML = html;
+  } else if (viewMode === "tracks" && activeChip !== "ARCHIVED") {
+    const trackColors = {
+      "Europe": "#fbbf24",
+      "North America": "#f59e0b",
+      "Asia / Middle East": "#22c55e",
+      "Bangladesh / Local": "#ea580c",
+      "Global": "#b3a48b"
+    };
+    const orderedTracks = [...ALL_TRACKS].sort((a, b) => {
+      const ap = u.preferences.preferredTracks.includes(a) ? 0 : 1;
+      const bp = u.preferences.preferredTracks.includes(b) ? 0 : 1;
+      return ap - bp;
+    });
+    let html = `<div class="track-board">`;
+    orderedTracks.forEach(tr => {
+      const items = progs.filter(p => p.track === tr);
+      if (!items.length && u.preferences.onlyPreferredTracks && !u.preferences.preferredTracks.includes(tr)) return;
+      const isPref = u.preferences.preferredTracks.includes(tr);
+      html += `<div class="col" style="--col-color:${trackColors[tr] || '#f59e0b'}">
+        <div class="col-header">
+          <span>${isPref ? '★ ' : ''}${tr}</span>
+          <span class="count-pill">${items.length}</span>
+        </div>`;
+      html += items.length ? items.map(p => renderCardHtml(p, getStage(p.id), false)).join("") : `<div class="empty">No matching notices in ${tr}</div>`;
       html += `</div>`;
     });
     html += `</div>`;
@@ -809,49 +1926,49 @@ function renderPipeline() {
       const stage = getStage(p.id);
       const elig = evaluateEligibility(p);
       const ready = getReadiness(p);
+      const match = computeMatchScore(p);
+      const isArch = archivedSet.has(p.id);
       return `<tr>
+        <td><span class="badge ${match.cls}" title="${escapeHtml(match.tooltip)}">${match.score}%</span></td>
         <td><strong><a href="${p.url}" target="_blank" rel="noopener">${escapeHtml(p.title)}</a></strong><br><small style="color:var(--muted)">${escapeHtml(p.institution)} (${escapeHtml(p.country)})</small></td>
-        <td>${escapeHtml(p.degree_type)}<br><small style="color:var(--muted)">${escapeHtml(p.funding)}</small></td>
-        <td>${deadlineBadge(p.deadline)}</td>
+        <td><span class="badge">${escapeHtml(p.track)}</span><br><small style="color:var(--muted)">${escapeHtml(p.degree_type)}</small></td>
+        <td>${deadlineBadge(p.deadline)}<br><small style="color:var(--muted)">${escapeHtml(p.funding)}</small></td>
         <td><span class="badge ${elig.cls}">${elig.label}</span></td>
         <td>${ready.done}/${ready.total} (${ready.pct}%)</td>
         <td>
           <select class="stage-select" onchange="setStage('${p.id}', this.value)">
-            ${STAGES.map(s => `<option value="${s}" ${s === stage ? "selected" : ""}>${s}</option>`).join("")}
+            ${STAGES.map(s => `<option value="${s.name}" ${s.name === stage ? "selected" : ""}>${s.name}</option>`).join("")}
           </select>
         </td>
-        <td><button class="btn btn-sm" onclick="openProgramChecklist('${p.id}')">Checklist</button></td>
+        <td style="white-space:nowrap;">
+          <button class="btn btn-xs ${stage === 'Discovered' ? 'btn-star' : ''}" onclick="toggleShortlist('${p.id}')">${stage === 'Discovered' ? '★ Shortlist' : '★'}</button>
+          <button class="btn btn-xs" onclick="openProgramChecklist('${p.id}')">Docs</button>
+          <button class="btn btn-xs" onclick="toggleArchive('${p.id}')">${isArch ? "Restore" : "Hide"}</button>
+        </td>
       </tr>`;
     }).join("");
     container.innerHTML = `<div class="table-wrap"><table>
-      <thead><tr><th>Program</th><th>Type &amp; Funding</th><th>Deadline</th><th>Eligibility</th><th>Docs</th><th>Stage</th><th></th></tr></thead>
-      <tbody>${rows || '<tr><td colspan="7" class="empty">No matching programs</td></tr>'}</tbody>
+      <thead><tr><th>Match</th><th>Program</th><th>Track &amp; Degree</th><th>Deadline &amp; Funding</th><th>Eligibility</th><th>Docs</th><th>Stage</th><th>Actions</th></tr></thead>
+      <tbody>${rows || '<tr><td colspan="8" class="empty">No matching programs for current filters</td></tr>'}</tbody>
     </table></div>`;
   }
 }
 
-function toggleViewMode() {
-  viewMode = viewMode === "kanban" ? "list" : "kanban";
-  document.getElementById("viewToggleBtn").textContent = viewMode === "kanban" ? "Switch to List View" : "Switch to Kanban View";
-  renderPipeline();
-}
-
+/* CHECKLISTS TAB */
 function openProgramChecklist(id) {
   switchTab("checklists");
-  const sel = document.getElementById("checklistProgramSelect");
-  sel.value = id;
+  document.getElementById("checklistProgramSelect").value = id;
   renderChecklistTab();
 }
-
 function populateChecklistSelector() {
   const progs = getMergedPrograms();
   const sel = document.getElementById("checklistProgramSelect");
   const prev = sel.value;
-  sel.innerHTML = progs.map(p => `<option value="${p.id}">[${getStage(p.id)}] ${escapeHtml(p.title)}</option>`).join("");
+  sel.innerHTML = progs.map(p => `<option value="${p.id}">[${getStage(p.id)} • ${p.track}] ${escapeHtml(p.title)}</option>`).join("");
   if (prev && progs.some(p => p.id === prev)) sel.value = prev;
 }
-
 function renderChecklistTab() {
+  const u = activeUser();
   const sel = document.getElementById("checklistProgramSelect");
   const prog = getMergedPrograms().find(p => p.id === sel.value);
   const ws = document.getElementById("checklistWorkspace");
@@ -859,8 +1976,9 @@ function renderChecklistTab() {
 
   const items = getChecklistFor(prog);
   const ready = getReadiness(prog);
-  const lors = userState.lors[prog.id] || [];
-  const sop = userState.sopNotes[prog.id] || { limit: "1000 words", status: "Not Started", notes: "" };
+  const lors = u.lors[prog.id] || [];
+  const sop = u.sopNotes[prog.id] || { limit: "1000 words", status: "Not Started", notes: "" };
+  const vaultReady = u.masterVault.filter(v => v.status === "Ready").length;
 
   ws.innerHTML = `
     <div class="two-col">
@@ -869,16 +1987,19 @@ function renderChecklistTab() {
           <span>Document Checklist (${ready.done}/${ready.total} — ${ready.pct}%)</span>
           <a href="${prog.url}" target="_blank" rel="noopener" style="font-size:0.8rem;">Open Portal &rarr;</a>
         </h3>
+        <div style="font-size:0.78rem;color:var(--muted);margin-bottom:10px;">
+          Master Vault Ready: <strong style="color:var(--green)">${vaultReady}/${u.masterVault.length}</strong> (<a href="#" onclick="switchTab('vault');return false;">Open Vault</a>)
+        </div>
         <div class="progress-bar" style="margin-bottom:14px;"><div class="progress-fill" style="width:${ready.pct}%"></div></div>
         ${items.map((it, idx) => `
           <div class="check-item ${it.done ? 'done' : ''}">
             <input type="checkbox" ${it.done ? "checked" : ""} onchange="toggleCheckItem('${prog.id}', ${idx})" />
             <span>${escapeHtml(it.text)}</span>
-            <button class="btn btn-sm btn-danger" onclick="deleteCheckItem('${prog.id}', ${idx})">&times;</button>
+            <button class="btn btn-xs btn-danger" onclick="deleteCheckItem('${prog.id}', ${idx})">&times;</button>
           </div>
         `).join("")}
         <div style="display:flex;gap:8px;margin-top:12px;">
-          <input id="newCheckText" class="input" style="flex:1;" placeholder="Add custom document requirement..." />
+          <input id="newCheckText" class="input" style="flex:1;" placeholder="Add custom document requirement..." onkeydown="if(event.key==='Enter') addCheckItem('${prog.id}')" />
           <button class="btn btn-primary btn-sm" onclick="addCheckItem('${prog.id}')">+ Add</button>
         </div>
       </div>
@@ -895,7 +2016,7 @@ function renderChecklistTab() {
               <select style="font-size:0.78rem;padding:4px 6px;" onchange="updateLorStatus('${prog.id}', ${idx}, this.value)">
                 ${["Not Asked","Requested","Reminded","Submitted"].map(st => `<option ${st === l.status ? "selected" : ""}>${st}</option>`).join("")}
               </select>
-              <button class="btn btn-sm btn-danger" onclick="deleteLor('${prog.id}', ${idx})">&times;</button>
+              <button class="btn btn-xs btn-danger" onclick="deleteLor('${prog.id}', ${idx})">&times;</button>
             </div>
           `).join("") : '<div class="empty" style="padding:12px;">No referees assigned yet.</div>'}
           <div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;">
@@ -924,55 +2045,44 @@ function renderChecklistTab() {
   `;
 }
 
-function toggleCheckItem(progId, idx) {
-  userState.checklists[progId][idx].done = !userState.checklists[progId][idx].done;
-  saveState(); renderAll();
-}
+function toggleCheckItem(progId, idx) { activeUser().checklists[progId][idx].done = !activeUser().checklists[progId][idx].done; saveWorkspace(); renderAll(); }
 function addCheckItem(progId) {
   const inp = document.getElementById("newCheckText");
   if (!inp.value.trim()) return;
-  userState.checklists[progId].push({ id: "c-" + Date.now(), text: inp.value.trim(), done: false });
-  saveState(); renderAll();
+  activeUser().checklists[progId].push({ id: "c-" + Date.now(), text: inp.value.trim(), done: false });
+  saveWorkspace(); renderAll(); showToast("Checklist item added");
 }
-function deleteCheckItem(progId, idx) {
-  userState.checklists[progId].splice(idx, 1);
-  saveState(); renderAll();
-}
+function deleteCheckItem(progId, idx) { activeUser().checklists[progId].splice(idx, 1); saveWorkspace(); renderAll(); }
 function resetProgramChecklist() {
   const id = document.getElementById("checklistProgramSelect").value;
-  delete userState.checklists[id];
-  saveState(); renderAll();
+  delete activeUser().checklists[id];
+  saveWorkspace(); renderAll(); showToast("Reset to default template");
 }
 function addLor(progId) {
+  const u = activeUser();
   const name = document.getElementById("lorName").value.trim();
   const email = document.getElementById("lorEmail").value.trim();
   if (!name) return;
-  if (!userState.lors[progId]) userState.lors[progId] = [];
-  userState.lors[progId].push({ name, email, status: "Not Asked" });
-  saveState(); renderChecklistTab();
+  if (!u.lors[progId]) u.lors[progId] = [];
+  u.lors[progId].push({ name, email, status: "Not Asked" });
+  saveWorkspace(); renderChecklistTab(); showToast("Referee added");
 }
-function updateLorStatus(progId, idx, status) {
-  userState.lors[progId][idx].status = status;
-  saveState();
-}
-function deleteLor(progId, idx) {
-  userState.lors[progId].splice(idx, 1);
-  saveState(); renderChecklistTab();
-}
+function updateLorStatus(progId, idx, status) { activeUser().lors[progId][idx].status = status; saveWorkspace(); showToast(`LOR status: ${status}`); }
+function deleteLor(progId, idx) { activeUser().lors[progId].splice(idx, 1); saveWorkspace(); renderChecklistTab(); }
 function saveSopNotes(progId) {
-  userState.sopNotes[progId] = {
+  activeUser().sopNotes[progId] = {
     limit: document.getElementById("sopLimit").value,
     status: document.getElementById("sopStatus").value,
     notes: document.getElementById("sopNotes").value
   };
-  saveState();
-  alert("SOP notes saved!");
+  saveWorkspace(); showToast("SOP notes saved");
 }
 
 /* MASTER VAULT */
 function renderVault() {
-  const tbody = document.getElementById("vaultBody");
-  tbody.innerHTML = userState.masterVault.map((doc, idx) => `
+  const u = activeUser();
+  document.getElementById("vaultOwnerName").textContent = u.profile.name;
+  document.getElementById("vaultBody").innerHTML = u.masterVault.map((doc, idx) => `
     <tr>
       <td><strong>${escapeHtml(doc.name)}</strong></td>
       <td>
@@ -982,33 +2092,65 @@ function renderVault() {
       </td>
       <td><input type="date" class="input" style="padding:5px 8px;" value="${doc.expiry || ''}" onchange="updateVault(${idx}, 'expiry', this.value)" /></td>
       <td><input class="input" style="width:100%;padding:5px 8px;" value="${escapeHtml(doc.notes || '')}" onchange="updateVault(${idx}, 'notes', this.value)" /></td>
-      <td><button class="btn btn-sm btn-danger" onclick="deleteVault(${idx})">&times;</button></td>
+      <td><button class="btn btn-xs btn-danger" onclick="deleteVault(${idx})">&times;</button></td>
     </tr>
   `).join("");
 }
-function updateVault(idx, field, val) {
-  userState.masterVault[idx][field] = val;
-  saveState(); renderKPIs();
-}
+function updateVault(idx, field, val) { activeUser().masterVault[idx][field] = val; saveWorkspace(); renderKPIs(); showToast("Vault updated"); }
 function addMasterDoc() {
   const name = prompt("Document name (e.g. Verified Thesis Abstract, Bank Solvency):");
   if (!name) return;
-  userState.masterVault.push({ id: "v-" + Date.now(), name: name.trim(), status: "Missing", expiry: "", notes: "" });
-  saveState(); renderVault(); renderKPIs();
+  activeUser().masterVault.push({ id: "v-" + Date.now(), name: name.trim(), status: "Missing", expiry: "", notes: "" });
+  saveWorkspace(); renderVault(); renderKPIs(); showToast("Document added to Vault");
 }
-function deleteVault(idx) {
-  userState.masterVault.splice(idx, 1);
-  saveState(); renderVault(); renderKPIs();
+function deleteVault(idx) { activeUser().masterVault.splice(idx, 1); saveWorkspace(); renderVault(); renderKPIs(); }
+
+/* PROFESSOR CRM + AUTO-PERSONALIZED EMAIL TEMPLATES */
+function renderEmailTemplates() {
+  const p = activeUser().profile;
+  const name = p.name || "[Your Name]";
+  const uni = p.uni || "[Your University]";
+  const major = p.major || "[Your Degree/Major]";
+  const cgpa = p.cgpa ? `${p.cgpa}/${p.scale || 4.00}` : "[CGPA]";
+  const thesis = p.thesis || "[Your Thesis/Research Topic]";
+  const skills = p.skills || "[Key Technical Skills]";
+  const intake = p.intake || "Fall 2027";
+  const portfolioLine = p.portfolio ? `\nPortfolio / GitHub: ${p.portfolio}` : "";
+
+  document.getElementById("tpl1").textContent =
+`Subject: Prospective Graduate Student (${intake}) – ${thesis}
+
+Dear Prof. [Last Name],
+
+I am completing my ${major} at ${uni} (CGPA: ${cgpa}), working on ${thesis}. I recently read your group's research on [Specific Paper/Topic] and was especially drawn to [Key Finding].
+
+With hands-on experience in ${skills}, I am preparing applications for ${intake} and would love to ask whether you plan to recruit new students. I have attached my CV for your review.${portfolioLine}
+
+Best regards,
+${name}`;
+
+  document.getElementById("tpl2").textContent =
+`Subject: Inquiry Regarding [Position Title] (via LinkedIn)
+
+Dear Prof. [Last Name],
+
+I saw your recent LinkedIn post about the funded opening in [Lab Name]. My background in ${major} at ${uni}—specifically ${thesis} and skills in ${skills}—aligns closely with your project.
+
+Could you confirm if international BSc graduates are eligible to apply? My CV is attached for your consideration.${portfolioLine}
+
+Sincerely,
+${name}`;
 }
 
-/* PROFESSOR CRM */
 function renderCRM() {
+  renderEmailTemplates();
+  const crm = activeUser().crm;
   const tbody = document.getElementById("crmBody");
-  if (!userState.crm.length) {
-    tbody.innerHTML = `<tr><td colspan="6" class="empty">No professors added yet. Track your cold emails and follow-ups here.</td></tr>`;
+  if (!crm.length) {
+    tbody.innerHTML = `<tr><td colspan="6" class="empty">No professors added yet for ${escapeHtml(activeUser().profile.name)}.</td></tr>`;
     return;
   }
-  tbody.innerHTML = userState.crm.map((c, idx) => `
+  tbody.innerHTML = crm.map((c, idx) => `
     <tr>
       <td><strong>${escapeHtml(c.name)}</strong><br><small style="color:var(--muted)">${escapeHtml(c.lab)}</small>${c.email ? `<br><a href="mailto:${escapeHtml(c.email)}" style="font-size:0.78rem;">${escapeHtml(c.email)}</a>` : ""}</td>
       <td>${escapeHtml(c.uni)}</td>
@@ -1019,14 +2161,14 @@ function renderCRM() {
       </td>
       <td>${escapeHtml(c.date || "-")}</td>
       <td>${escapeHtml(c.notes || "")}</td>
-      <td><button class="btn btn-sm btn-danger" onclick="deleteCrm(${idx})">&times;</button></td>
+      <td><button class="btn btn-xs btn-danger" onclick="deleteCrm(${idx})">&times;</button></td>
     </tr>
   `).join("");
 }
 function addProfessor() {
   const name = document.getElementById("crmName").value.trim();
-  if (!name) return alert("Enter professor name.");
-  userState.crm.unshift({
+  if (!name) return showToast("Enter professor name first");
+  activeUser().crm.unshift({
     name,
     uni: document.getElementById("crmUni").value.trim(),
     lab: document.getElementById("crmLab").value.trim(),
@@ -1036,44 +2178,100 @@ function addProfessor() {
     date: new Date().toISOString().slice(0, 10)
   });
   ["crmName","crmUni","crmLab","crmEmail","crmNotes"].forEach(id => document.getElementById(id).value = "");
-  saveState(); renderCRM();
+  saveWorkspace(); renderCRM(); renderKPIs(); showToast("Professor added to CRM");
 }
 function updateCrmStatus(idx, status) {
-  userState.crm[idx].status = status;
-  userState.crm[idx].date = new Date().toISOString().slice(0, 10);
-  saveState(); renderCRM();
+  activeUser().crm[idx].status = status;
+  activeUser().crm[idx].date = new Date().toISOString().slice(0, 10);
+  saveWorkspace(); renderCRM(); showToast(`CRM status: ${status}`);
 }
-function deleteCrm(idx) {
-  userState.crm.splice(idx, 1);
-  saveState(); renderCRM();
+function deleteCrm(idx) { activeUser().crm.splice(idx, 1); saveWorkspace(); renderCRM(); renderKPIs(); }
+function copyTemplate(id) {
+  navigator.clipboard.writeText(document.getElementById(id).textContent).then(() => showToast("Personalized email template copied!"));
 }
 
-/* PROFILE & SCOUT STATUS */
+/* DETAILED PROFILE & ACCOUNTS TAB */
 function populateProfileForm() {
-  const p = userState.profile;
+  const p = activeUser().profile;
+  document.getElementById("profName").value = p.name || "";
+  document.getElementById("profEmail").value = p.email || "";
+  document.getElementById("profUni").value = p.uni || "";
+  document.getElementById("profMajor").value = p.major || "";
   document.getElementById("profCgpa").value = p.cgpa ?? "";
+  document.getElementById("profScale").value = p.scale ?? 4.00;
+  document.getElementById("profGrad").value = p.grad || "";
+  document.getElementById("profIntake").value = p.intake || "";
+  document.getElementById("profCountry").value = p.country || "";
+  document.getElementById("profPortfolio").value = p.portfolio || "";
+  document.getElementById("profEngType").value = p.engType || "IELTS";
   document.getElementById("profIelts").value = p.ielts ?? "";
-  document.getElementById("profGre").value = p.gre ?? "";
-  document.getElementById("profGrad").value = p.grad ?? "";
   document.getElementById("profMoi").value = String(!!p.moi);
+  document.getElementById("profGre").value = p.gre ?? "";
+  document.getElementById("profGreSplit").value = p.greSplit || "";
   document.getElementById("profPubs").value = p.pubs ?? 0;
+  document.getElementById("profThesis").value = p.thesis || "";
+  document.getElementById("profSkills").value = p.skills || "";
+  document.getElementById("profBio").value = p.bio || "";
 }
+
 function saveProfile() {
-  userState.profile = {
+  const u = activeUser();
+  u.profile = {
+    name: document.getElementById("profName").value.trim() || "My Profile",
+    email: document.getElementById("profEmail").value.trim(),
+    uni: document.getElementById("profUni").value.trim(),
+    major: document.getElementById("profMajor").value.trim(),
     cgpa: parseFloat(document.getElementById("profCgpa").value) || 0,
-    ielts: parseFloat(document.getElementById("profIelts").value) || 0,
-    gre: parseInt(document.getElementById("profGre").value, 10) || 0,
+    scale: parseFloat(document.getElementById("profScale").value) || 4.0,
     grad: document.getElementById("profGrad").value,
+    intake: document.getElementById("profIntake").value.trim(),
+    country: document.getElementById("profCountry").value.trim(),
+    portfolio: document.getElementById("profPortfolio").value.trim(),
+    engType: document.getElementById("profEngType").value,
+    ielts: parseFloat(document.getElementById("profIelts").value) || 0,
     moi: document.getElementById("profMoi").value === "true",
-    pubs: parseInt(document.getElementById("profPubs").value, 10) || 0
+    gre: parseInt(document.getElementById("profGre").value, 10) || 0,
+    greSplit: document.getElementById("profGreSplit").value.trim(),
+    pubs: parseInt(document.getElementById("profPubs").value, 10) || 0,
+    thesis: document.getElementById("profThesis").value.trim(),
+    skills: document.getElementById("profSkills").value.trim(),
+    bio: document.getElementById("profBio").value.trim()
   };
-  saveState(); renderPipeline();
-  alert("Profile saved and eligibility badges updated!");
+  saveWorkspace();
+  renderHeaderSwitcher();
+  renderAll();
+  showToast("Detailed profile saved! Match scores & email templates updated.");
 }
+
+function renderProfileList() {
+  const curId = activeUser().id;
+  document.getElementById("profileListBox").innerHTML = workspace.users.map(u => `
+    <div class="profile-row ${u.id === curId ? 'active-prof' : ''}">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div class="hex-avatar">${getInitials(u.profile.name)}</div>
+        <div>
+          <strong style="font-size:0.86rem;">${escapeHtml(u.profile.name)}</strong>
+          <div style="font-size:0.74rem;color:var(--muted);">${escapeHtml(u.profile.major || "No major set")} • CGPA ${u.profile.cgpa || "-"}</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:5px;">
+        ${u.id === curId
+          ? `<span class="badge badge-ok">Active</span>`
+          : `<button class="btn btn-xs btn-star" onclick="switchProfile('${u.id}')">Switch</button>`
+        }
+        ${workspace.users.length > 1
+          ? `<button class="btn btn-xs btn-danger" onclick="deleteProfile('${u.id}')">&times;</button>`
+          : ""
+        }
+      </div>
+    </div>
+  `).join("");
+}
+
 function renderScoutStatus() {
   const box = document.getElementById("scoutStatusBox");
   if (!lastRunMeta) {
-    box.innerHTML = `<p>Upload this repo to GitHub and enable <strong>GitHub Actions</strong> + <strong>GitHub Pages</strong> to activate daily automated scouring.</p>`;
+    box.innerHTML = `<p>Upload to GitHub with <strong>GitHub Actions</strong> enabled to activate daily automated scouring across all sources in <code>config.yaml</code>.</p>`;
     return;
   }
   const srcList = (lastRunMeta.sources || []).map(s =>
@@ -1082,17 +2280,53 @@ function renderScoutStatus() {
   box.innerHTML = `
     <p><strong>Last Run:</strong> ${escapeHtml(lastRunMeta.last_run_utc)}</p>
     <p><strong>Total Tracked:</strong> ${lastRunMeta.total_opportunities} | <strong>New Last Run:</strong> ${lastRunMeta.new_found_last_run}</p>
-    <ul style="margin-top:10px;padding-left:18px;">${srcList || "<li>Initial seed data loaded. Run the GitHub Action to scour live feeds.</li>"}</ul>
+    <ul style="margin-top:10px;padding-left:18px;">${srcList || "<li>Initial seed loaded. Trigger the GitHub Action to scour live feeds.</li>"}</ul>
   `;
 }
 
-/* ADD PROGRAM MODAL */
+/* ADD PROGRAM & SMART LINKEDIN PASTE PARSER */
 function openAddProgramModal() { document.getElementById("addModal").classList.add("open"); }
 function closeAddProgramModal() { document.getElementById("addModal").classList.remove("open"); }
+
+function parsePastedNotice() {
+  const raw = (document.getElementById("rawPasteText").value || "").trim();
+  if (!raw) return showToast("Paste some LinkedIn post or notice text first");
+
+  const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  document.getElementById("mTitle").value = (lines[0] || "Funded Research Position").slice(0, 120);
+
+  const urlMatch = raw.match(/https?:\/\/[^\s)]+/i);
+  if (urlMatch) document.getElementById("mUrl").value = urlMatch[0];
+
+  const uniMatch = raw.match(/((?:University|Institute|TU|ETH|EPFL|Max Planck|MIT|Stanford|NUS|NTU|KAUST|Imperial|Cambridge|Oxford|Delft|KTH|Politecnico)[^,.\n]{0,55})/i);
+  if (uniMatch) document.getElementById("mInst").value = uniMatch[1].trim();
+
+  const isoDate = raw.match(/\b(202[6-9]-\d{2}-\d{2})\b/);
+  if (isoDate) document.getElementById("mDeadline").value = isoDate[1];
+
+  const low = raw.toLowerCase();
+  if (low.includes("phd")) document.getElementById("mDegree").value = "Direct PhD";
+  else if (low.includes("msc") || low.includes("master")) document.getElementById("mDegree").value = "MSc";
+  else if (low.includes("fellowship")) document.getElementById("mDegree").value = "Research Fellowship";
+
+  if (low.includes("fully funded") || low.includes("stipend") || low.includes("salary") || low.includes("scholarship")) {
+    document.getElementById("mFunding").value = "Fully Funded / Stipend";
+  }
+  if (low.includes("linkedin")) document.getElementById("mTemplate").value = "linkedin_pi";
+
+  const kws = Array.from(new Set([...activeUser().preferences.keywords, "funded", "linkedin"]));
+  const foundTags = kws.filter(k => low.includes(k.toLowerCase()));
+  if (!foundTags.includes("linkedin")) foundTags.unshift("linkedin");
+  document.getElementById("mTags").value = foundTags.slice(0, 6).join(", ");
+
+  showToast("Extracted details! Review and click Save to Shortlist.");
+}
+
 function saveNewProgram() {
   const title = document.getElementById("mTitle").value.trim();
   const inst = document.getElementById("mInst").value.trim();
-  if (!title || !inst) return alert("Please enter both Title and Institution.");
+  if (!title || !inst) return showToast("Please enter both Title and Institution");
+  const u = activeUser();
   const prog = {
     id: "custom-" + Date.now(),
     title,
@@ -1104,30 +2338,36 @@ function saveNewProgram() {
     funding: document.getElementById("mFunding").value.trim() || "Check Portal",
     url: document.getElementById("mUrl").value.trim() || "#",
     tags: (document.getElementById("mTags").value || "").split(",").map(s => s.trim()).filter(Boolean),
-    requirements: {
-      min_cgpa: parseFloat(document.getElementById("mCgpa").value) || null,
-      english: "Check Portal",
-      gre: "Not Specified",
-      moi_accepted: false
-    },
+    requirements: { min_cgpa: parseFloat(document.getElementById("mCgpa").value) || null, english: "Check Portal", gre: "Not Specified", moi_accepted: false },
     checklist_template: document.getElementById("mTemplate").value,
-    source: "Manual Entry",
+    source: "Manual / LinkedIn Paste",
     discovered_at: new Date().toISOString().slice(0, 10)
   };
-  userState.customPrograms.unshift(prog);
-  userState.stages[prog.id] = "Shortlisted";
-  saveState();
+  u.customPrograms.unshift(prog);
+  u.stages[prog.id] = "Shortlisted";
+  saveWorkspace();
   closeAddProgramModal();
   renderAll();
+  showToast("Added to Shortlisted!");
 }
 
-/* BACKUP / RESTORE */
-function exportBackup() {
-  const blob = new Blob([JSON.stringify(userState, null, 2)], { type: "application/json" });
+/* BACKUP, IMPORT & CSV EXPORT */
+function downloadJson(obj, filename) {
+  const blob = new Blob([JSON.stringify(obj, null, 2)], { type: "application/json" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = "grad-pipeline-backup-" + new Date().toISOString().slice(0,10) + ".json";
+  a.download = filename;
   a.click();
+}
+function exportActiveProfileBackup() {
+  const u = activeUser();
+  const slug = (u.profile.name || "profile").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+  downloadJson({ type: "single_profile_v2", user: u }, `beehive-profile-${slug}-${new Date().toISOString().slice(0,10)}.json`);
+  showToast(`Exported ${u.profile.name}'s BeeHive backup`);
+}
+function exportFullWorkspace() {
+  downloadJson({ type: "workspace_v2", workspace }, `beehive-all-profiles-${new Date().toISOString().slice(0,10)}.json`);
+  showToast("Exported all BeeHive profiles");
 }
 function importBackup(ev) {
   const file = ev.target.files[0];
@@ -1136,16 +2376,51 @@ function importBackup(ev) {
   reader.onload = () => {
     try {
       const parsed = JSON.parse(reader.result);
-      userState = Object.assign(defaultState(), parsed);
-      saveState();
-      populateProfileForm();
-      renderAll();
-      alert("Backup restored successfully!");
+      if (parsed.type === "workspace_v2" && parsed.workspace?.users?.length) {
+        workspace = parsed.workspace;
+        saveWorkspace();
+        syncUIWithActiveUser();
+        renderAll();
+        showToast("Full BeeHive workspace restored!");
+      } else if (parsed.type === "single_profile_v2" && parsed.user?.profile) {
+        const incoming = parsed.user;
+        const idx = workspace.users.findIndex(u => u.id === incoming.id);
+        if (idx >= 0) workspace.users[idx] = incoming;
+        else workspace.users.push(incoming);
+        workspace.activeUserId = incoming.id;
+        saveWorkspace();
+        syncUIWithActiveUser();
+        renderAll();
+        showToast(`Imported profile: ${incoming.profile.name}`);
+      } else {
+        showToast("Unrecognized backup format");
+      }
     } catch (e) {
-      alert("Invalid backup JSON file.");
+      showToast("Invalid JSON file");
     }
   };
   reader.readAsText(file);
+  ev.target.value = "";
+}
+function exportCSV() {
+  const progs = filteredAndSortedPrograms();
+  const header = ["Match_%","Title","Institution","Country","Track","Degree","Funding","Deadline","Stage","Docs_Ready","URL"];
+  const lines = [header.join(",")];
+  progs.forEach(p => {
+    const r = getReadiness(p);
+    const m = computeMatchScore(p);
+    const row = [
+      m.score + "%", p.title, p.institution, p.country, p.track, p.degree_type, p.funding, p.deadline,
+      getStage(p.id), `${r.done}/${r.total}`, p.url
+    ].map(v => `"${String(v ?? "").replace(/"/g, '""')}"`);
+    lines.push(row.join(","));
+  });
+  const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `beehive-pipeline-${new Date().toISOString().slice(0,10)}.csv`;
+  a.click();
+  showToast("Filtered CSV exported");
 }
 
 function switchTab(name) {
@@ -1154,20 +2429,31 @@ function switchTab(name) {
   if (name === "checklists") renderChecklistTab();
   if (name === "vault") renderVault();
   if (name === "crm") renderCRM();
-  if (name === "profile") renderScoutStatus();
+  if (name === "profile") { populateProfileForm(); renderProfileList(); renderScoutStatus(); }
 }
 
 function escapeHtml(str) {
   return String(str ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
 }
 
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") { closeAddProgramModal(); closeNewProfileModal(); }
+  if (e.key === "/" && !["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName)) {
+    e.preventDefault();
+    switchTab("pipeline");
+    document.getElementById("searchInput").focus();
+  }
+});
+
 function renderAll() {
+  renderPreferencesPanel();
   renderKPIs();
   renderPipeline();
   populateChecklistSelector();
   renderChecklistTab();
   renderVault();
   renderCRM();
+  renderProfileList();
   renderScoutStatus();
 }
 
