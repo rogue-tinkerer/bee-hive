@@ -1,0 +1,55 @@
+{
+  "last_run_utc": "2026-12-16 13:07 UTC",
+  "total_opportunities": 8,
+  "new_found_last_run": 8,
+  "sources": [
+    {
+      "source": "EURAXESS (PhD & Early-Stage Research - Engineering)",
+      "status": "error",
+      "error": "404 Client Error: Not Found for url: https://euraxess.ec.europa.eu/jobs/search/rss?f%5B0%5D=job_research_profile%3A104&f%5B1%5D=job_research_field%3A371",
+      "new": 0
+    },
+    {
+      "source": "AcademicPositions (Engineering & Materials PhD/MSc)",
+      "status": "error",
+      "error": "403 Client Error: Forbidden for url: https://academicpositions.com/find-jobs/phd/engineering",
+      "new": 0
+    },
+    {
+      "source": "OpportunitiesCircle (Fully Funded Scholarships & Fellowships)",
+      "status": "ok",
+      "scanned": 10,
+      "new": 8
+    },
+    {
+      "source": "ScholarshipPositions (Engineering & Science)",
+      "status": "error",
+      "error": "HTTPSConnectionPool(host='cloudflare.vc', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLError(1, '[SSL: TLSV1_UNRECOGNIZED_NAME] tlsv1 unrecognized name (_ssl.c:1018)')))",
+      "new": 0
+    },
+    {
+      "source": "UGC Bangladesh (International Scholarships & Notices)",
+      "status": "error",
+      "error": "404 Client Error: Not Found for url: https://ugc.gov.bd/site/view/notices",
+      "new": 0
+    },
+    {
+      "source": "Ministry of Science and Technology (MOST) Bangladesh",
+      "status": "ok",
+      "scanned": 0,
+      "new": 0
+    },
+    {
+      "source": "SPARRSO Bangladesh Notices",
+      "status": "error",
+      "error": "HTTPSConnectionPool(host='sparrso.gov.bd', port=443): Max retries exceeded with url: /site/view/notices (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1018)')))",
+      "new": 0
+    },
+    {
+      "source": "DAAD Scholarship Database (RSS/News)",
+      "status": "error",
+      "error": "403 Client Error: Forbidden for url: https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/",
+      "new": 0
+    }
+  ]
+}
