@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>BeeHive — Grad School & Fellowship Pipeline</title>
+<title>BeeHive</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpolygon points='32,3 58,18 58,46 32,61 6,46 6,18' fill='%23f59e0b' stroke='%2318140d' stroke-width='4'/%3E%3Cpolygon points='32,14 48,23 48,41 32,50 16,41 16,23' fill='%2318140d'/%3E%3Cpolygon points='32,22 41,27 41,37 32,42 23,37 23,27' fill='%23fbbf24'/%3E%3C/svg%3E" />
 <style>
   :root {
@@ -14,7 +14,7 @@
     --border: #382e1d;
     --border-bright: #574528;
     --text: #fef9ef;
-    --muted: #b3a48b;
+    --muted: #c2b49b;
     --honey: #f59e0b;
     --honey-bright: #fbbf24;
     --honey-deep: #d97706;
@@ -22,7 +22,13 @@
     --green: #22c55e;
     --amber: #f59e0b;
     --red: #ef4444;
-    --radius: 13px;
+    --radius: 14px;
+  }
+  html {
+    font-size: 16.5px;
+  }
+  @media (max-width: 640px) {
+    html { font-size: 15.5px; }
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -33,32 +39,32 @@
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cpath d='M28 66L0 50L0 16L28 0L56 16L56 50L28 66L28 100' fill='none' stroke='%23f59e0b' stroke-opacity='0.065' stroke-width='1.1'/%3E%3Cpath d='M28 0L28 34L0 50L0 84L28 100L56 84L56 50L28 34' fill='none' stroke='%23fbbf24' stroke-opacity='0.04' stroke-width='1'/%3E%3C/svg%3E");
     background-attachment: fixed;
     color: var(--text);
-    line-height: 1.5;
+    font-size: 1rem;
+    line-height: 1.55;
     min-height: 100vh;
   }
   a { color: var(--honey-bright); text-decoration: none; }
   a:hover { color: var(--nectar); text-decoration: underline; }
   button, input, select, textarea { font-family: inherit; color: var(--text); }
 
-  /* Scrollbar */
-  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar { width: 9px; height: 9px; }
   ::-webkit-scrollbar-track { background: #100d08; }
   ::-webkit-scrollbar-thumb { background: #3b301d; border-radius: 999px; }
   ::-webkit-scrollbar-thumb:hover { background: #5a4829; }
 
   /* Header */
   header {
-    background: rgba(16, 13, 8, 0.9);
+    background: rgba(16, 13, 8, 0.93);
     backdrop-filter: blur(14px);
-    border-bottom: 1px solid rgba(245, 158, 11, 0.24);
+    border-bottom: 1px solid rgba(245, 158, 11, 0.26);
     box-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
     position: sticky;
     top: 0;
     z-index: 40;
-    padding: 11px 20px;
+    padding: 12px 22px;
   }
   .header-inner {
-    max-width: 1540px;
+    max-width: 1560px;
     margin: 0 auto;
     display: flex;
     flex-wrap: wrap;
@@ -66,94 +72,79 @@
     align-items: center;
     justify-content: space-between;
   }
-  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand { display: flex; align-items: center; gap: 12px; cursor: pointer; }
   .hex-logo {
-    width: 44px; height: 44px;
+    width: 46px; height: 46px;
     display: grid; place-items: center;
     filter: drop-shadow(0 3px 12px rgba(245, 158, 11, 0.35));
     flex-shrink: 0;
   }
-  .brand-title {
-    display: flex;
-    align-items: baseline;
-    gap: 8px;
-  }
   .brand h1 {
-    font-size: 1.25rem;
+    font-size: 1.55rem;
     font-weight: 850;
     letter-spacing: -0.02em;
+    line-height: 1.15;
     background: linear-gradient(135deg, #fef3c7 0%, #fbbf24 55%, #f59e0b 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
-  .brand-tag {
-    font-size: 0.67rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    padding: 2px 7px;
-    border-radius: 999px;
-    background: rgba(245, 158, 11, 0.16);
-    border: 1px solid rgba(245, 158, 11, 0.35);
-    color: var(--nectar);
-  }
-  .brand small { color: var(--muted); font-size: 0.75rem; display: block; margin-top: 1px; }
+  .brand small { color: var(--muted); font-size: 0.82rem; display: block; margin-top: 2px; }
 
-  /* Hexagonal Profile Switcher */
+  /* Profile Switcher */
   .profile-switcher {
     display: flex;
     align-items: center;
-    gap: 7px;
+    gap: 8px;
     background: var(--surface-2);
     border: 1px solid var(--border-bright);
     border-radius: 999px;
-    padding: 4px 8px 4px 5px;
+    padding: 4px 9px 4px 6px;
   }
   .hex-avatar {
-    width: 30px; height: 32px;
+    width: 32px; height: 34px;
     clip-path: polygon(50% 0%, 96% 25%, 96% 75%, 50% 100%, 4% 75%, 4% 25%);
     background: linear-gradient(135deg, #fbbf24, #d97706);
     color: #15120c;
     font-weight: 900;
-    font-size: 0.74rem;
+    font-size: 0.82rem;
     display: grid; place-items: center;
     flex-shrink: 0;
   }
   .profile-switcher select {
     background: transparent;
     border: none;
-    padding: 3px 4px;
-    font-size: 0.83rem;
+    padding: 4px 5px;
+    font-size: 0.92rem;
     font-weight: 700;
-    max-width: 185px;
+    max-width: 195px;
     cursor: pointer;
     color: var(--text);
   }
   .profile-switcher select option { background: var(--surface); color: var(--text); }
-
-  .header-actions { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+  .header-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
   /* Buttons */
   .btn {
     background: var(--surface-2);
     border: 1px solid var(--border);
-    padding: 7px 12px;
-    border-radius: 9px;
-    font-size: 0.83rem;
-    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 0.92rem;
+    font-weight: 650;
     cursor: pointer;
-    transition: all 0.15s ease;
-    display: inline-flex; align-items: center; gap: 5px;
+    transition: all 0.14s ease;
+    display: inline-flex; align-items: center; gap: 6px;
   }
   .btn:hover { border-color: var(--honey); background: var(--surface-3); }
+  .btn:disabled { opacity: 0.38; cursor: not-allowed; }
   .btn-primary {
     background: linear-gradient(135deg, #fbbf24, #d97706);
     border-color: transparent;
     color: #140f07;
     font-weight: 800;
-    box-shadow: 0 3px 14px rgba(245, 158, 11, 0.3);
+    box-shadow: 0 3px 12px rgba(245, 158, 11, 0.28);
   }
-  .btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); color: #140f07; }
+  .btn-primary:hover { filter: brightness(1.07); transform: translateY(-1px); color: #140f07; }
   .btn-star {
     background: rgba(245, 158, 11, 0.14);
     border-color: rgba(245, 158, 11, 0.45);
@@ -161,26 +152,25 @@
   }
   .btn-star:hover { background: rgba(245, 158, 11, 0.26); border-color: var(--honey-bright); }
   .btn-success {
-    background: rgba(34, 197, 94, 0.15);
-    border-color: rgba(34, 197, 94, 0.45);
+    background: rgba(34, 197, 94, 0.16);
+    border-color: rgba(34, 197, 94, 0.48);
     color: #86efac;
   }
   .btn-success:hover { background: rgba(34, 197, 94, 0.26); }
-  .btn-sm { padding: 5px 10px; font-size: 0.76rem; border-radius: 7px; }
-  .btn-xs { padding: 3px 8px; font-size: 0.72rem; border-radius: 6px; }
-  .btn-danger { border-color: rgba(239,68,68,0.35); color: #fca5a5; }
+  .btn-sm { padding: 6px 12px; font-size: 0.86rem; border-radius: 8px; }
+  .btn-xs { padding: 5px 10px; font-size: 0.82rem; border-radius: 7px; }
+  .btn-danger { border-color: rgba(239,68,68,0.38); color: #fca5a5; }
   .btn-danger:hover { background: rgba(239,68,68,0.18); border-color: var(--red); }
 
-  main { max-width: 1540px; margin: 0 auto; padding: 16px 20px 56px; }
+  main { max-width: 1560px; margin: 0 auto; padding: 16px 22px 60px; }
 
-  /* Preferences Bar (Hive Control Comb) */
+  /* Compact Collapsible Preferences Panel */
   .prefs-panel {
-    background: linear-gradient(135deg, rgba(24, 19, 12, 0.95), rgba(37, 29, 17, 0.92));
+    background: linear-gradient(135deg, rgba(24, 19, 12, 0.94), rgba(37, 29, 17, 0.9));
     border: 1px solid rgba(245, 158, 11, 0.28);
     border-radius: var(--radius);
-    padding: 13px 16px;
-    margin-bottom: 15px;
-    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.28);
+    padding: 13px 17px;
+    margin-bottom: 16px;
   }
   .prefs-header {
     display: flex;
@@ -189,412 +179,557 @@
     align-items: center;
     gap: 10px;
   }
-  .prefs-title {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    font-size: 0.89rem;
-    font-weight: 700;
-  }
+  .prefs-title { display: flex; align-items: center; gap: 9px; font-size: 0.98rem; font-weight: 700; }
   .prefs-body {
-    margin-top: 12px;
-    padding-top: 12px;
-    border-top: 1px solid rgba(245, 158, 11, 0.14);
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(245, 158, 11, 0.15);
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 14px;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
   }
   .prefs-body.collapsed { display: none; }
   .pref-group-label {
-    font-size: 0.71rem;
+    font-size: 0.8rem;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.05em;
     color: var(--honey-bright);
-    font-weight: 700;
-    margin-bottom: 7px;
+    font-weight: 750;
+    margin-bottom: 8px;
     display: block;
   }
-  .pill-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
   .toggle-pill {
     background: #100d08;
     border: 1px solid var(--border);
     color: var(--muted);
-    padding: 5px 11px;
+    padding: 6px 13px;
     border-radius: 999px;
-    font-size: 0.76rem;
-    font-weight: 600;
+    font-size: 0.85rem;
+    font-weight: 650;
     cursor: pointer;
     transition: all 0.14s;
   }
   .toggle-pill:hover { color: var(--text); border-color: var(--border-bright); }
-  .toggle-pill.on {
-    background: rgba(245, 158, 11, 0.2);
-    border-color: var(--honey);
-    color: #fef3c7;
-  }
-  .toggle-pill.on-green {
-    background: rgba(34, 197, 94, 0.18);
-    border-color: var(--green);
-    color: #bbf7d0;
-  }
+  .toggle-pill.on { background: rgba(245, 158, 11, 0.22); border-color: var(--honey); color: #fef3c7; }
+  .toggle-pill.on-green { background: rgba(34, 197, 94, 0.18); border-color: var(--green); color: #bbf7d0; }
   .kw-pill {
-    background: rgba(251, 191, 36, 0.13);
-    border: 1px solid rgba(251, 191, 36, 0.34);
+    background: rgba(251, 191, 36, 0.14);
+    border: 1px solid rgba(251, 191, 36, 0.36);
     color: var(--nectar);
-    padding: 3px 9px;
+    padding: 4px 10px;
     border-radius: 999px;
-    font-size: 0.74rem;
-    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 0.84rem;
+    display: inline-flex; align-items: center; gap: 6px;
   }
-  .kw-pill button {
-    background: none; border: none; color: var(--nectar); cursor: pointer; font-size: 0.85rem; line-height: 1;
-  }
+  .kw-pill button { background: none; border: none; color: var(--nectar); cursor: pointer; font-size: 1rem; line-height: 1; }
 
-  /* KPI Honeycomb Cells */
+  /* KPI Grid */
   .kpi-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-    gap: 11px;
-    margin-bottom: 16px;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
   }
   .kpi {
     background: rgba(21, 18, 12, 0.92);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 13px 15px;
+    padding: 14px 16px;
     cursor: pointer;
     position: relative;
     overflow: hidden;
     transition: transform 0.14s, border-color 0.15s, box-shadow 0.15s;
   }
+  .kpi.kpi-highlight {
+    border-color: rgba(245, 158, 11, 0.55);
+    background: linear-gradient(135deg, rgba(31, 26, 17, 0.96), rgba(45, 34, 15, 0.88));
+  }
   .kpi::after {
     content: "";
     position: absolute;
-    right: -12px;
-    bottom: -14px;
-    width: 44px;
-    height: 48px;
+    right: -12px; bottom: -14px;
+    width: 46px; height: 50px;
     clip-path: polygon(50% 0%, 96% 25%, 96% 75%, 50% 100%, 4% 75%, 4% 25%);
     background: rgba(245, 158, 11, 0.08);
     pointer-events: none;
   }
-  .kpi:hover {
-    border-color: var(--honey);
-    transform: translateY(-2px);
-    box-shadow: 0 6px 18px rgba(245, 158, 11, 0.12);
-  }
-  .kpi-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; }
-  .kpi-val { font-size: 1.55rem; font-weight: 850; margin-top: 2px; }
-  .kpi-sub { font-size: 0.73rem; color: var(--muted); margin-top: 2px; }
+  .kpi:hover { border-color: var(--honey); transform: translateY(-2px); }
+  .kpi-label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; font-weight: 750; }
+  .kpi-val { font-size: 1.75rem; font-weight: 850; margin-top: 3px; line-height: 1.2; }
+  .kpi-sub { font-size: 0.83rem; color: var(--muted); margin-top: 3px; }
 
   /* Tabs */
   .tabs {
     display: flex;
-    gap: 6px;
+    gap: 7px;
     overflow-x: auto;
     border-bottom: 1px solid var(--border);
-    margin-bottom: 15px;
-    padding-bottom: 8px;
+    margin-bottom: 18px;
+    padding-bottom: 9px;
   }
   .tab {
     background: transparent;
     border: 1px solid transparent;
-    padding: 8px 14px;
-    border-radius: 9px;
-    font-size: 0.86rem;
-    font-weight: 600;
+    padding: 9px 15px;
+    border-radius: 10px;
+    font-size: 0.96rem;
+    font-weight: 650;
     color: var(--muted);
     cursor: pointer;
     white-space: nowrap;
-    display: inline-flex; align-items: center; gap: 7px;
+    display: inline-flex; align-items: center; gap: 8px;
     transition: all 0.15s;
   }
   .tab:hover { color: var(--text); background: var(--surface); }
   .tab.active {
     color: #fef3c7;
-    background: rgba(245, 158, 11, 0.14);
-    border-color: rgba(245, 158, 11, 0.55);
+    background: rgba(245, 158, 11, 0.16);
+    border-color: rgba(245, 158, 11, 0.58);
   }
   .tab-pill {
-    background: rgba(245, 158, 11, 0.18);
+    background: rgba(245, 158, 11, 0.22);
     color: var(--nectar);
-    padding: 1px 7px;
+    padding: 2px 8px;
     border-radius: 999px;
-    font-size: 0.71rem;
-    font-weight: 700;
+    font-size: 0.78rem;
+    font-weight: 800;
+  }
+  .tab-pill-bucket {
+    background: linear-gradient(135deg, #fbbf24, #d97706);
+    color: #140f07;
   }
   .panel { display: none; }
   .panel.active { display: block; }
 
   /* Toolbar & Chips */
-  .toolbar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 10px;
-    align-items: center;
-  }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 12px; align-items: center; }
   .input, select, textarea {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 9px;
-    padding: 8px 11px;
-    font-size: 0.84rem;
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 0.94rem;
     outline: none;
   }
-  .input:focus, select:focus, textarea:focus { border-color: var(--honey); box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.14); }
-  .search-input { flex: 1; min-width: 210px; }
+  .input:focus, select:focus, textarea:focus { border-color: var(--honey); box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.16); }
+  .search-input { flex: 1; min-width: 230px; }
 
   .segmented {
     display: inline-flex;
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 9px;
-    padding: 2px;
+    border-radius: 10px;
+    padding: 3px;
   }
   .segmented button {
-    background: transparent;
-    border: none;
-    padding: 6px 11px;
-    font-size: 0.78rem;
-    font-weight: 700;
-    color: var(--muted);
-    border-radius: 7px;
-    cursor: pointer;
+    background: transparent; border: none;
+    padding: 7px 12px; font-size: 0.88rem; font-weight: 700;
+    color: var(--muted); border-radius: 7px; cursor: pointer;
   }
   .segmented button.active {
-    background: linear-gradient(135deg, rgba(251, 191, 36, 0.24), rgba(217, 119, 6, 0.24));
+    background: linear-gradient(135deg, rgba(251, 191, 36, 0.25), rgba(217, 119, 6, 0.25));
     color: #fef3c7;
   }
 
   .chips {
     display: flex;
     flex-wrap: wrap;
-    gap: 7px;
+    gap: 8px;
     margin-bottom: 14px;
     align-items: center;
     justify-content: space-between;
   }
-  .chip-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .chip-group { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
   .chip {
     background: var(--surface);
     border: 1px solid var(--border);
     color: var(--muted);
-    padding: 5px 11px;
+    padding: 6px 13px;
     border-radius: 999px;
-    font-size: 0.76rem;
-    font-weight: 600;
+    font-size: 0.86rem;
+    font-weight: 650;
     cursor: pointer;
     transition: all 0.14s;
   }
   .chip:hover { color: var(--text); border-color: var(--border-bright); }
-  .chip.active {
-    background: rgba(245, 158, 11, 0.18);
-    border-color: var(--honey);
-    color: #fef3c7;
-  }
+  .chip.active { background: rgba(245, 158, 11, 0.2); border-color: var(--honey); color: #fef3c7; }
 
-  /* Kanban & Track Comb Boards */
-  .kanban {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(265px, 1fr));
-    gap: 12px;
-    overflow-x: auto;
-    padding-bottom: 12px;
-  }
-  .track-board {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-    gap: 14px;
-  }
-  .col {
-    background: rgba(21, 18, 12, 0.88);
+  /* Pagination Bar */
+  .pagination-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: rgba(21, 18, 12, 0.9);
     border: 1px solid var(--border);
-    border-top: 3px solid var(--col-color, var(--honey));
+    border-radius: 12px;
+    padding: 11px 16px;
+    margin-bottom: 16px;
+  }
+  .pagination-bar.bottom { margin-top: 18px; margin-bottom: 0; }
+  .page-info { font-size: 0.92rem; color: var(--muted); }
+  .page-info strong { color: var(--nectar); }
+  .page-controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .page-btn {
+    min-width: 38px;
+    height: 36px;
+    padding: 0 11px;
+    border-radius: 9px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center;
+    transition: all 0.14s;
+  }
+  .page-btn:hover:not(:disabled) { border-color: var(--honey); background: var(--surface-3); }
+  .page-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+  .page-btn.active {
+    background: linear-gradient(135deg, #fbbf24, #d97706);
+    border-color: transparent;
+    color: #140f07;
+  }
+  .page-ellipsis { color: var(--muted); padding: 0 4px; font-size: 0.92rem; }
+
+  /* Explore Card Grid (Paginated) */
+  .explore-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(370px, 1fr));
+    gap: 16px;
+  }
+  @media (max-width: 520px) { .explore-grid { grid-template-columns: 1fr; } }
+
+  .explore-card {
+    background: rgba(25, 21, 14, 0.96);
+    border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 12px;
-    min-height: 370px;
+    padding: 17px;
     display: flex;
     flex-direction: column;
     gap: 10px;
+    transition: transform 0.14s, border-color 0.15s, box-shadow 0.15s;
+  }
+  .explore-card:hover {
+    border-color: rgba(245, 158, 11, 0.62);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+  }
+  .explore-card.in-bucket {
+    border-color: rgba(34, 197, 94, 0.52);
+    background: linear-gradient(160deg, rgba(25, 21, 14, 0.96), rgba(20, 33, 22, 0.88));
+  }
+  .explore-summary {
+    font-size: 0.91rem;
+    color: #ddd0ba;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    flex: 1;
+  }
+  .explore-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 11px;
+    margin-top: auto;
+    border-top: 1px solid rgba(245, 158, 11, 0.13);
+  }
+
+  /* Bucket List Kanban (4 Focused Working Columns) */
+  .kanban-4 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(305px, 1fr));
+    gap: 14px;
+    overflow-x: auto;
+    padding-bottom: 14px;
+  }
+  .track-board {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 16px;
+  }
+  .col {
+    background: rgba(21, 18, 12, 0.9);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--col-color, var(--honey));
+    border-radius: var(--radius);
+    padding: 14px;
+    min-height: 380px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
     transition: background 0.15s, border-color 0.15s;
   }
-  .col.drag-over {
-    background: rgba(245, 158, 11, 0.09);
-    border-color: var(--honey-bright);
-  }
+  .col.drag-over { background: rgba(245, 158, 11, 0.09); border-color: var(--honey-bright); }
   .col-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding-bottom: 8px;
+    padding-bottom: 9px;
     border-bottom: 1px solid var(--border);
-    font-size: 0.85rem;
-    font-weight: 700;
+    font-size: 0.96rem;
+    font-weight: 750;
     gap: 8px;
   }
   .count-pill {
     background: var(--surface-2);
     border: 1px solid var(--border);
     color: var(--nectar);
-    padding: 1px 8px;
+    padding: 2px 9px;
     border-radius: 999px;
-    font-size: 0.73rem;
-    font-weight: 700;
+    font-size: 0.8rem;
+    font-weight: 750;
   }
   .card {
     background: var(--surface-2);
     border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 12px;
+    border-radius: 11px;
+    padding: 14px;
     display: flex;
     flex-direction: column;
-    gap: 7px;
+    gap: 8px;
     cursor: grab;
-    transition: transform 0.13s, border-color 0.15s, box-shadow 0.15s;
+    transition: border-color 0.15s, box-shadow 0.15s;
   }
-  .card:hover {
-    border-color: rgba(245, 158, 11, 0.55);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.36);
-  }
+  .card:hover { border-color: rgba(245, 158, 11, 0.58); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.36); }
   .card.dragging { opacity: 0.45; }
-  .card-top { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
-  .card-title { font-size: 0.88rem; font-weight: 700; line-height: 1.32; }
-  .card-meta { font-size: 0.75rem; color: var(--muted); }
-  .badges { display: flex; flex-wrap: wrap; gap: 5px; }
+  .card-top { display: flex; justify-content: space-between; gap: 9px; align-items: flex-start; }
+  .card-title { font-size: 1.03rem; font-weight: 750; line-height: 1.34; }
+  .card-meta { font-size: 0.87rem; color: var(--muted); }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; }
   .badge {
-    font-size: 0.68rem;
+    font-size: 0.79rem;
     font-weight: 700;
-    padding: 2px 7px;
+    padding: 3px 9px;
     border-radius: 999px;
-    background: rgba(179, 164, 139, 0.14);
-    color: #e2d5bf;
+    background: rgba(179, 164, 139, 0.15);
+    color: #e6dac4;
   }
-  .badge-match-high { background: rgba(34, 197, 94, 0.2); color: #86efac; border: 1px solid rgba(34,197,94,0.38); }
-  .badge-match-mid { background: rgba(245, 158, 11, 0.22); color: #fde68a; border: 1px solid rgba(245,158,11,0.42); }
-  .badge-match-low { background: rgba(179, 164, 139, 0.14); color: #b3a48b; }
-  .badge-new { background: rgba(251, 191, 36, 0.28); color: #fef3c7; border: 1px solid rgba(251,191,36,0.5); }
-  .badge-urgent { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
-  .badge-soon { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
-  .badge-ok { background: rgba(34, 197, 94, 0.18); color: #86efac; }
-  .badge-info { background: rgba(245, 158, 11, 0.15); color: #fde68a; }
-  .badge-warn { background: rgba(234, 88, 12, 0.22); color: #fdba74; }
+  .badge-match-high { background: rgba(34, 197, 94, 0.22); color: #86efac; border: 1px solid rgba(34,197,94,0.4); }
+  .badge-match-mid { background: rgba(245, 158, 11, 0.22); color: #fde68a; border: 1px solid rgba(245,158,11,0.44); }
+  .badge-match-low { background: rgba(179, 164, 139, 0.15); color: #c2b49b; }
+  .badge-new { background: rgba(251, 191, 36, 0.28); color: #fef3c7; border: 1px solid rgba(251,191,36,0.52); }
+  .badge-urgent { background: rgba(239, 68, 68, 0.22); color: #fca5a5; }
+  .badge-soon { background: rgba(245, 158, 11, 0.22); color: #fcd34d; }
+  .badge-ok { background: rgba(34, 197, 94, 0.2); color: #86efac; }
+  .badge-info { background: rgba(245, 158, 11, 0.16); color: #fde68a; }
+  .badge-warn { background: rgba(234, 88, 12, 0.24); color: #fdba74; }
 
   .progress-wrap { margin-top: 2px; }
-  .progress-label { display: flex; justify-content: space-between; font-size: 0.71rem; color: var(--muted); margin-bottom: 3px; }
-  .progress-bar { height: 6px; background: #0c0a07; border-radius: 999px; overflow: hidden; }
+  .progress-label { display: flex; justify-content: space-between; font-size: 0.81rem; color: var(--muted); margin-bottom: 4px; }
+  .progress-bar { height: 7px; background: #0c0a07; border-radius: 999px; overflow: hidden; }
   .progress-fill { height: 100%; background: linear-gradient(90deg, #f59e0b, #fbbf24, #22c55e); transition: width 0.2s; }
 
   .card-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 5px;
+    gap: 6px;
     align-items: center;
     justify-content: space-between;
-    margin-top: 3px;
-    padding-top: 8px;
-    border-top: 1px solid rgba(245, 158, 11, 0.1);
+    margin-top: 4px;
+    padding-top: 9px;
+    border-top: 1px solid rgba(245, 158, 11, 0.12);
   }
-  .stage-select { font-size: 0.73rem; padding: 4px 6px; background: #0c0a07; max-width: 118px; }
+  .stage-select { font-size: 0.83rem; padding: 5px 8px; background: #0c0a07; max-width: 150px; }
 
   /* Tables & Boxes */
   .table-wrap {
     overflow-x: auto;
-    background: rgba(21, 18, 12, 0.94);
+    background: rgba(21, 18, 12, 0.95);
     border: 1px solid var(--border);
     border-radius: var(--radius);
   }
-  table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
-  th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid var(--border); }
-  th { font-size: 0.73rem; color: var(--nectar); text-transform: uppercase; letter-spacing: 0.05em; background: rgba(31, 26, 17, 0.85); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.94rem; }
+  th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+  th { font-size: 0.81rem; color: var(--nectar); text-transform: uppercase; letter-spacing: 0.05em; background: rgba(31, 26, 17, 0.88); }
   tr:last-child td { border-bottom: none; }
 
-  .two-col { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; }
-  @media (max-width: 920px) { .two-col { grid-template-columns: 1fr; } }
+  .two-col { display: grid; grid-template-columns: 1.35fr 1fr; gap: 18px; }
+  @media (max-width: 960px) { .two-col { grid-template-columns: 1fr; } }
   .box {
-    background: rgba(21, 18, 12, 0.94);
+    background: rgba(21, 18, 12, 0.95);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 16px;
+    padding: 18px;
   }
-  .box h3 { font-size: 0.96rem; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .box h3 { font-size: 1.08rem; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
   .section-divider {
-    font-size: 0.75rem;
-    font-weight: 700;
+    font-size: 0.84rem;
+    font-weight: 750;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.05em;
     color: var(--honey-bright);
-    margin: 16px 0 10px;
-    padding-bottom: 5px;
+    margin: 18px 0 11px;
+    padding-bottom: 6px;
     border-bottom: 1px solid var(--border);
   }
 
   .check-item {
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 9px 10px;
-    border-radius: 8px;
+    gap: 11px;
+    padding: 10px 12px;
+    border-radius: 9px;
     background: var(--surface-2);
-    border: 1px solid rgba(245, 158, 11, 0.08);
-    margin-bottom: 8px;
+    border: 1px solid rgba(245, 158, 11, 0.09);
+    margin-bottom: 9px;
   }
-  .check-item input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--honey); cursor: pointer; }
+  .check-item input[type="checkbox"] { width: 19px; height: 19px; accent-color: var(--honey); cursor: pointer; flex-shrink: 0; }
   .check-item.done span { text-decoration: line-through; color: var(--muted); }
-  .check-item span { flex: 1; font-size: 0.85rem; }
+  .check-item span { flex: 1; font-size: 0.95rem; }
 
-  .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 11px; }
-  .field label { display: block; font-size: 0.74rem; color: var(--muted); margin-bottom: 4px; }
+  .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 13px; }
+  .field label { display: block; font-size: 0.84rem; color: var(--muted); margin-bottom: 5px; font-weight: 600; }
   .field input, .field select, .field textarea { width: 100%; }
 
-  /* Smart Paste Box */
   .paste-box {
     background: rgba(245, 158, 11, 0.08);
     border: 1px dashed rgba(245, 158, 11, 0.5);
-    border-radius: 10px;
-    padding: 12px;
-    margin-bottom: 14px;
+    border-radius: 11px;
+    padding: 14px;
+    margin-bottom: 16px;
   }
-  .paste-box label { font-size: 0.78rem; font-weight: 700; color: var(--nectar); display: block; margin-bottom: 6px; }
+  .paste-box label { font-size: 0.88rem; font-weight: 700; color: var(--nectar); display: block; margin-bottom: 7px; }
 
-  /* Email Template Cards */
   .tpl-card {
     background: var(--surface-2);
     border: 1px solid var(--border);
-    border-radius: 9px;
-    padding: 11px;
-    margin-bottom: 10px;
+    border-radius: 10px;
+    padding: 13px;
+    margin-bottom: 12px;
   }
   .tpl-card pre {
     white-space: pre-wrap;
     font-family: inherit;
-    font-size: 0.79rem;
-    color: #e7dcc8;
-    margin-top: 6px;
+    font-size: 0.88rem;
+    color: #ece1ce;
+    margin-top: 8px;
     background: #0c0a07;
-    padding: 9px;
-    border-radius: 7px;
-    border: 1px solid rgba(245, 158, 11, 0.12);
+    padding: 11px;
+    border-radius: 8px;
+    border: 1px solid rgba(245, 158, 11, 0.14);
   }
 
-  /* Profile Cards */
-  .profile-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+  .profile-list { display: flex; flex-direction: column; gap: 9px; margin-bottom: 14px; }
   .profile-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    padding: 10px 12px;
+    padding: 11px 13px;
     border-radius: 10px;
     background: var(--surface-2);
     border: 1px solid var(--border);
   }
-  .profile-row.active-prof { border-color: var(--honey); background: rgba(245, 158, 11, 0.1); }
+  .profile-row.active-prof { border-color: var(--honey); background: rgba(245, 158, 11, 0.11); }
+
+  /* How to Use Page Styling */
+  .guide-hero {
+    background: linear-gradient(135deg, rgba(35, 27, 15, 0.96), rgba(21, 18, 12, 0.96));
+    border: 1px solid rgba(245, 158, 11, 0.38);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .guide-hero h2 { font-size: 1.45rem; color: var(--nectar); margin-bottom: 6px; }
+  .guide-hero p { font-size: 0.98rem; color: #ddd0ba; max-width: 720px; }
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .step-card {
+    background: rgba(21, 18, 12, 0.95);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--honey);
+    border-radius: var(--radius);
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .step-num {
+    width: 34px; height: 36px;
+    clip-path: polygon(50% 0%, 96% 25%, 96% 75%, 50% 100%, 4% 75%, 4% 25%);
+    background: linear-gradient(135deg, #fbbf24, #d97706);
+    color: #140f07;
+    font-weight: 900;
+    font-size: 0.95rem;
+    display: grid; place-items: center;
+  }
+  .step-card h4 { font-size: 1.06rem; color: var(--text); }
+  .step-card p { font-size: 0.92rem; color: #d6c9b2; flex: 1; }
+  .guide-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 16px;
+  }
+  .guide-list {
+    padding-left: 20px;
+    font-size: 0.94rem;
+    color: #e4d8c3;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .guide-list strong { color: var(--nectar); }
+  .kbd {
+    display: inline-block;
+    padding: 2px 7px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    background: #0c0a07;
+    border: 1px solid var(--border-bright);
+    border-radius: 6px;
+    color: var(--honey-bright);
+  }
+
+  /* Empty States */
+  .empty-box {
+    background: rgba(21, 18, 12, 0.9);
+    border: 1px dashed rgba(245, 158, 11, 0.38);
+    border-radius: var(--radius);
+    padding: 44px 22px;
+    text-align: center;
+  }
+  .empty-box h3 { font-size: 1.18rem; margin-bottom: 8px; color: var(--nectar); }
+  .empty-box p { font-size: 0.95rem; color: var(--muted); max-width: 520px; margin: 0 auto 18px; }
+  .empty { text-align: center; padding: 28px 14px; color: var(--muted); font-size: 0.93rem; }
+
+  /* Details Modal Grid */
+  .detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 11px;
+    margin: 14px 0;
+  }
+  @media (max-width: 540px) { .detail-grid { grid-template-columns: 1fr; } }
+  .detail-cell {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 13px;
+  }
+  .detail-cell small { display: block; font-size: 0.77rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .detail-cell strong { font-size: 0.94rem; color: var(--text); }
 
   /* Modal */
   .modal-backdrop {
     position: fixed; inset: 0;
-    background: rgba(6, 5, 3, 0.8);
+    background: rgba(6, 5, 3, 0.84);
     backdrop-filter: blur(4px);
     display: none;
     place-items: center;
@@ -604,41 +739,40 @@
   .modal-backdrop.open { display: grid; }
   .modal {
     background: var(--surface);
-    border: 1px solid rgba(245, 158, 11, 0.35);
+    border: 1px solid rgba(245, 158, 11, 0.4);
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
-    border-radius: 14px;
+    border-radius: 15px;
     width: 100%;
-    max-width: 620px;
+    max-width: 660px;
     max-height: 90vh;
     overflow-y: auto;
-    padding: 20px;
+    padding: 22px;
   }
-  .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-  .empty { text-align: center; padding: 26px 12px; color: var(--muted); font-size: 0.84rem; }
+  .modal-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 14px; }
+  .modal-header h3 { font-size: 1.18rem; }
 
-  /* Footer */
   footer {
-    max-width: 1540px;
+    max-width: 1560px;
     margin: 0 auto;
-    padding: 18px 20px 28px;
+    padding: 20px 22px 30px;
     text-align: center;
-    font-size: 0.76rem;
+    font-size: 0.88rem;
     color: var(--muted);
-    border-top: 1px solid rgba(245, 158, 11, 0.12);
+    border-top: 1px solid rgba(245, 158, 11, 0.14);
   }
 
   /* Toast */
   .toast {
     position: fixed;
-    bottom: 20px;
-    right: 20px;
+    bottom: 22px;
+    right: 22px;
     background: #1f1a11;
     border: 1px solid var(--honey);
     color: var(--nectar);
-    padding: 10px 16px;
-    border-radius: 10px;
-    font-size: 0.84rem;
-    font-weight: 600;
+    padding: 12px 18px;
+    border-radius: 11px;
+    font-size: 0.94rem;
+    font-weight: 650;
     box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
     z-index: 200;
     opacity: 0;
@@ -653,9 +787,9 @@
 
 <header>
   <div class="header-inner">
-    <div class="brand">
+    <div class="brand" onclick="switchTab('explore')" title="BeeHive">
       <div class="hex-logo" aria-hidden="true">
-        <svg viewBox="0 0 64 64" width="44" height="44" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 64 64" width="46" height="46" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="honeyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stop-color="#fde68a"/>
@@ -665,18 +799,14 @@
           </defs>
           <polygon points="32,3 58,18 58,46 32,61 6,46 6,18" fill="url(#honeyGrad)" stroke="#15120c" stroke-width="2.5"/>
           <polygon points="32,12 50,22 50,42 32,52 14,42 14,22" fill="#15120c"/>
-          <!-- Inner honeycomb triad -->
           <polygon points="32,18 40,22.5 40,31.5 32,36 24,31.5 24,22.5" fill="url(#honeyGrad)"/>
           <polygon points="23,32 31,36.5 31,45 23,49 16,44.5 16,36.5" fill="#f59e0b" opacity="0.82"/>
           <polygon points="41,32 48,36.5 48,44.5 41,49 33,45 33,36.5" fill="#fbbf24" opacity="0.9"/>
         </svg>
       </div>
       <div>
-        <div class="brand-title">
-          <h1>BeeHive</h1>
-          <span class="brand-tag">Grad &amp; Fellowship Scout</span>
-        </div>
-        <small id="lastRunBanner">Loading hive scout metadata...</small>
+        <h1>BeeHive</h1>
+        <small id="lastRunBanner">Loading status...</small>
       </div>
     </div>
 
@@ -687,7 +817,7 @@
         <button class="btn btn-xs btn-star" onclick="openNewProfileModal()">+ New</button>
       </div>
       <button class="btn btn-primary" onclick="openAddProgramModal()">+ Add / Paste Notice</button>
-      <button class="btn" onclick="exportCSV()">CSV</button>
+      <button class="btn" onclick="switchTab('guide')">How to Use</button>
       <button class="btn" onclick="exportActiveProfileBackup()">Backup</button>
       <label class="btn" style="cursor:pointer;">
         Restore
@@ -698,23 +828,22 @@
 </header>
 
 <main>
-  <!-- DASHBOARD PREFERENCES PANEL -->
+  <!-- COLLAPSIBLE PREFERENCES STRIP -->
   <section class="prefs-panel">
     <div class="prefs-header">
       <div class="prefs-title">
         <span style="color:var(--honey-bright);">&#x2B22;</span>
-        <span id="prefsGreeting">BeeHive Preferences</span>
+        <span id="prefsGreeting">Preferences</span>
         <span class="badge badge-info" id="prefsSummaryBadge">All Tracks</span>
       </div>
-      <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
         <button class="btn btn-xs" id="btnOnlyMyTracks" onclick="togglePrefFlag('onlyPreferredTracks')">My Tracks Only: OFF</button>
         <button class="btn btn-xs" id="btnHideClosed" onclick="togglePrefFlag('hideClosed')">Hide Closed: ON</button>
-        <button class="btn btn-xs btn-star" onclick="shortlistTopMatches()">★ Shortlist Top Matches (&ge;70%)</button>
-        <button class="btn btn-xs" id="prefsCollapseBtn" onclick="togglePrefsPanel()">Hide Preferences</button>
+        <button class="btn btn-xs btn-star" id="prefsCollapseBtn" onclick="togglePrefsPanel()">Customize Preferences ▼</button>
       </div>
     </div>
 
-    <div class="prefs-body" id="prefsBody">
+    <div class="prefs-body collapsed" id="prefsBody">
       <div>
         <span class="pref-group-label">1. Preferred Tracks / Regions (Click to Toggle)</span>
         <div class="pill-row" id="prefTracksPills"></div>
@@ -722,92 +851,134 @@
       <div>
         <span class="pref-group-label">2. Target Degrees &amp; Funding</span>
         <div class="pill-row" id="prefDegreesPills"></div>
-        <div class="pill-row" style="margin-top:7px;" id="prefFundingPills"></div>
+        <div class="pill-row" style="margin-top:8px;" id="prefFundingPills"></div>
       </div>
       <div>
-        <span class="pref-group-label">3. Research Keywords (Powers Your Match Score)</span>
-        <div class="pill-row" id="prefKeywordsPills" style="margin-bottom:7px;"></div>
-        <div style="display:flex;gap:6px;">
-          <input id="newPrefKw" class="input" style="padding:5px 9px;font-size:0.78rem;flex:1;" placeholder="Add keyword (e.g. photonics, robotics)..." onkeydown="if(event.key==='Enter') addPrefKeyword()" />
-          <button class="btn btn-xs btn-primary" onclick="addPrefKeyword()">+ Add</button>
+        <span class="pref-group-label">3. Research Keywords (Powers Match Score)</span>
+        <div class="pill-row" id="prefKeywordsPills" style="margin-bottom:8px;"></div>
+        <div style="display:flex;gap:7px;">
+          <input id="newPrefKw" class="input" style="padding:6px 10px;font-size:0.86rem;flex:1;" placeholder="Add keyword (e.g. photonics, robotics)..." onkeydown="if(event.key==='Enter') addPrefKeyword()" />
+          <button class="btn btn-sm btn-primary" onclick="addPrefKeyword()">+ Add</button>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- KPI STRIP -->
   <section class="kpi-grid" id="kpiGrid"></section>
 
+  <!-- NAVIGATION TABS -->
   <nav class="tabs">
-    <button class="tab active" data-tab="pipeline" onclick="switchTab('pipeline')">1. Honeycomb Pipeline <span class="tab-pill" id="pill-pipeline">0</span></button>
-    <button class="tab" data-tab="checklists" onclick="switchTab('checklists')">2. Checklists &amp; LORs</button>
-    <button class="tab" data-tab="vault" onclick="switchTab('vault')">3. Master Vault <span class="tab-pill" id="pill-vault">0%</span></button>
-    <button class="tab" data-tab="crm" onclick="switchTab('crm')">4. Professor CRM <span class="tab-pill" id="pill-crm">0</span></button>
-    <button class="tab" data-tab="profile" onclick="switchTab('profile')">5. Detailed Profile &amp; Hive Accounts</button>
+    <button class="tab active" data-tab="explore" onclick="switchTab('explore')">1. Explore Pages <span class="tab-pill" id="pill-explore">0</span></button>
+    <button class="tab" data-tab="bucket" onclick="switchTab('bucket')">2. ★ My Bucket List <span class="tab-pill tab-pill-bucket" id="pill-bucket">0</span></button>
+    <button class="tab" data-tab="checklists" onclick="switchTab('checklists')">3. Docs &amp; LORs</button>
+    <button class="tab" data-tab="vault" onclick="switchTab('vault')">4. Master Vault <span class="tab-pill" id="pill-vault">0%</span></button>
+    <button class="tab" data-tab="crm" onclick="switchTab('crm')">5. Professor CRM <span class="tab-pill" id="pill-crm">0</span></button>
+    <button class="tab" data-tab="profile" onclick="switchTab('profile')">6. Profile &amp; Accounts</button>
+    <button class="tab" data-tab="guide" onclick="switchTab('guide')">7. How to Use</button>
   </nav>
 
-  <!-- TAB 1: PIPELINE -->
-  <section id="tab-pipeline" class="panel active">
+  <!-- TAB 1: EXPLORE OPPORTUNITIES (PAGINATED CATALOG) -->
+  <section id="tab-explore" class="panel active">
     <div class="toolbar">
-      <input type="text" id="searchInput" class="input search-input" placeholder="Search title, university, country, tags... (Press '/' to search)" oninput="renderPipeline()" />
-      <select id="trackFilter" onchange="renderPipeline()">
-        <option value="ALL">Filter: All Tracks</option>
-        <option value="MY_TRACKS">Filter: ★ My Preferred Tracks</option>
+      <input type="text" id="exploreSearch" class="input search-input" placeholder="Search all opportunities... (Press '/' to search)" oninput="resetExplorePageAndRender()" />
+      <select id="exploreTrackFilter" onchange="resetExplorePageAndRender()">
+        <option value="ALL">Track: All</option>
+        <option value="MY_TRACKS">★ My Preferred Tracks</option>
         <option value="Europe">Europe</option>
         <option value="North America">North America</option>
         <option value="Asia / Middle East">Asia / Middle East</option>
         <option value="Bangladesh / Local">Bangladesh / Local</option>
         <option value="Global">Global</option>
       </select>
-      <select id="degreeFilter" onchange="renderPipeline()">
-        <option value="ALL">All Degrees</option>
+      <select id="exploreDegreeFilter" onchange="resetExplorePageAndRender()">
+        <option value="ALL">Degree: All</option>
         <option value="Direct PhD">Direct PhD</option>
         <option value="MSc">MSc</option>
         <option value="Fellowship">Research Fellowship</option>
       </select>
-      <select id="sortSelect" onchange="onSortChange()">
-        <option value="match">Sort: Best Match (For Me)</option>
+      <select id="exploreSort" onchange="onExploreSortChange()">
+        <option value="match">Sort: Best Match</option>
         <option value="deadline">Sort: Soonest Deadline</option>
-        <option value="track">Sort: By Track (A–Z)</option>
-        <option value="newest">Sort: Newest Discovered</option>
-        <option value="readiness">Sort: Doc Readiness</option>
+        <option value="newest">Sort: Newest Found</option>
         <option value="title">Sort: Title (A–Z)</option>
       </select>
-      <div class="segmented" id="viewModeGroup">
-        <button data-view="kanban" class="active" onclick="setViewMode('kanban')">Kanban</button>
-        <button data-view="tracks" onclick="setViewMode('tracks')">By Track</button>
-        <button data-view="list" onclick="setViewMode('list')">List</button>
-      </div>
+      <select id="pageSizeSelect" onchange="onPageSizeChange()" title="Items shown per page">
+        <option value="6">6 / page</option>
+        <option value="9">9 / page</option>
+        <option value="12">12 / page</option>
+        <option value="24">24 / page</option>
+      </select>
     </div>
 
     <div class="chips">
-      <div class="chip-group" id="quickChips">
-        <button class="chip active" data-chip="ALL" onclick="setQuickChip('ALL')">All Active</button>
-        <button class="chip" data-chip="SHORTLIST" onclick="setQuickChip('SHORTLIST')">★ My Shortlist (<span id="shortlistCount">0</span>)</button>
-        <button class="chip" data-chip="BEST_MATCH" onclick="setQuickChip('BEST_MATCH')">Best Match (&ge;70%)</button>
-        <button class="chip" data-chip="ELIGIBLE" onclick="setQuickChip('ELIGIBLE')">Eligible Match</button>
-        <button class="chip" data-chip="FUNDED" onclick="setQuickChip('FUNDED')">Fully Funded</button>
-        <button class="chip" data-chip="URGENT" onclick="setQuickChip('URGENT')">Due &le; 30d</button>
-        <button class="chip" data-chip="ARCHIVED" onclick="setQuickChip('ARCHIVED')">Archived (<span id="archivedCount">0</span>)</button>
+      <div class="chip-group" id="exploreChips">
+        <button class="chip active" data-chip="ALL" onclick="setExploreChip('ALL')">All Notices</button>
+        <button class="chip" data-chip="UNPICKED" onclick="setExploreChip('UNPICKED')">Not in Bucket List</button>
+        <button class="chip" data-chip="BEST_MATCH" onclick="setExploreChip('BEST_MATCH')">Top Match (&ge;70%)</button>
+        <button class="chip" data-chip="ELIGIBLE" onclick="setExploreChip('ELIGIBLE')">Eligible</button>
+        <button class="chip" data-chip="FUNDED" onclick="setExploreChip('FUNDED')">Fully Funded</button>
+        <button class="chip" data-chip="ARCHIVED" onclick="setExploreChip('ARCHIVED')">Hidden (<span id="archivedCount">0</span>)</button>
+      </div>
+      <div style="display:flex;gap:7px;flex-wrap:wrap;">
+        <button class="btn btn-sm btn-star" onclick="addCurrentPageMatchesToBucket()">+ Add Top Matches on This Page</button>
       </div>
     </div>
 
-    <div id="pipelineContainer"></div>
+    <div class="pagination-bar" id="topPagination"></div>
+    <div id="exploreGridContainer"></div>
+    <div class="pagination-bar bottom" id="bottomPagination"></div>
   </section>
 
-  <!-- TAB 2: CHECKLISTS -->
+  <!-- TAB 2: MY BUCKET LIST (FOCUSED WORKSPACE) -->
+  <section id="tab-bucket" class="panel">
+    <div class="toolbar">
+      <input type="text" id="bucketSearch" class="input search-input" placeholder="Filter inside your Bucket List..." oninput="renderBucket()" />
+      <select id="bucketTrackFilter" onchange="renderBucket()">
+        <option value="ALL">All Bucket Tracks</option>
+        <option value="Europe">Europe</option>
+        <option value="North America">North America</option>
+        <option value="Asia / Middle East">Asia / Middle East</option>
+        <option value="Bangladesh / Local">Bangladesh / Local</option>
+        <option value="Global">Global</option>
+      </select>
+      <select id="bucketSort" onchange="renderBucket()">
+        <option value="deadline">Sort: Soonest Deadline</option>
+        <option value="readiness">Sort: Doc Readiness</option>
+        <option value="match">Sort: Best Match</option>
+        <option value="title">Sort: Title (A–Z)</option>
+      </select>
+      <div class="segmented" id="bucketViewGroup">
+        <button data-view="kanban" class="active" onclick="setBucketView('kanban')">Kanban</button>
+        <button data-view="tracks" onclick="setBucketView('tracks')">By Track</button>
+        <button data-view="list" onclick="setBucketView('list')">List</button>
+      </div>
+      <button class="btn btn-sm" onclick="exportBucketCSV()">Export Bucket CSV</button>
+    </div>
+
+    <div id="bucketContainer"></div>
+  </section>
+
+  <!-- TAB 3: DOCS & LORS (SCOPED TO BUCKET LIST) -->
   <section id="tab-checklists" class="panel">
     <div class="toolbar">
-      <label style="font-size:0.84rem;color:var(--muted);">Program:</label>
-      <select id="checklistProgramSelect" style="min-width:280px;flex:1;" onchange="renderChecklistTab()"></select>
+      <label style="font-size:0.9rem;color:var(--muted);font-weight:600;">Bucket Program:</label>
+      <button class="btn btn-sm" onclick="stepChecklistProgram(-1)" title="Previous Bucket Program">&larr;</button>
+      <select id="checklistProgramSelect" style="min-width:260px;flex:1;" onchange="renderChecklistTab()"></select>
+      <button class="btn btn-sm" onclick="stepChecklistProgram(1)" title="Next Bucket Program">&rarr;</button>
+      <label style="font-size:0.86rem;color:var(--muted);display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+        <input type="checkbox" id="showAllInChecklist" onchange="populateChecklistSelector();renderChecklistTab();" style="accent-color:var(--honey);width:17px;height:17px;" />
+        Include non-bucket
+      </label>
       <button class="btn btn-sm" onclick="resetProgramChecklist()">Reset Template</button>
     </div>
     <div id="checklistWorkspace"></div>
   </section>
 
-  <!-- TAB 3: MASTER VAULT -->
+  <!-- TAB 4: MASTER VAULT -->
   <section id="tab-vault" class="panel">
     <div class="toolbar" style="justify-content:space-between;">
-      <p style="font-size:0.85rem;color:var(--muted);">Core reusable documents stored in BeeHive for <strong id="vaultOwnerName" style="color:var(--nectar);">this profile</strong>.</p>
+      <p style="font-size:0.95rem;color:var(--muted);">Core reusable documents saved in BeeHive for <strong id="vaultOwnerName" style="color:var(--nectar);">this profile</strong>.</p>
       <button class="btn btn-primary btn-sm" onclick="addMasterDoc()">+ Add Document</button>
     </div>
     <div class="table-wrap">
@@ -826,9 +997,9 @@
     </div>
   </section>
 
-  <!-- TAB 4: PROFESSOR CRM -->
+  <!-- TAB 5: PROFESSOR CRM -->
   <section id="tab-crm" class="panel">
-    <div class="two-col" style="margin-bottom:16px;">
+    <div class="two-col" style="margin-bottom:18px;">
       <div class="box">
         <h3>Add Prospective Supervisor / Lab</h3>
         <div class="form-grid">
@@ -849,7 +1020,7 @@
           </div>
           <div class="field"><label>Notes</label><input id="crmNotes" class="input" placeholder="Read recent paper on..." /></div>
         </div>
-        <div style="margin-top:12px;">
+        <div style="margin-top:14px;">
           <button class="btn btn-primary btn-sm" onclick="addProfessor()">+ Add to CRM</button>
         </div>
       </div>
@@ -858,14 +1029,14 @@
         <h3>Auto-Personalized Cold-Email Templates</h3>
         <div class="tpl-card">
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <strong style="font-size:0.82rem;color:var(--nectar);">1. Direct PhD / Funded Lab Inquiry</strong>
+            <strong style="font-size:0.92rem;color:var(--nectar);">1. Direct PhD / Funded Lab Inquiry</strong>
             <button class="btn btn-xs btn-star" onclick="copyTemplate('tpl1')">Copy</button>
           </div>
           <pre id="tpl1"></pre>
         </div>
         <div class="tpl-card" style="margin-bottom:0;">
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <strong style="font-size:0.82rem;color:var(--nectar);">2. LinkedIn Opening Follow-Up</strong>
+            <strong style="font-size:0.92rem;color:var(--nectar);">2. LinkedIn Opening Follow-Up</strong>
             <button class="btn btn-xs btn-star" onclick="copyTemplate('tpl2')">Copy</button>
           </div>
           <pre id="tpl2"></pre>
@@ -890,7 +1061,7 @@
     </div>
   </section>
 
-  <!-- TAB 5: DETAILED PROFILE & ACCOUNTS -->
+  <!-- TAB 6: DETAILED PROFILE & ACCOUNTS -->
   <section id="tab-profile" class="panel">
     <div class="two-col">
       <div class="box">
@@ -943,25 +1114,25 @@
           <div class="field" style="grid-column:1/-1;"><label>Short Bio / Research Statement Summary</label><textarea id="profBio" rows="3" class="input" placeholder="Brief summary of your research goals, lab experience, and achievements..."></textarea></div>
         </div>
 
-        <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
+        <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
           <button class="btn btn-primary" onclick="saveProfile()">Save All Profile Details</button>
           <button class="btn" onclick="exportActiveProfileBackup()">Export My Profile JSON</button>
         </div>
       </div>
 
-      <div style="display:flex;flex-direction:column;gap:16px;">
+      <div style="display:flex;flex-direction:column;gap:18px;">
         <div class="box">
           <h3>
-            <span>BeeHive Profiles (Multi-User)</span>
-            <button class="btn btn-star btn-xs" onclick="openNewProfileModal()">+ Create Profile</button>
+            <span>BeeHive Accounts (Multi-User)</span>
+            <button class="btn btn-star btn-sm" onclick="openNewProfileModal()">+ Create Profile</button>
           </h3>
-          <p style="font-size:0.79rem;color:var(--muted);margin-bottom:10px;">
-            Anyone can create their own BeeHive profile with isolated tracks, checklists, vaults, and CRM.
+          <p style="font-size:0.88rem;color:var(--muted);margin-bottom:12px;">
+            Anyone can create their own BeeHive profile with isolated Bucket Lists, checklists, vaults, and CRM.
           </p>
           <div class="profile-list" id="profileListBox"></div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="btn btn-xs" onclick="exportFullWorkspace()">Export All Profiles</button>
-            <label class="btn btn-xs" style="cursor:pointer;">
+            <button class="btn btn-sm" onclick="exportFullWorkspace()">Export All Profiles</button>
+            <label class="btn btn-sm" style="cursor:pointer;">
               Import Profile / Backup
               <input type="file" accept=".json" style="display:none" onchange="importBackup(event)" />
             </label>
@@ -969,17 +1140,113 @@
         </div>
 
         <div class="box">
-          <h3>Automated Hive Scout Status</h3>
-          <div id="scoutStatusBox" style="font-size:0.84rem;color:var(--muted);"></div>
+          <h3>Automated Scout Status</h3>
+          <div id="scoutStatusBox" style="font-size:0.92rem;color:var(--muted);"></div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 7: HOW TO USE PAGE -->
+  <section id="tab-guide" class="panel">
+    <div class="guide-hero">
+      <div>
+        <h2>&#x2B22; How to Use BeeHive</h2>
+        <p>BeeHive keeps your post-BSc application hunt calm and structured: browse newly scoured opportunities page by page, pick only the ones you care about into your Bucket List, and manage every document, LOR, and professor email in one place.</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="switchTab('profile')">1. Set Up Profile</button>
+        <button class="btn btn-star" onclick="switchTab('explore')">2. Explore Pages</button>
+        <button class="btn" onclick="switchTab('bucket')">3. Open Bucket List</button>
+      </div>
+    </div>
+
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <h4>Create &amp; Personalize Your Profile</h4>
+        <p>Open <strong>Profile &amp; Accounts</strong> (or click <strong>+ New</strong> in the top bar) to enter your CGPA, test scores, MOI status, thesis topic, and skills. Then click <strong>Customize Preferences</strong> at the top to toggle your preferred regions, target degrees, and research keywords.</p>
+        <button class="btn btn-sm btn-star" onclick="switchTab('profile')">Open Profile &rarr;</button>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <h4>Browse Pages &amp; Fill Your Bucket List</h4>
+        <p>In <strong>Explore Pages</strong>, review opportunities cleanly page by page (6, 9, 12, or 24 per page). Click <strong>Details</strong> to inspect requirements, <strong>Hide</strong> to dismiss irrelevant items, or <strong>+ Add to Bucket List</strong> on the ones you want to apply for.</p>
+        <button class="btn btn-sm btn-star" onclick="switchTab('explore')">Browse Pages &rarr;</button>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <h4>Work Exclusively on Your Bucket List</h4>
+        <p>Switch to <strong>★ My Bucket List</strong> to work without noise. Drag cards across <em>Bucket List → Preparing Docs → Applied → Interview / Result</em>, switch between Kanban, By Track, and List views, or export your shortlist to CSV.</p>
+        <button class="btn btn-sm btn-star" onclick="switchTab('bucket')">Open Bucket List &rarr;</button>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">4</div>
+        <h4>Prepare Docs, LORs &amp; Cold Emails</h4>
+        <p>Use <strong>Docs &amp; LORs</strong> to check off tailored document lists and track referee submissions for each Bucket program, maintain reusable files in <strong>Master Vault</strong>, and copy auto-personalized cold emails in <strong>Professor CRM</strong>.</p>
+        <button class="btn btn-sm btn-star" onclick="switchTab('checklists')">Open Docs &amp; LORs &rarr;</button>
+      </div>
+    </div>
+
+    <div class="guide-grid-2">
+      <div class="box">
+        <h3>Adding LinkedIn Posts &amp; Custom Opportunities</h3>
+        <ol class="guide-list">
+          <li>Whenever you spot a funded PhD, MSc, or fellowship announcement on <strong>LinkedIn</strong> (or in an email), copy the post text and link.</li>
+          <li>Click the gold <strong>+ Add / Paste Notice</strong> button in the BeeHive header.</li>
+          <li>Paste the raw text into the dashed box and click <strong>Auto-Fill Fields from Text</strong>—BeeHive extracts the title, university, URL, degree type, funding, and tags automatically.</li>
+          <li>Click <strong>Save Straight to Bucket List</strong> to start working on it immediately with a dedicated Direct PI checklist.</li>
+        </ol>
+        <div style="margin-top:14px;">
+          <button class="btn btn-primary btn-sm" onclick="openAddProgramModal()">Try + Add / Paste Notice</button>
+        </div>
+      </div>
+
+      <div class="box">
+        <h3>How Your 0–100% Match Score Is Calculated</h3>
+        <ul class="guide-list">
+          <li><strong>Preferred Track (25%):</strong> Matches the regions you enabled in Preferences.</li>
+          <li><strong>Target Degree (20%):</strong> Matches your selected degrees (MSc, Direct PhD, Fellowship).</li>
+          <li><strong>Keywords &amp; Skills (30%):</strong> Scans the title, summary, and tags against both your Preference keywords and Profile technical skills.</li>
+          <li><strong>Funding Preference (10%):</strong> Rewards fully funded / stipend notices when enabled.</li>
+          <li><strong>Eligibility Check (15%):</strong> Normalizes your CGPA to a 4.0 scale and checks IELTS/TOEFL, MOI acceptance, and GRE requirements.</li>
+        </ul>
+      </div>
+
+      <div class="box">
+        <h3>Privacy, Multi-User Accounts &amp; Device Sync</h3>
+        <ul class="guide-list">
+          <li><strong>Private Local Storage:</strong> Your profile details, Bucket List, checklists, and CRM stay strictly inside your browser—nothing private is uploaded to GitHub.</li>
+          <li><strong>Multiple Users:</strong> Friends or teammates can click <strong>+ New</strong> in the top-right switcher to build their own isolated BeeHive profile on the same site.</li>
+          <li><strong>Sync PC &amp; Phone:</strong> Click <strong>Backup</strong> in the header to download a single JSON file, send it to your other device, and click <strong>Restore</strong>.</li>
+        </ul>
+      </div>
+
+      <div class="box">
+        <h3>Shortcuts &amp; Daily Auto-Scouring Tips</h3>
+        <ul class="guide-list">
+          <li>Press <span class="kbd">/</span> anywhere to jump straight into the Explore search bar.</li>
+          <li>Press <span class="kbd">Esc</span> to close any open modal window.</li>
+          <li>Use the <strong>Not in Bucket List</strong> filter chip in Explore to review only fresh notices you haven't picked yet.</li>
+          <li>Use the <span class="kbd">&larr;</span> and <span class="kbd">&rarr;</span> buttons in <strong>Docs &amp; LORs</strong> to step through your Bucket List programs one by one.</li>
+          <li>To monitor more universities or LinkedIn RSS feeds daily, edit <code>config.yaml</code> in your GitHub repository and run the GitHub Action.</li>
+        </ul>
       </div>
     </div>
   </section>
 </main>
 
 <footer>
-  <span style="color:var(--honey);">&#x2B22;</span> <strong>BeeHive</strong> — Automated Grad School &amp; Fellowship Pipeline • Private browser storage with daily GitHub Actions scouting
+  <span style="color:var(--honey);">&#x2B22;</span> <strong>BeeHive</strong>
 </footer>
+
+<!-- OPPORTUNITY DETAILS MODAL -->
+<div class="modal-backdrop" id="detailsModal" onclick="if(event.target===this) closeDetailsModal()">
+  <div class="modal" id="detailsModalContent"></div>
+</div>
 
 <!-- NEW PROFILE MODAL -->
 <div class="modal-backdrop" id="newProfileModal" onclick="if(event.target===this) closeNewProfileModal()">
@@ -988,7 +1255,7 @@
       <h3>&#x2B22; Create a BeeHive Profile</h3>
       <button class="btn btn-sm" onclick="closeNewProfileModal()">Close</button>
     </div>
-    <p style="font-size:0.83rem;color:var(--muted);margin-bottom:14px;">
+    <p style="font-size:0.92rem;color:var(--muted);margin-bottom:14px;">
       Pick a starter field preset to auto-populate research keywords and preferred tracks—you can customize every detail afterward.
     </p>
     <div class="form-grid">
@@ -1011,7 +1278,7 @@
         <div class="pill-row" id="npTrackPills"></div>
       </div>
     </div>
-    <div style="margin-top:16px;display:flex;justify-content:flex-end;gap:8px;">
+    <div style="margin-top:18px;display:flex;justify-content:flex-end;gap:9px;">
       <button class="btn" onclick="closeNewProfileModal()">Cancel</button>
       <button class="btn btn-primary" onclick="createNewProfile()">Create &amp; Switch Profile</button>
     </div>
@@ -1027,8 +1294,8 @@
     </div>
 
     <div class="paste-box">
-      <label>Quick-Extract from LinkedIn Post or Job Notice (Paste raw text below)</label>
-      <textarea id="rawPasteText" rows="3" class="input" style="width:100%;margin-bottom:8px;" placeholder="Paste a professor's LinkedIn post, email call, or scholarship blurb here..."></textarea>
+      <label>Quick-Extract from LinkedIn Post or Notice (Paste raw text below)</label>
+      <textarea id="rawPasteText" rows="3" class="input" style="width:100%;margin-bottom:9px;" placeholder="Paste a professor's LinkedIn post, email call, or scholarship blurb here..."></textarea>
       <button class="btn btn-star btn-sm" onclick="parsePastedNotice()">Auto-Fill Fields from Text</button>
     </div>
 
@@ -1071,9 +1338,9 @@
       <div class="field" style="grid-column:1/-1;"><label>Portal or LinkedIn Post URL</label><input id="mUrl" class="input" placeholder="https://www.linkedin.com/posts/..." /></div>
       <div class="field" style="grid-column:1/-1;"><label>Tags (comma-separated)</label><input id="mTags" class="input" placeholder="linkedin, optics, funded" /></div>
     </div>
-    <div style="margin-top:16px;display:flex;justify-content:flex-end;gap:8px;">
+    <div style="margin-top:18px;display:flex;justify-content:flex-end;gap:9px;">
       <button class="btn" onclick="closeAddProgramModal()">Cancel</button>
-      <button class="btn btn-primary" onclick="saveNewProgram()">Save to Shortlist</button>
+      <button class="btn btn-primary" onclick="saveNewProgram()">Save Straight to Bucket List</button>
     </div>
   </div>
 </div>
@@ -1081,7 +1348,7 @@
 <div class="toast" id="toast"></div>
 
 <script>
-const EMBEDDED_SEED = [{"id": "curated-imprs-light-to-life", "title": "IMPRS Physics of Light / From Light to Life (Direct-Entry PhD / Integrated MSc-PhD)", "institution": "Max Planck Institute for the Science of Light (MPL)", "country": "Germany", "track": "Europe", "degree_type": "Direct PhD / Integrated MSc-PhD", "funding": "Fully Funded (TV\u00f6D / Stipend)", "deadline": "2027-01-31", "url": "https://mpl.mpg.de/study-work-or-visit/imprs-physics-of-light/", "tags": ["optics", "photonics", "physics", "direct phd", "fully funded"], "requirements": {"min_cgpa": 3.5, "english": "IELTS 6.5 / TOEFL 90 (or MOI)", "gre": "Not Required", "moi_accepted": true}, "checklist_template": "eu_ms_phd", "source": "Curated Core Program", "discovered_at": "2026-12-16", "summary": "Direct-entry MSc-to-PhD and PhD track in optics, photonics, and biophotonics at Max Planck."}, {"id": "curated-epfl-e3", "title": "EPFL Excellence in Engineering (E3) & Master Excellence Fellowships", "institution": "EPFL (\u00c9cole Polytechnique F\u00e9d\u00e9rale de Lausanne)", "country": "Switzerland", "track": "Europe", "degree_type": "Research Fellowship / MSc", "funding": "Fully Funded Stipend + Travel", "deadline": "2027-02-01", "url": "https://www.epfl.ch/education/master/study/master-excellence-fellowships/", "tags": ["aerospace", "materials science", "optics", "engineering", "robotics", "fellowship"], "requirements": {"min_cgpa": 3.6, "english": "IELTS 7.0 / TOEFL 95", "gre": "Not Required", "moi_accepted": false}, "checklist_template": "eu_ms_phd", "source": "Curated Core Program", "discovered_at": "2026-12-16", "summary": "Competitive engineering research fellowship and Master's excellence funding in Lausanne."}, {"id": "curated-erasmus-mundus", "title": "Erasmus Mundus Joint Masters (SpaceMaster / AMASE Materials / Europhotonics / AI)", "institution": "European Commission Consortium", "country": "EU (Multi-Country)", "track": "Europe", "degree_type": "MSc", "funding": "Fully Funded (\u20ac1,400/mo + Tuition)", "deadline": "2027-01-15", "url": "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en", "tags": ["space engineering", "materials science", "photonics", "aerospace", "computer science", "fully funded"], "requirements": {"min_cgpa": 3.3, "english": "IELTS 6.5 / TOEFL 90", "gre": "Not Required", "moi_accepted": false}, "checklist_template": "eu_ms_phd", "source": "Curated Core Program", "discovered_at": "2026-12-16", "summary": "Joint European MSc degrees in Space Science, Advanced Materials, Photonics, and Interdisciplinary STEM."}, {"id": "curated-kaust-msphd", "title": "KAUST Fellowship (MS / MS-PhD in Mechanical, Aerospace, Materials & CS)", "institution": "King Abdullah University of Science and Technology", "country": "Saudi Arabia", "track": "Asia / Middle East", "degree_type": "Direct PhD / MSc", "funding": "Fully Funded ($20k-$30k/yr + Housing)", "deadline": "2027-01-11", "url": "https://admissions.kaust.edu.sa/", "tags": ["fluid dynamics", "materials science", "porous media", "optics", "computer science", "fully funded"], "requirements": {"min_cgpa": 3.5, "english": "IELTS 6.5 / TOEFL 79", "gre": "Optional (Recommended)", "moi_accepted": false}, "checklist_template": "asia_fellowship", "source": "Curated Core Program", "discovered_at": "2026-12-16", "summary": "Every admitted student receives the KAUST Fellowship covering full tuition, stipend, housing, and relocation."}, {"id": "curated-nus-singa", "title": "SINGA (Singapore International Graduate Award) - Direct PhD", "institution": "NUS / NTU / A*STAR", "country": "Singapore", "track": "Asia / Middle East", "degree_type": "Direct PhD", "funding": "Fully Funded (S$2,700-3,200/mo + Tuition)", "deadline": "2027-06-01", "url": "https://www.a-star.edu.sg/Scholarships/for-graduate-studies/singapore-international-graduate-award-singa", "tags": ["materials science", "aerospace", "photonics", "biomedical", "computer science", "direct phd", "fully funded"], "requirements": {"min_cgpa": 3.5, "english": "IELTS 6.5 / TOEFL 85 (Optional at initial stage)", "gre": "Optional", "moi_accepted": true}, "checklist_template": "asia_fellowship", "source": "Curated Core Program", "discovered_at": "2026-12-16", "summary": "Direct-entry PhD right after BSc in Science and Engineering across NUS, NTU, SUTD, and A*STAR labs."}, {"id": "curated-most-nst", "title": "NST Fellowship (National Science & Technology Fellowship)", "institution": "Ministry of Science and Technology (MOST)", "country": "Bangladesh", "track": "Bangladesh / Local", "degree_type": "Research Fellowship / MSc", "funding": "Government Research Stipend", "deadline": "2027-06-30", "url": "https://most.gov.bd/", "tags": ["engineering", "materials science", "biology", "physics", "fellowship", "bangladesh"], "requirements": {"min_cgpa": 3.0, "english": "Not Required", "gre": "Not Required", "moi_accepted": true}, "checklist_template": "local_fellowship", "source": "Curated Core Program", "discovered_at": "2026-12-16", "summary": "Annual national research fellowship for MSc/MPhil/PhD researchers in engineering and physical sciences."}, {"id": "curated-sparrso-fellowship", "title": "SPARRSO Space & Remote Sensing Research Fellowship", "institution": "Bangladesh Space Research and Remote Sensing Organization", "country": "Bangladesh", "track": "Bangladesh / Local", "degree_type": "Research Fellowship", "funding": "Funded Research Grant", "deadline": "2027-10-15", "url": "https://sparrso.gov.bd/", "tags": ["space engineering", "cubesat", "aerospace", "remote sensing", "fellowship"], "requirements": {"min_cgpa": 3.25, "english": "Not Required", "gre": "Not Required", "moi_accepted": true}, "checklist_template": "local_fellowship", "source": "Curated Core Program", "discovered_at": "2026-12-16", "summary": "Post-BSc research fellowship focused on CubeSat, satellite payload, and space technology development."}, {"id": "curated-daad-research", "title": "DAAD Study Scholarships & Research Grants for Graduates", "institution": "DAAD (German Academic Exchange Service)", "country": "Germany", "track": "Europe", "degree_type": "MSc / Research Fellowship", "funding": "Fully Funded (\u20ac992-\u20ac1,300/mo + Travel)", "deadline": "2027-10-31", "url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/", "tags": ["aerospace", "materials science", "optics", "engineering", "fully funded"], "requirements": {"min_cgpa": 3.3, "english": "IELTS 6.5 / TOEFL 90", "gre": "Not Required", "moi_accepted": false}, "checklist_template": "eu_ms_phd", "source": "Curated Core Program", "discovered_at": "2026-12-16", "summary": "Flagship German government scholarship for MSc degrees and short/long-term research stays."}, {"id": "curated-fulbright-foreign", "title": "Fulbright Foreign Student Program (MSc / PhD in USA)", "institution": "U.S. Department of State / IIE", "country": "United States", "track": "North America", "degree_type": "MSc / Direct PhD", "funding": "Fully Funded (Tuition + Stipend + Airfare)", "deadline": "2027-05-15", "url": "https://foreign.fulbrightonline.org/", "tags": ["engineering", "science", "aerospace", "materials science", "computer science", "fully funded"], "requirements": {"min_cgpa": 3.5, "english": "IELTS 7.0 / TOEFL 90", "gre": "Required", "moi_accepted": false}, "checklist_template": "us_grad", "source": "Curated Core Program", "discovered_at": "2026-12-16", "summary": "Flagship U.S. government graduate fellowship open to international BSc graduates across all disciplines."}, {"id": "curated-mitacs-accelerate", "title": "Canada Graduate Research Fellowships & Direct-Entry MSc/PhD Funding", "institution": "Canadian Research Universities (UofT / UBC / McGill / Waterloo)", "country": "Canada", "track": "North America", "degree_type": "MSc / Direct PhD", "funding": "Funded Assistantship (RA/TA + Tuition)", "deadline": "2027-01-15", "url": "https://www.mitacs.ca/our-programs/", "tags": ["aerospace", "robotics", "materials science", "computer science", "optics", "funded"], "requirements": {"min_cgpa": 3.5, "english": "IELTS 7.0 / TOEFL 93", "gre": "Optional", "moi_accepted": false}, "checklist_template": "us_grad", "source": "Curated Core Program", "discovered_at": "2026-12-16", "summary": "Thesis-based funded graduate research degrees and industry-linked fellowships across Canadian labs."}];
+const EMBEDDED_SEED = [{"id": "curated-imprs-light-to-life", "title": "IMPRS Physics of Light / From Light to Life (Direct-Entry PhD / Integrated MSc-PhD)", "institution": "Max Planck Institute for the Science of Light (MPL)", "country": "Germany", "track": "Europe", "degree_type": "Direct PhD / Integrated MSc-PhD", "funding": "Fully Funded (TV\u00f6D / Stipend)", "deadline": "2027-01-31", "url": "https://mpl.mpg.de/study-work-or-visit/imprs-physics-of-light/", "tags": ["optics", "photonics", "physics", "direct phd", "fully funded"], "requirements": {"min_cgpa": 3.5, "english": "IELTS 6.5 / TOEFL 90 (or MOI)", "gre": "Not Required", "moi_accepted": true}, "checklist_template": "eu_ms_phd", "source": "Curated Core Program", "discovered_at": "2026-12-16", "summary": "Direct-entry MSc-to-PhD and PhD track in optics, photonics, and biophotonics at Max Planck."}, {"id": "curated-epfl-e3", "title": "EPFL Excellence in Engineering (E3) & Master Excellence Fellowships", "institution": "EPFL (\u00c9cole Polytechnique F\u00e9d\u00e9rale de Lausanne)", "country": "Switzerland", "track": "Europe", "degree_type": "Research Fellowship / MSc", "funding": "Fully Funded Stipend + Travel", "deadline": "2027-02-01", "url": "https://www.epfl.ch/education/master/study/master-excellence-fellowships/", "tags": ["aerospace", "materials science", "optics", "engineering", "robotics", "fellowship"], "requirements": {"min_cgpa": 3.6, "english": "IELTS 7.0 / TOEFL 95", "gre": "Not Required", "moi_accepted": false}, "checklist_template": "eu_ms_phd", "source": "Curated Core Program", "discovered_at": "2026-12-16", "summary": "Competitive engineering research fellowship and Master's excellence funding in Lausanne."}, {"id": "curated-erasmus-mundus", "title": "Erasmus Mundus Joint Masters (SpaceMaster / AMASE Materials / Europhotonics / AI)", "institution": "European Commission Consortium", "country": "EU (Multi-Country)", "track": "Europe", "degree_type": "MSc", "funding": "Fully Funded (\u20ac1,400/mo + Tuition)", "deadline": "2027-01-15", "url": "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en", "tags": ["space engineering", "materials science", "photonics", "aerospace", "computer science", "fully funded"], "requirements": {"min_cgpa": 3.3, "english": "IELTS 6.5 / TOEFL 90", "gre": "Not Required", "moi_accepted": false}, "checklist_template": "eu_ms_phd", "source": "Curated Core Program", "discovered_at": "2026-12-16", "summary": "Joint European MSc degrees in Space Science, Advanced Materials, Photonics, and Interdisciplinary STEM."}, {"id": "curated-kaust-msphd", "title": "KAUST Fellowship (MS / MS-PhD in Mechanical, Aerospace, Materials & CS)", "institution": "King Abdullah University of Science and Technology", "country": "Saudi Arabia", "track": "Asia / Middle East", "degree_type": "Direct PhD / MSc", "funding": "Fully Funded ($20k-$30k/yr + Housing)", "deadline": "2027-01-11", "url": "https://admissions.kaust.edu.sa/", "tags": ["fluid dynamics", "materials science", "porous media", "optics", "computer science", "fully funded"], "requirements": {"min_cgpa": 3.5, "english": "IELTS 6.5 / TOEFL 79", "gre": "Optional (Recommended)", "moi_accepted": false}, "checklist_template": "asia_fellowship", "source": "Curated Core Program", "discovered_at": "2026-12-16", "summary": "Every admitted student receives the KAUST Fellowship covering full tuition, stipend, housing, and relocation."}, {"id": "curated-nus-singa", "title": "SINGA (Singapore International Graduate Award) - Direct PhD", "institution": "NUS / NTU / A*STAR", "country": "Singapore", "track": "Asia / Middle East", "degree_type": "Direct PhD", "funding": "Fully Funded (S$2,700-3,200/mo + Tuition)", "deadline": "2027-06-01", "url": "https://www.a-star.edu.sg/Scholarships/for-graduate-studies/singapore-international-graduate-award-singa", "tags": ["materials science", "aerospace", "photonics", "biomedical", "computer science", "direct phd", "fully funded"], "requirements": {"min_cgpa": 3.5, "english": "IELTS 6.5 / TOEFL 85 (Optional at initial stage)", "gre": "Optional", "moi_accepted": true}, "checklist_template": "asia_fellowship", "source": "Curated Core Program", "discovered_at": "2026-12-16", "summary": "Direct-entry PhD right after BSc in Science and Engineering across NUS, NTU, SUTD, and A*STAR labs."}, {"id": "curated-most-nst", "title": "NST Fellowship (National Science & Technology Fellowship)", "institution": "Ministry of Science and Technology (MOST)", "country": "Bangladesh", "track": "Bangladesh / Local", "degree_type": "Research Fellowship / MSc", "funding": "Government Research Stipend", "deadline": "2027-06-30", "url": "https://most.gov.bd/", "tags": ["engineering", "materials science", "biology", "physics", "fellowship", "bangladesh"], "requirements": {"min_cgpa": 3.0, "english": "Not Required", "gre": "Not Required", "moi_accepted": true}, "checklist_template": "local_fellowship", "source": "Curated Core Program", "discovered_at": "2026-12-16", "summary": "Annual national research fellowship for MSc/MPhil/PhD researchers in engineering and physical sciences."}, {"id": "curated-sparrso-fellowship", "title": "SPARRSO Space & Remote Sensing Research Fellowship", "institution": "Bangladesh Space Research and Remote Sensing Organization", "country": "Bangladesh", "track": "Bangladesh / Local", "degree_type": "Research Fellowship", "funding": "Funded Research Grant", "deadline": "2027-10-15", "url": "https://sparrso.gov.bd/", "tags": ["space engineering", "cubesat", "aerospace", "remote sensing", "fellowship"], "requirements": {"min_cgpa": 3.25, "english": "Not Required", "gre": "Not Required", "moi_accepted": true}, "checklist_template": "local_fellowship", "source": "Curated Core Program", "discovered_at": "2026-12-16", "summary": "Post-BSc research fellowship focused on CubeSat, satellite payload, and space technology development."}, {"id": "curated-daad-research", "title": "DAAD Study Scholarships & Research Grants for Graduates", "institution": "DAAD (German Academic Exchange Service)", "country": "Germany", "track": "Europe", "degree_type": "MSc / Research Fellowship", "funding": "Fully Funded (\u20ac992-\u20ac1,300/mo + Travel)", "deadline": "2027-10-31", "url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/", "tags": ["aerospace", "materials science", "optics", "engineering", "fully funded"], "requirements": {"min_cgpa": 3.3, "english": "IELTS 6.5 / TOEFL 90", "gre": "Not Required", "moi_accepted": false}, "checklist_template": "eu_ms_phd", "source": "Curated Core Program", "discovered_at": "2026-12-16", "summary": "Flagship German government scholarship for MSc degrees and short/long-term research stays."}, {"id": "curated-fulbright-foreign", "title": "Fulbright Foreign Student Program (MSc / PhD in USA)", "institution": "U.S. Department of State / IIE", "country": "United States", "track": "North America", "degree_type": "MSc / Direct PhD", "funding": "Fully Funded (Tuition + Stipend + Airfare)", "deadline": "2027-05-15", "url": "https://foreign.fulbrightonline.org/", "tags": ["engineering", "science", "aerospace", "materials science", "computer science", "fully funded"], "requirements": {"min_cgpa": 3.5, "english": "IELTS 7.0 / TOEFL 90", "gre": "Required", "moi_accepted": false}, "checklist_template": "us_grad", "source": "Curated Core Program", "discovered_at": "2026-12-16", "summary": "Flagship U.S. government graduate fellowship open to international BSc graduates across all disciplines."}, {"id": "curated-mitacs-accelerate", "title": "Canada Graduate Research Fellowships & Direct-Entry MSc/PhD Funding", "institution": "Canadian Research Universities (UofT / UBC / McGill / Waterloo)", "country": "Canada", "track": "North America", "degree_type": "MSc / Direct PhD", "funding": "Funded Assistantship (RA/TA + Tuition)", "deadline": "2027-01-15", "url": "https://www.mitacs.ca/our-programs/", "tags": ["aerospace", "robotics", "materials science", "computer science", "optics", "funded"], "requirements": {"min_cgpa": 3.5, "english": "IELTS 7.0 / TOEFL 93", "gre": "Optional", "moi_accepted": false}, "checklist_template": "us_grad", "source": "Curated Core Program", "discovered_at": "2026-12-16", "summary": "Thesis-based funded graduate research degrees and industry-linked fellowships across Canadian labs."}, {"id": "curated-eth-esop", "title": "ETH Zurich Excellence Scholarship & Opportunity Programme (ESOP)", "institution": "ETH Zurich", "country": "Switzerland", "track": "Europe", "degree_type": "MSc", "funding": "Fully Funded (CHF 12,000/sem + Tuition Waiver)", "deadline": "2027-11-30", "url": "https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html", "tags": ["aerospace", "materials science", "optics", "robotics", "computer science", "fully funded"], "requirements": {"min_cgpa": 3.7, "english": "IELTS 7.0 / TOEFL 100", "gre": "Optional", "moi_accepted": false}, "checklist_template": "eu_ms_phd", "source": "Curated Core Program", "discovered_at": "2026-12-16", "summary": "Full tuition waiver and living stipend for top-10% undergraduate applicants entering ETH Master's tracks."}, {"id": "curated-tudelft-justus", "title": "TU Delft Justus & Louise van Effen Excellence Scholarships (Aerospace & Applied Sciences)", "institution": "Delft University of Technology (TU Delft)", "country": "Netherlands", "track": "Europe", "degree_type": "MSc", "funding": "Fully Funded (Full Tuition + Living Allowance)", "deadline": "2027-12-01", "url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/scholarships/justus-louise-van-effen-excellence-scholarships", "tags": ["aerospace", "fluid dynamics", "materials science", "optics", "space engineering", "fully funded"], "requirements": {"min_cgpa": 3.5, "english": "IELTS 7.0 / TOEFL 100", "gre": "Not Required", "moi_accepted": false}, "checklist_template": "eu_ms_phd", "source": "Curated Core Program", "discovered_at": "2026-12-16", "summary": "Prestigious MSc scholarship covering tuition and living costs across TU Delft faculties including Aerospace."}, {"id": "curated-mext-research", "title": "MEXT Research Student Scholarship (Embassy & University Track)", "institution": "Ministry of Education, Culture, Sports, Science and Technology (Japan)", "country": "Japan", "track": "Asia / Middle East", "degree_type": "MSc / Direct PhD", "funding": "Fully Funded (\u00a5143,000-145,000/mo + Tuition + Flight)", "deadline": "2027-05-20", "url": "https://www.studyinjapan.go.jp/en/planning/scholarships/mext-scholarships/", "tags": ["aerospace", "materials science", "robotics", "optics", "engineering", "fully funded"], "requirements": {"min_cgpa": 3.2, "english": "IELTS 6.5 / TOEFL 80 (or MOI)", "gre": "Not Required", "moi_accepted": true}, "checklist_template": "asia_fellowship", "source": "Curated Core Program", "discovered_at": "2026-12-16", "summary": "Japanese government scholarship funding Master's and doctoral research at top Japanese national universities."}, {"id": "curated-oist-phd", "title": "OIST Graduate School Direct-Entry PhD (Physics, Engineering & Materials)", "institution": "Okinawa Institute of Science and Technology (OIST)", "country": "Japan", "track": "Asia / Middle East", "degree_type": "Direct PhD", "funding": "Fully Funded (\u00a52.4M/yr Stipend + Housing Support)", "deadline": "2027-11-15", "url": "https://admissions.oist.jp/", "tags": ["fluid dynamics", "optics", "photonics", "materials science", "direct phd", "fully funded"], "requirements": {"min_cgpa": 3.4, "english": "IELTS 6.5 / TOEFL 85", "gre": "Optional", "moi_accepted": false}, "checklist_template": "asia_fellowship", "source": "Curated Core Program", "discovered_at": "2026-12-16", "summary": "All-English 5-year direct-entry PhD right after BSc with guaranteed full funding and lab rotations."}, {"id": "curated-commonwealth-masters", "title": "Commonwealth Master's Scholarships (UK Universities)", "institution": "Commonwealth Scholarship Commission (CSC)", "country": "United Kingdom", "track": "Europe", "degree_type": "MSc", "funding": "Fully Funded (Tuition + \u00a31,378/mo + Airfare)", "deadline": "2027-10-15", "url": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-masters-scholarships/", "tags": ["engineering", "materials science", "aerospace", "science", "fully funded"], "requirements": {"min_cgpa": 3.4, "english": "IELTS 6.5 / TOEFL 90", "gre": "Not Required", "moi_accepted": false}, "checklist_template": "eu_ms_phd", "source": "Curated Core Program", "discovered_at": "2026-12-16", "summary": "Full UK government Master's funding for Commonwealth citizens nominated via UGC Bangladesh."}];
 
 const ALL_TRACKS = ["Europe", "North America", "Asia / Middle East", "Bangladesh / Local", "Global"];
 const ALL_DEGREES = ["MSc", "Direct PhD", "Research Fellowship"];
@@ -1123,9 +1390,8 @@ const FIELD_PRESETS = {
   }
 };
 
-const STAGES = [
-  { name: "Discovered", color: "#9c8b6f" },
-  { name: "Shortlisted", color: "#fbbf24" },
+const BUCKET_STAGES = [
+  { name: "Bucket List", color: "#fbbf24" },
   { name: "Preparing Docs", color: "#f59e0b" },
   { name: "Applied", color: "#22c55e" },
   { name: "Interview / Result", color: "#ea580c" }
@@ -1201,16 +1467,53 @@ const LEGACY_V1_KEY = "grad_fellowship_pipeline_v1";
 
 let allOpportunities = [];
 let lastRunMeta = null;
-let viewMode = "kanban";
-let activeChip = "ALL";
+let explorePage = 1;
+let explorePageSize = 6;
+let exploreChip = "ALL";
+let bucketViewMode = "kanban";
 let draggedId = null;
-let prefsCollapsed = false;
+let prefsCollapsed = true;
 let modalSelectedTracks = ["Europe", "North America", "Asia / Middle East"];
 
 let workspace = loadWorkspace();
 
+function normalizeUserAccount(u) {
+  if (!Array.isArray(u.bucketIds)) {
+    const derived = [];
+    const stMap = u.stages || {};
+    Object.keys(stMap).forEach(id => {
+      if (stMap[id] && stMap[id] !== "Discovered") {
+        derived.push(id);
+        if (stMap[id] === "Shortlisted") stMap[id] = "Bucket List";
+      }
+    });
+    u.bucketIds = derived;
+  } else {
+    Object.keys(u.stages || {}).forEach(id => {
+      if (u.stages[id] === "Shortlisted") u.stages[id] = "Bucket List";
+    });
+  }
+  if (!u.preferences) {
+    u.preferences = {
+      preferredTracks: ["Europe", "Asia / Middle East", "Bangladesh / Local"],
+      targetDegrees: ["MSc", "Direct PhD", "Research Fellowship"],
+      fundingMode: "funded",
+      keywords: [...FIELD_PRESETS.aero_mat.keywords],
+      onlyPreferredTracks: false,
+      hideClosed: true,
+      defaultSort: "match",
+      pageSize: 6
+    };
+  }
+  if (!u.preferences.pageSize) u.preferences.pageSize = 6;
+  return u;
+}
+
 function makeDefaultUserAccount(opts = {}) {
   const preset = FIELD_PRESETS[opts.preset || "aero_mat"] || FIELD_PRESETS.general;
+  const initialBucket = opts.bucketIds ?? ["curated-imprs-light-to-life", "curated-epfl-e3"];
+  const initialStages = opts.stages || {};
+  initialBucket.forEach(id => { if (!initialStages[id]) initialStages[id] = "Bucket List"; });
   return {
     id: opts.id || ("user-" + Date.now() + "-" + Math.floor(Math.random() * 1000)),
     createdAt: new Date().toISOString().slice(0, 10),
@@ -1242,9 +1545,11 @@ function makeDefaultUserAccount(opts = {}) {
       keywords: [...preset.keywords],
       onlyPreferredTracks: false,
       hideClosed: true,
-      defaultSort: "match"
+      defaultSort: "match",
+      pageSize: 6
     },
-    stages: opts.stages || { "curated-imprs-light-to-life": "Shortlisted", "curated-epfl-e3": "Shortlisted" },
+    bucketIds: initialBucket,
+    stages: initialStages,
     archivedIds: opts.archivedIds || [],
     customPrograms: opts.customPrograms || [],
     checklists: opts.checklists || {},
@@ -1261,6 +1566,7 @@ function loadWorkspace() {
     if (raw) {
       const parsed = JSON.parse(raw);
       if (parsed && Array.isArray(parsed.users) && parsed.users.length) {
+        parsed.users = parsed.users.map(normalizeUserAccount);
         if (!parsed.users.some(u => u.id === parsed.activeUserId)) {
           parsed.activeUserId = parsed.users[0].id;
         }
@@ -1270,7 +1576,7 @@ function loadWorkspace() {
     const v1Raw = localStorage.getItem(LEGACY_V1_KEY);
     if (v1Raw) {
       const v1 = JSON.parse(v1Raw);
-      const migrated = makeDefaultUserAccount({
+      const migrated = normalizeUserAccount(makeDefaultUserAccount({
         id: "user-primary",
         name: "Primary Profile",
         cgpa: v1.profile?.cgpa ?? 3.60,
@@ -1279,6 +1585,7 @@ function loadWorkspace() {
         grad: v1.profile?.grad || "2027-02",
         moi: v1.profile?.moi ?? true,
         pubs: v1.profile?.pubs ?? 1,
+        bucketIds: undefined,
         stages: v1.stages,
         archivedIds: v1.archivedIds,
         customPrograms: v1.customPrograms,
@@ -1287,7 +1594,7 @@ function loadWorkspace() {
         sopNotes: v1.sopNotes,
         masterVault: v1.masterVault,
         crm: v1.crm
-      });
+      }));
       return { activeUserId: migrated.id, users: [migrated] };
     }
   } catch (e) {
@@ -1335,7 +1642,10 @@ async function init() {
 
 function syncUIWithActiveUser() {
   const u = activeUser();
-  document.getElementById("sortSelect").value = u.preferences.defaultSort || "match";
+  explorePage = 1;
+  explorePageSize = u.preferences.pageSize || 6;
+  document.getElementById("exploreSort").value = u.preferences.defaultSort || "match";
+  document.getElementById("pageSizeSelect").value = String(explorePageSize);
   populateProfileForm();
   renderHeaderSwitcher();
 }
@@ -1371,9 +1681,7 @@ function openNewProfileModal() {
   document.getElementById("npMajor").value = "";
   document.getElementById("newProfileModal").classList.add("open");
 }
-function closeNewProfileModal() {
-  document.getElementById("newProfileModal").classList.remove("open");
-}
+function closeNewProfileModal() { document.getElementById("newProfileModal").classList.remove("open"); }
 function renderModalTrackPills() {
   document.getElementById("npTrackPills").innerHTML = ALL_TRACKS.map(tr => {
     const on = modalSelectedTracks.includes(tr);
@@ -1381,11 +1689,9 @@ function renderModalTrackPills() {
   }).join("");
 }
 function toggleModalTrack(tr) {
-  if (modalSelectedTracks.includes(tr)) {
-    modalSelectedTracks = modalSelectedTracks.filter(x => x !== tr);
-  } else {
-    modalSelectedTracks.push(tr);
-  }
+  modalSelectedTracks = modalSelectedTracks.includes(tr)
+    ? modalSelectedTracks.filter(x => x !== tr)
+    : [...modalSelectedTracks, tr];
   renderModalTrackPills();
 }
 function createNewProfile() {
@@ -1401,7 +1707,7 @@ function createNewProfile() {
     cgpa: parseFloat(document.getElementById("npCgpa").value) || 3.50,
     preset: presetKey,
     tracks: modalSelectedTracks.length ? modalSelectedTracks : ["Europe", "Global"],
-    stages: {}
+    bucketIds: []
   });
   workspace.users.push(newAcc);
   workspace.activeUserId = newAcc.id;
@@ -1414,7 +1720,7 @@ function createNewProfile() {
 function deleteProfile(userId) {
   if (workspace.users.length <= 1) return showToast("You must keep at least one profile");
   const target = workspace.users.find(u => u.id === userId);
-  if (!confirm(`Delete profile "${target?.profile?.name}" and all its saved checklists/CRM?`)) return;
+  if (!confirm(`Delete profile "${target?.profile?.name}" and all its saved data?`)) return;
   workspace.users = workspace.users.filter(u => u.id !== userId);
   if (workspace.activeUserId === userId) workspace.activeUserId = workspace.users[0].id;
   saveWorkspace();
@@ -1427,15 +1733,15 @@ function deleteProfile(userId) {
 function togglePrefsPanel() {
   prefsCollapsed = !prefsCollapsed;
   document.getElementById("prefsBody").classList.toggle("collapsed", prefsCollapsed);
-  document.getElementById("prefsCollapseBtn").textContent = prefsCollapsed ? "Customize Preferences" : "Hide Preferences";
+  document.getElementById("prefsCollapseBtn").textContent = prefsCollapsed ? "Customize Preferences ▼" : "Hide Preferences ▲";
 }
 
 function renderPreferencesPanel() {
   const u = activeUser();
   const pr = u.preferences;
-  document.getElementById("prefsGreeting").textContent = `${u.profile.name}'s Hive Preferences`;
+  document.getElementById("prefsGreeting").textContent = `${u.profile.name}'s Preferences`;
   document.getElementById("prefsSummaryBadge").textContent =
-    pr.preferredTracks.length ? `${pr.preferredTracks.length} Preferred Track(s) • ${pr.keywords.length} Keywords` : "All Tracks";
+    pr.preferredTracks.length ? `${pr.preferredTracks.length} Track(s) • ${pr.keywords.length} Keywords` : "All Tracks";
 
   const btnTracks = document.getElementById("btnOnlyMyTracks");
   btnTracks.textContent = `My Tracks Only: ${pr.onlyPreferredTracks ? "ON" : "OFF"}`;
@@ -1462,34 +1768,28 @@ function renderPreferencesPanel() {
 
   document.getElementById("prefKeywordsPills").innerHTML = pr.keywords.length
     ? pr.keywords.map((kw, i) => `<span class="kw-pill">${escapeHtml(kw)} <button onclick="removePrefKeyword(${i})">&times;</button></span>`).join("")
-    : `<span style="font-size:0.76rem;color:var(--muted);">No keywords yet — add interests below.</span>`;
+    : `<span style="font-size:0.86rem;color:var(--muted);">No keywords yet — add interests below.</span>`;
 }
 
 function togglePrefTrack(tr) {
   const pr = activeUser().preferences;
-  if (pr.preferredTracks.includes(tr)) {
-    pr.preferredTracks = pr.preferredTracks.filter(x => x !== tr);
-  } else {
-    pr.preferredTracks.push(tr);
-  }
+  pr.preferredTracks = pr.preferredTracks.includes(tr)
+    ? pr.preferredTracks.filter(x => x !== tr)
+    : [...pr.preferredTracks, tr];
+  explorePage = 1;
   saveWorkspace(); renderAll();
 }
 function togglePrefDegree(deg) {
   const pr = activeUser().preferences;
-  if (pr.targetDegrees.includes(deg)) {
-    pr.targetDegrees = pr.targetDegrees.filter(x => x !== deg);
-  } else {
-    pr.targetDegrees.push(deg);
-  }
+  pr.targetDegrees = pr.targetDegrees.includes(deg)
+    ? pr.targetDegrees.filter(x => x !== deg)
+    : [...pr.targetDegrees, deg];
   saveWorkspace(); renderAll();
 }
-function setFundingMode(mode) {
-  activeUser().preferences.fundingMode = mode;
-  saveWorkspace(); renderAll();
-}
+function setFundingMode(mode) { activeUser().preferences.fundingMode = mode; saveWorkspace(); renderAll(); }
 function togglePrefFlag(flag) {
-  const pr = activeUser().preferences;
-  pr[flag] = !pr[flag];
+  activeUser().preferences[flag] = !activeUser().preferences[flag];
+  explorePage = 1;
   saveWorkspace(); renderAll();
 }
 function addPrefKeyword() {
@@ -1509,102 +1809,46 @@ function removePrefKeyword(idx) {
   saveWorkspace(); renderAll();
 }
 
-/* PERSONALIZED MATCH SCORE ENGINE */
-function computeMatchScore(prog) {
-  const u = activeUser();
-  const pr = u.preferences;
-  const elig = evaluateEligibility(prog);
-  let score = 0;
-  const reasons = [];
-
-  if (!pr.preferredTracks.length || pr.preferredTracks.includes(prog.track)) {
-    score += 25;
-    reasons.push(`Track: ${prog.track}`);
-  } else if (prog.track === "Global") {
-    score += 15;
-  }
-
-  const degStr = (prog.degree_type || "").toLowerCase();
-  const degHit = !pr.targetDegrees.length || pr.targetDegrees.some(d => degStr.includes(d.toLowerCase()) || (d === "Research Fellowship" && degStr.includes("fellowship")));
-  if (degHit) {
-    score += 20;
-    reasons.push("Degree match");
-  }
-
-  const blob = `${prog.title} ${prog.summary || ""} ${(prog.tags || []).join(" ")}`.toLowerCase();
-  const skillTokens = (u.profile.skills || "").split(",").map(s => s.trim().toLowerCase()).filter(s => s.length > 2);
-  const searchPool = Array.from(new Set([...pr.keywords, ...skillTokens]));
-  const hits = searchPool.filter(k => k && blob.includes(k.toLowerCase()));
-  if (hits.length > 0) {
-    score += Math.min(30, 12 + hits.length * 6);
-    reasons.push(`Matches: ${hits.slice(0, 3).join(", ")}`);
-  }
-
-  const fundLow = (prog.funding || "").toLowerCase();
-  const isFunded = fundLow.includes("fund") || fundLow.includes("stipend") || fundLow.includes("grant");
-  if (pr.fundingMode === "any" || isFunded) {
-    score += 10;
-  }
-
-  if (elig.ok) {
-    score += 15;
-    reasons.push("Meets requirements");
-  } else {
-    score += 5;
-  }
-
-  score = Math.max(0, Math.min(100, Math.round(score)));
-  const cls = score >= 75 ? "badge-match-high" : (score >= 50 ? "badge-match-mid" : "badge-match-low");
-  return { score, cls, tooltip: reasons.join(" • ") || "General listing" };
+/* BUCKET LIST OPERATIONS */
+function isInBucket(id) {
+  return (activeUser().bucketIds || []).includes(id);
 }
 
-function getMergedPrograms() {
+function addToBucket(id, silent = false) {
   const u = activeUser();
-  const map = new Map();
-  allOpportunities.forEach(p => map.set(p.id, p));
-  u.customPrograms.forEach(p => map.set(p.id, p));
-  return Array.from(map.values());
+  if (!u.bucketIds.includes(id)) {
+    u.bucketIds.unshift(id);
+    if (!u.stages[id] || !BUCKET_STAGES.some(s => s.name === u.stages[id])) {
+      u.stages[id] = "Bucket List";
+    }
+    u.archivedIds = (u.archivedIds || []).filter(x => x !== id);
+    saveWorkspace();
+    renderAll();
+    if (!silent) showToast("★ Added to My Bucket List!");
+  }
 }
 
-function getStage(id) { return activeUser().stages[id] || "Discovered"; }
-
-function setStage(id, stage) {
+function removeFromBucket(id) {
   const u = activeUser();
+  u.bucketIds = (u.bucketIds || []).filter(x => x !== id);
+  saveWorkspace();
+  renderAll();
+  showToast("Removed from Bucket List");
+}
+
+function getBucketStage(id) {
+  const st = activeUser().stages[id];
+  if (BUCKET_STAGES.some(s => s.name === st)) return st;
+  return "Bucket List";
+}
+
+function setBucketStage(id, stage) {
+  const u = activeUser();
+  if (!u.bucketIds.includes(id)) u.bucketIds.unshift(id);
   u.stages[id] = stage;
-  u.archivedIds = (u.archivedIds || []).filter(x => x !== id);
   saveWorkspace();
   renderAll();
   showToast(`Moved to "${stage}"`);
-}
-
-function toggleShortlist(id) {
-  const cur = getStage(id);
-  if (cur === "Discovered") {
-    setStage(id, "Shortlisted");
-  } else if (cur === "Shortlisted") {
-    setStage(id, "Discovered");
-  } else {
-    showToast(`Already in "${cur}"`);
-  }
-}
-
-function shortlistTopMatches() {
-  const progs = filteredAndSortedPrograms();
-  const u = activeUser();
-  let count = 0;
-  progs.forEach(p => {
-    if (getStage(p.id) === "Discovered" && computeMatchScore(p).score >= 70) {
-      u.stages[p.id] = "Shortlisted";
-      count++;
-    }
-  });
-  if (count > 0) {
-    saveWorkspace();
-    renderAll();
-    showToast(`Shortlisted ${count} top-matching program(s)!`);
-  } else {
-    showToast("All visible 70%+ matches are already shortlisted.");
-  }
 }
 
 function toggleArchive(id) {
@@ -1612,10 +1856,10 @@ function toggleArchive(id) {
   const list = u.archivedIds || [];
   if (list.includes(id)) {
     u.archivedIds = list.filter(x => x !== id);
-    showToast("Restored from archive");
+    showToast("Restored to Explore");
   } else {
     u.archivedIds = [...list, id];
-    showToast("Archived notice");
+    showToast("Hidden from Explore (view in Hidden filter)");
   }
   saveWorkspace();
   renderAll();
@@ -1625,10 +1869,25 @@ function deleteCustomProgram(id) {
   if (!confirm("Delete this custom program permanently?")) return;
   const u = activeUser();
   u.customPrograms = u.customPrograms.filter(p => p.id !== id);
+  u.bucketIds = (u.bucketIds || []).filter(x => x !== id);
   delete u.stages[id];
   saveWorkspace();
   renderAll();
   showToast("Custom program deleted");
+}
+
+/* DATA & SCORING */
+function getMergedPrograms() {
+  const u = activeUser();
+  const map = new Map();
+  allOpportunities.forEach(p => map.set(p.id, p));
+  u.customPrograms.forEach(p => map.set(p.id, p));
+  return Array.from(map.values());
+}
+
+function getBucketPrograms() {
+  const bSet = new Set(activeUser().bucketIds || []);
+  return getMergedPrograms().filter(p => bSet.has(p.id));
 }
 
 function daysUntil(deadlineStr) {
@@ -1664,152 +1923,62 @@ function evaluateEligibility(prog) {
   const req = prog.requirements || {};
   const gaps = [];
   const normCgpa = (p.cgpa && p.scale && p.scale > 0) ? (p.cgpa / p.scale) * 4.0 : p.cgpa;
-  if (req.min_cgpa && normCgpa && normCgpa < req.min_cgpa) {
-    gaps.push(`CGPA < ${req.min_cgpa}`);
-  }
+  if (req.min_cgpa && normCgpa && normCgpa < req.min_cgpa) gaps.push(`CGPA < ${req.min_cgpa}`);
   const eng = (req.english || "").toLowerCase();
   const hasEnglishScore = (p.engType === "IELTS" && p.ielts >= 6.5) || (p.engType === "TOEFL" && p.ielts >= 85);
   const moiSatisfies = req.moi_accepted && p.moi;
   if ((eng.includes("ielts") || eng.includes("toefl")) && !hasEnglishScore && !moiSatisfies) {
     gaps.push("Needs IELTS/TOEFL");
   }
-  if ((req.gre || "").toLowerCase() === "required" && (!p.gre || p.gre < 300)) {
-    gaps.push("Needs GRE");
-  }
-  if (gaps.length === 0) return { ok: true, label: "Eligible", cls: "badge-ok" };
-  return { ok: false, label: gaps[0], cls: "badge-warn" };
+  if ((req.gre || "").toLowerCase() === "required" && (!p.gre || p.gre < 300)) gaps.push("Needs GRE");
+  if (gaps.length === 0) return { ok: true, label: "Eligible", cls: "badge-ok", gaps: [] };
+  return { ok: false, label: gaps[0], cls: "badge-warn", gaps };
 }
 
-function updateHeaderBanner() {
-  const el = document.getElementById("lastRunBanner");
-  if (lastRunMeta) {
-    el.textContent = `Last Hive Scout: ${lastRunMeta.last_run_utc} • ${lastRunMeta.total_opportunities} notices collected`;
-  } else {
-    el.textContent = "Multi-User Personalized Grad & Fellowship Hive • Daily auto-scouring ready";
-  }
-}
-
-function renderKPIs() {
-  const u = activeUser();
-  const archivedSet = new Set(u.archivedIds || []);
-  const progs = getMergedPrograms().filter(p => !archivedSet.has(p.id));
-  const shortlisted = progs.filter(p => ["Shortlisted", "Preparing Docs"].includes(getStage(p.id))).length;
-  const bestMatches = progs.filter(p => computeMatchScore(p).score >= 70).length;
-  const urgent = progs.filter(p => {
-    const d = daysUntil(p.deadline);
-    return d !== null && d >= 0 && d <= 30 && getStage(p.id) !== "Applied";
-  }).length;
-  const vaultReady = u.masterVault.filter(v => v.status === "Ready").length;
-  const vaultPct = u.masterVault.length ? Math.round((vaultReady / u.masterVault.length) * 100) : 0;
-
-  document.getElementById("pill-pipeline").textContent = progs.length;
-  document.getElementById("pill-vault").textContent = vaultPct + "%";
-  document.getElementById("pill-crm").textContent = u.crm.length;
-  document.getElementById("archivedCount").textContent = archivedSet.size;
-  document.getElementById("shortlistCount").textContent = shortlisted;
-
-  document.getElementById("kpiGrid").innerHTML = `
-    <div class="kpi" onclick="setQuickChip('ALL')"><div class="kpi-label">Active Notices</div><div class="kpi-val">${progs.length}</div><div class="kpi-sub">Across all hive tracks</div></div>
-    <div class="kpi" onclick="setQuickChip('BEST_MATCH')"><div class="kpi-label">Top Matches (&ge;70%)</div><div class="kpi-val" style="color:var(--green)">${bestMatches}</div><div class="kpi-sub">Tailored to ${escapeHtml(u.profile.name)}</div></div>
-    <div class="kpi" onclick="setQuickChip('SHORTLIST')"><div class="kpi-label">My Shortlist</div><div class="kpi-val" style="color:var(--honey-bright)">${shortlisted}</div><div class="kpi-sub">Shortlisted &amp; Preparing</div></div>
-    <div class="kpi" onclick="setQuickChip('URGENT')"><div class="kpi-label">Due &le; 30 Days</div><div class="kpi-val" style="color:${urgent ? 'var(--red)' : 'var(--text)'}">${urgent}</div><div class="kpi-sub">Upcoming deadlines</div></div>
-    <div class="kpi" onclick="switchTab('vault')"><div class="kpi-label">Master Vault</div><div class="kpi-val" style="color:var(--nectar)">${vaultPct}%</div><div class="kpi-sub">${vaultReady}/${u.masterVault.length} core docs ready</div></div>
-  `;
-}
-
-function setQuickChip(chip) {
-  activeChip = chip;
-  document.querySelectorAll("#quickChips .chip").forEach(c => c.classList.toggle("active", c.dataset.chip === chip));
-  switchTab("pipeline");
-  renderPipeline();
-}
-
-function onSortChange() {
-  activeUser().preferences.defaultSort = document.getElementById("sortSelect").value;
-  saveWorkspace();
-  renderPipeline();
-}
-
-function setViewMode(mode) {
-  viewMode = mode;
-  document.querySelectorAll("#viewModeGroup button").forEach(b => b.classList.toggle("active", b.dataset.view === mode));
-  renderPipeline();
-}
-
-function filteredAndSortedPrograms() {
+function computeMatchScore(prog) {
   const u = activeUser();
   const pr = u.preferences;
-  const q = (document.getElementById("searchInput").value || "").toLowerCase();
-  const tr = document.getElementById("trackFilter").value;
-  const deg = document.getElementById("degreeFilter").value;
-  const sortBy = document.getElementById("sortSelect").value;
-  const archivedSet = new Set(u.archivedIds || []);
+  const elig = evaluateEligibility(prog);
+  let score = 0;
+  const reasons = [];
 
-  const list = getMergedPrograms().filter(p => {
-    const isArch = archivedSet.has(p.id);
-    if (activeChip === "ARCHIVED") {
-      if (!isArch) return false;
-    } else if (isArch) {
-      return false;
-    }
+  if (!pr.preferredTracks.length || pr.preferredTracks.includes(prog.track)) {
+    score += 25;
+    reasons.push(`Preferred track (${prog.track})`);
+  } else if (prog.track === "Global") {
+    score += 15;
+  }
 
-    if (pr.hideClosed && activeChip !== "ARCHIVED") {
-      const d = daysUntil(p.deadline);
-      if (d !== null && d < 0) return false;
-    }
+  const degStr = (prog.degree_type || "").toLowerCase();
+  const degHit = !pr.targetDegrees.length || pr.targetDegrees.some(d => degStr.includes(d.toLowerCase()) || (d === "Research Fellowship" && degStr.includes("fellowship")));
+  if (degHit) {
+    score += 20;
+    reasons.push("Target degree match");
+  }
 
-    if (pr.onlyPreferredTracks && pr.preferredTracks.length && !pr.preferredTracks.includes(p.track)) {
-      return false;
-    }
+  const blob = `${prog.title} ${prog.summary || ""} ${(prog.tags || []).join(" ")}`.toLowerCase();
+  const skillTokens = (u.profile.skills || "").split(",").map(s => s.trim().toLowerCase()).filter(s => s.length > 2);
+  const searchPool = Array.from(new Set([...pr.keywords, ...skillTokens]));
+  const hits = searchPool.filter(k => k && blob.includes(k.toLowerCase()));
+  if (hits.length > 0) {
+    score += Math.min(30, 12 + hits.length * 6);
+    reasons.push(`Keywords: ${hits.slice(0, 4).join(", ")}`);
+  }
 
-    if (activeChip === "SHORTLIST" && !["Shortlisted", "Preparing Docs"].includes(getStage(p.id))) return false;
-    if (activeChip === "BEST_MATCH" && computeMatchScore(p).score < 70) return false;
-    if (activeChip === "ELIGIBLE" && !evaluateEligibility(p).ok) return false;
-    if (activeChip === "FUNDED" && !(p.funding || "").toLowerCase().includes("fund") && !(p.funding || "").toLowerCase().includes("stipend")) return false;
-    if (activeChip === "URGENT") {
-      const d = daysUntil(p.deadline);
-      if (d === null || d < 0 || d > 30) return false;
-    }
+  const fundLow = (prog.funding || "").toLowerCase();
+  const isFunded = fundLow.includes("fund") || fundLow.includes("stipend") || fundLow.includes("grant");
+  if (pr.fundingMode === "any" || isFunded) score += 10;
 
-    if (tr === "MY_TRACKS") {
-      if (pr.preferredTracks.length && !pr.preferredTracks.includes(p.track)) return false;
-    } else if (tr !== "ALL" && p.track !== tr) {
-      return false;
-    }
+  if (elig.ok) {
+    score += 15;
+    reasons.push("Meets profile eligibility");
+  } else {
+    score += 5;
+  }
 
-    if (deg !== "ALL" && !(p.degree_type || "").toLowerCase().includes(deg.toLowerCase())) return false;
-    if (q) {
-      const blob = `${p.title} ${p.institution} ${p.country} ${p.track} ${(p.tags||[]).join(" ")} ${p.funding}`.toLowerCase();
-      if (!blob.includes(q)) return false;
-    }
-    return true;
-  });
-
-  list.sort((a, b) => {
-    if (sortBy === "match") {
-      return computeMatchScore(b).score - computeMatchScore(a).score;
-    }
-    if (sortBy === "deadline") {
-      const da = daysUntil(a.deadline);
-      const db = daysUntil(b.deadline);
-      const va = da === null ? 99999 : (da < 0 ? 88888 : da);
-      const vb = db === null ? 99999 : (db < 0 ? 88888 : db);
-      return va - vb;
-    }
-    if (sortBy === "track") {
-      const cmp = (a.track || "").localeCompare(b.track || "");
-      return cmp !== 0 ? cmp : computeMatchScore(b).score - computeMatchScore(a).score;
-    }
-    if (sortBy === "newest") {
-      return (b.discovered_at || "").localeCompare(a.discovered_at || "");
-    }
-    if (sortBy === "readiness") {
-      return getReadiness(b).pct - getReadiness(a).pct;
-    }
-    return (a.title || "").localeCompare(b.title || "");
-  });
-
-  return list;
+  score = Math.max(0, Math.min(100, Math.round(score)));
+  const cls = score >= 75 ? "badge-match-high" : (score >= 50 ? "badge-match-mid" : "badge-match-low");
+  return { score, cls, reasons, tooltip: reasons.join(" • ") || "General listing" };
 }
 
 function deadlineBadge(deadlineStr) {
@@ -1818,7 +1987,306 @@ function deadlineBadge(deadlineStr) {
   if (d < 0) return `<span class="badge badge-urgent">Closed (${deadlineStr})</span>`;
   if (d <= 14) return `<span class="badge badge-urgent">Due ${d}d (${deadlineStr})</span>`;
   if (d <= 45) return `<span class="badge badge-soon">Due ${d}d (${deadlineStr})</span>`;
-  return `<span class="badge badge-ok">${d}d left</span>`;
+  return `<span class="badge badge-ok">${d}d left (${deadlineStr})</span>`;
+}
+
+function updateHeaderBanner() {
+  const el = document.getElementById("lastRunBanner");
+  if (lastRunMeta) {
+    el.textContent = `Updated ${lastRunMeta.last_run_utc} • ${lastRunMeta.total_opportunities} opportunities`;
+  } else {
+    el.textContent = `${allOpportunities.length} opportunities indexed`;
+  }
+}
+
+function renderKPIs() {
+  const u = activeUser();
+  const archivedSet = new Set(u.archivedIds || []);
+  const allVisible = getMergedPrograms().filter(p => !archivedSet.has(p.id));
+  const bucketProgs = getBucketPrograms();
+  const topMatches = allVisible.filter(p => computeMatchScore(p).score >= 70).length;
+  const bucketUrgent = bucketProgs.filter(p => {
+    const d = daysUntil(p.deadline);
+    return d !== null && d >= 0 && d <= 30 && getBucketStage(p.id) !== "Applied";
+  }).length;
+  const vaultReady = u.masterVault.filter(v => v.status === "Ready").length;
+  const vaultPct = u.masterVault.length ? Math.round((vaultReady / u.masterVault.length) * 100) : 0;
+
+  document.getElementById("pill-explore").textContent = allVisible.length;
+  document.getElementById("pill-bucket").textContent = bucketProgs.length;
+  document.getElementById("pill-vault").textContent = vaultPct + "%";
+  document.getElementById("pill-crm").textContent = u.crm.length;
+  document.getElementById("archivedCount").textContent = archivedSet.size;
+
+  document.getElementById("kpiGrid").innerHTML = `
+    <div class="kpi" onclick="switchTab('explore')"><div class="kpi-label">Explore Catalog</div><div class="kpi-val">${allVisible.length}</div><div class="kpi-sub">Browse page by page</div></div>
+    <div class="kpi kpi-highlight" onclick="switchTab('bucket')"><div class="kpi-label">★ My Bucket List</div><div class="kpi-val" style="color:var(--honey-bright)">${bucketProgs.length}</div><div class="kpi-sub">Click to work on your picks</div></div>
+    <div class="kpi" onclick="setExploreChip('BEST_MATCH')"><div class="kpi-label">Top Matches (&ge;70%)</div><div class="kpi-val" style="color:var(--green)">${topMatches}</div><div class="kpi-sub">Matched to ${escapeHtml(u.profile.name)}</div></div>
+    <div class="kpi" onclick="switchTab('bucket')"><div class="kpi-label">Bucket Due &le; 30d</div><div class="kpi-val" style="color:${bucketUrgent ? 'var(--red)' : 'var(--text)'}">${bucketUrgent}</div><div class="kpi-sub">Urgent in your Bucket List</div></div>
+    <div class="kpi" onclick="switchTab('vault')"><div class="kpi-label">Master Vault</div><div class="kpi-val" style="color:var(--nectar)">${vaultPct}%</div><div class="kpi-sub">${vaultReady}/${u.masterVault.length} core docs ready</div></div>
+  `;
+}
+
+/* =====================================================
+   TAB 1: PAGINATED EXPLORE CATALOG
+===================================================== */
+function setExploreChip(chip) {
+  exploreChip = chip;
+  explorePage = 1;
+  document.querySelectorAll("#exploreChips .chip").forEach(c => c.classList.toggle("active", c.dataset.chip === chip));
+  switchTab("explore");
+  renderExplore();
+}
+
+function resetExplorePageAndRender() {
+  explorePage = 1;
+  renderExplore();
+}
+
+function onExploreSortChange() {
+  activeUser().preferences.defaultSort = document.getElementById("exploreSort").value;
+  explorePage = 1;
+  saveWorkspace();
+  renderExplore();
+}
+
+function onPageSizeChange() {
+  explorePageSize = parseInt(document.getElementById("pageSizeSelect").value, 10) || 6;
+  activeUser().preferences.pageSize = explorePageSize;
+  explorePage = 1;
+  saveWorkspace();
+  renderExplore();
+}
+
+function goToExplorePage(p) {
+  explorePage = p;
+  renderExplore();
+  const topEl = document.getElementById("tab-explore");
+  if (topEl) topEl.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function getFilteredExplorePrograms() {
+  const u = activeUser();
+  const pr = u.preferences;
+  const q = (document.getElementById("exploreSearch").value || "").toLowerCase();
+  const tr = document.getElementById("exploreTrackFilter").value;
+  const deg = document.getElementById("exploreDegreeFilter").value;
+  const sortBy = document.getElementById("exploreSort").value;
+  const archivedSet = new Set(u.archivedIds || []);
+
+  const list = getMergedPrograms().filter(p => {
+    const isArch = archivedSet.has(p.id);
+    if (exploreChip === "ARCHIVED") {
+      if (!isArch) return false;
+    } else if (isArch) {
+      return false;
+    }
+
+    if (pr.hideClosed && exploreChip !== "ARCHIVED") {
+      const d = daysUntil(p.deadline);
+      if (d !== null && d < 0) return false;
+    }
+
+    if (pr.onlyPreferredTracks && pr.preferredTracks.length && !pr.preferredTracks.includes(p.track)) return false;
+
+    if (exploreChip === "UNPICKED" && isInBucket(p.id)) return false;
+    if (exploreChip === "BEST_MATCH" && computeMatchScore(p).score < 70) return false;
+    if (exploreChip === "ELIGIBLE" && !evaluateEligibility(p).ok) return false;
+    if (exploreChip === "FUNDED" && !(p.funding || "").toLowerCase().includes("fund") && !(p.funding || "").toLowerCase().includes("stipend")) return false;
+
+    if (tr === "MY_TRACKS") {
+      if (pr.preferredTracks.length && !pr.preferredTracks.includes(p.track)) return false;
+    } else if (tr !== "ALL" && p.track !== tr) return false;
+
+    if (deg !== "ALL" && !(p.degree_type || "").toLowerCase().includes(deg.toLowerCase())) return false;
+    if (q) {
+      const blob = `${p.title} ${p.institution} ${p.country} ${p.track} ${p.summary || ""} ${(p.tags||[]).join(" ")} ${p.funding}`.toLowerCase();
+      if (!blob.includes(q)) return false;
+    }
+    return true;
+  });
+
+  list.sort((a, b) => {
+    if (sortBy === "match") return computeMatchScore(b).score - computeMatchScore(a).score;
+    if (sortBy === "deadline") {
+      const da = daysUntil(a.deadline), db = daysUntil(b.deadline);
+      const va = da === null ? 99999 : (da < 0 ? 88888 : da);
+      const vb = db === null ? 99999 : (db < 0 ? 88888 : db);
+      return va - vb;
+    }
+    if (sortBy === "newest") return (b.discovered_at || "").localeCompare(a.discovered_at || "");
+    return (a.title || "").localeCompare(b.title || "");
+  });
+
+  return list;
+}
+
+function buildPaginationHtml(total, currentPage, totalPages, startIdx, endIdx) {
+  if (total === 0) {
+    return `<div class="page-info">No opportunities match your current filters.</div><div></div>`;
+  }
+  let pageNums = [];
+  if (totalPages <= 7) {
+    for (let i = 1; i <= totalPages; i++) pageNums.push(i);
+  } else {
+    pageNums.push(1);
+    if (currentPage > 3) pageNums.push("...");
+    const start = Math.max(2, currentPage - 1);
+    const end = Math.min(totalPages - 1, currentPage + 1);
+    for (let i = start; i <= end; i++) pageNums.push(i);
+    if (currentPage < totalPages - 2) pageNums.push("...");
+    pageNums.push(totalPages);
+  }
+
+  const btns = pageNums.map(n =>
+    n === "..."
+      ? `<span class="page-ellipsis">&hellip;</span>`
+      : `<button class="page-btn ${n === currentPage ? 'active' : ''}" onclick="goToExplorePage(${n})">${n}</button>`
+  ).join("");
+
+  return `
+    <div class="page-info">
+      Showing <strong>${startIdx + 1}–${endIdx}</strong> of <strong>${total}</strong> • Page <strong>${currentPage}</strong> of <strong>${totalPages}</strong>
+    </div>
+    <div class="page-controls">
+      <button class="page-btn" ${currentPage <= 1 ? "disabled" : ""} onclick="goToExplorePage(${currentPage - 1})">&larr; Prev</button>
+      ${btns}
+      <button class="page-btn" ${currentPage >= totalPages ? "disabled" : ""} onclick="goToExplorePage(${currentPage + 1})">Next &rarr;</button>
+    </div>
+  `;
+}
+
+function renderExplore() {
+  const list = getFilteredExplorePrograms();
+  const total = list.length;
+  const totalPages = Math.max(1, Math.ceil(total / explorePageSize));
+  if (explorePage > totalPages) explorePage = totalPages;
+  if (explorePage < 1) explorePage = 1;
+
+  const startIdx = (explorePage - 1) * explorePageSize;
+  const endIdx = Math.min(total, startIdx + explorePageSize);
+  const pageItems = list.slice(startIdx, endIdx);
+
+  const pagHtml = buildPaginationHtml(total, explorePage, totalPages, startIdx, endIdx);
+  document.getElementById("topPagination").innerHTML = pagHtml;
+  document.getElementById("bottomPagination").innerHTML = pagHtml;
+  document.getElementById("bottomPagination").style.display = total > 0 ? "flex" : "none";
+
+  const container = document.getElementById("exploreGridContainer");
+  if (!pageItems.length) {
+    container.innerHTML = `
+      <div class="empty-box">
+        <h3>No opportunities found on this filter</h3>
+        <p>Try clearing your search, switching tracks, or turning off "My Tracks Only" in Preferences.</p>
+        <button class="btn btn-star" onclick="resetExploreFilters()">Reset Explore Filters</button>
+      </div>`;
+    return;
+  }
+
+  const archivedSet = new Set(activeUser().archivedIds || []);
+  container.innerHTML = `<div class="explore-grid">${pageItems.map(p => {
+    const inB = isInBucket(p.id);
+    const match = computeMatchScore(p);
+    const elig = evaluateEligibility(p);
+    const isArch = archivedSet.has(p.id);
+    return `
+      <article class="explore-card ${inB ? 'in-bucket' : ''}">
+        <div class="card-top">
+          <div class="card-title">
+            <a href="${p.url}" target="_blank" rel="noopener">${escapeHtml(p.title)}</a>
+          </div>
+          <span class="badge ${match.cls}" title="${escapeHtml(match.tooltip)}">${match.score}%</span>
+        </div>
+        <div class="card-meta">${escapeHtml(p.institution)} • ${escapeHtml(p.country)}</div>
+        <div class="badges">
+          ${isNewRecently(p.discovered_at) ? '<span class="badge badge-new">NEW</span>' : ''}
+          <span class="badge">${escapeHtml(p.track)}</span>
+          <span class="badge badge-info">${escapeHtml(p.degree_type)}</span>
+          ${deadlineBadge(p.deadline)}
+          <span class="badge ${elig.cls}">${elig.label}</span>
+        </div>
+        <div class="card-meta" style="color:var(--nectar);font-weight:650;">${escapeHtml(p.funding || "Check Portal")}</div>
+        <p class="explore-summary">${escapeHtml(p.summary || "Click Details or open the official portal to view requirements.")}</p>
+        <div class="explore-footer">
+          ${inB
+            ? `<div style="display:flex;gap:7px;flex-wrap:wrap;">
+                 <button class="btn btn-success btn-sm" onclick="removeFromBucket('${p.id}')" title="Click to remove from Bucket List">✓ In Bucket List</button>
+                 <button class="btn btn-star btn-sm" onclick="openProgramChecklist('${p.id}')">Work &rarr;</button>
+               </div>`
+            : `<button class="btn btn-primary btn-sm" onclick="addToBucket('${p.id}')">+ Add to Bucket List</button>`
+          }
+          <div style="display:flex;gap:6px;">
+            <button class="btn btn-xs" onclick="openDetailsModal('${p.id}')">Details</button>
+            <button class="btn btn-xs" onclick="toggleArchive('${p.id}')">${isArch ? "Restore" : "Hide"}</button>
+          </div>
+        </div>
+      </article>`;
+  }).join("")}</div>`;
+}
+
+function resetExploreFilters() {
+  document.getElementById("exploreSearch").value = "";
+  document.getElementById("exploreTrackFilter").value = "ALL";
+  document.getElementById("exploreDegreeFilter").value = "ALL";
+  exploreChip = "ALL";
+  activeUser().preferences.onlyPreferredTracks = false;
+  explorePage = 1;
+  saveWorkspace();
+  document.querySelectorAll("#exploreChips .chip").forEach(c => c.classList.toggle("active", c.dataset.chip === "ALL"));
+  renderAll();
+}
+
+function addCurrentPageMatchesToBucket() {
+  const list = getFilteredExplorePrograms();
+  const startIdx = (explorePage - 1) * explorePageSize;
+  const pageItems = list.slice(startIdx, startIdx + explorePageSize);
+  let added = 0;
+  pageItems.forEach(p => {
+    if (!isInBucket(p.id) && computeMatchScore(p).score >= 70) {
+      addToBucket(p.id, true);
+      added++;
+    }
+  });
+  if (added > 0) showToast(`★ Added ${added} top-matching item(s) from Page ${explorePage} to Bucket List!`);
+  else showToast(`No unpicked 70%+ matches left on Page ${explorePage}.`);
+}
+
+/* =====================================================
+   TAB 2: MY BUCKET LIST (WORK ONLY ON PICKED ITEMS)
+===================================================== */
+function setBucketView(mode) {
+  bucketViewMode = mode;
+  document.querySelectorAll("#bucketViewGroup button").forEach(b => b.classList.toggle("active", b.dataset.view === mode));
+  renderBucket();
+}
+
+function getFilteredBucketPrograms() {
+  const q = (document.getElementById("bucketSearch").value || "").toLowerCase();
+  const tr = document.getElementById("bucketTrackFilter").value;
+  const sortBy = document.getElementById("bucketSort").value;
+
+  const list = getBucketPrograms().filter(p => {
+    if (tr !== "ALL" && p.track !== tr) return false;
+    if (q) {
+      const blob = `${p.title} ${p.institution} ${p.country} ${p.track} ${(p.tags||[]).join(" ")} ${p.funding}`.toLowerCase();
+      if (!blob.includes(q)) return false;
+    }
+    return true;
+  });
+
+  list.sort((a, b) => {
+    if (sortBy === "deadline") {
+      const da = daysUntil(a.deadline), db = daysUntil(b.deadline);
+      const va = da === null ? 99999 : (da < 0 ? 88888 : da);
+      const vb = db === null ? 99999 : (db < 0 ? 88888 : db);
+      return va - vb;
+    }
+    if (sortBy === "readiness") return getReadiness(b).pct - getReadiness(a).pct;
+    if (sortBy === "match") return computeMatchScore(b).score - computeMatchScore(a).score;
+    return (a.title || "").localeCompare(b.title || "");
+  });
+
+  return list;
 }
 
 function onCardDragStart(ev, id) { draggedId = id; ev.currentTarget.classList.add("dragging"); }
@@ -1831,166 +2299,260 @@ function onColDragLeave(ev) { ev.currentTarget.classList.remove("drag-over"); }
 function onColDrop(ev, stageName) {
   ev.preventDefault();
   ev.currentTarget.classList.remove("drag-over");
-  if (draggedId && getStage(draggedId) !== stageName) setStage(draggedId, stageName);
+  if (draggedId && getBucketStage(draggedId) !== stageName) setBucketStage(draggedId, stageName);
   draggedId = null;
 }
 
-function renderCardHtml(p, stage, showTrackBadge = false) {
+function renderBucketCardHtml(p, stage, showTrackBadge = true) {
   const elig = evaluateEligibility(p);
   const ready = getReadiness(p);
   const match = computeMatchScore(p);
   const isCustom = p.id.startsWith("custom-");
   return `
-    <div class="card" draggable="${viewMode === 'kanban'}" ondragstart="onCardDragStart(event, '${p.id}')" ondragend="onCardDragEnd(event)">
+    <div class="card" draggable="${bucketViewMode === 'kanban'}" ondragstart="onCardDragStart(event, '${p.id}')" ondragend="onCardDragEnd(event)">
       <div class="card-top">
         <div class="card-title"><a href="${p.url}" target="_blank" rel="noopener">${escapeHtml(p.title)}</a></div>
         <span class="badge ${match.cls}" title="${escapeHtml(match.tooltip)}">${match.score}%</span>
       </div>
       <div class="card-meta">${escapeHtml(p.institution)} • ${escapeHtml(p.country)}</div>
       <div class="badges">
-        ${isNewRecently(p.discovered_at) ? '<span class="badge badge-new">NEW</span>' : ''}
         ${showTrackBadge ? `<span class="badge">${escapeHtml(p.track)}</span>` : ''}
         ${deadlineBadge(p.deadline)}
         <span class="badge badge-info">${escapeHtml(p.degree_type)}</span>
         <span class="badge ${elig.cls}">${elig.label}</span>
       </div>
-      <div class="card-meta" style="color:#e7dcc8;">${escapeHtml(p.funding || "")}</div>
+      <div class="card-meta" style="color:#ece1ce;">${escapeHtml(p.funding || "")}</div>
       <div class="progress-wrap">
         <div class="progress-label"><span>Docs Readiness</span><span>${ready.done}/${ready.total} (${ready.pct}%)</span></div>
         <div class="progress-bar"><div class="progress-fill" style="width:${ready.pct}%"></div></div>
       </div>
       <div class="card-actions">
-        ${stage === "Discovered"
-          ? `<button class="btn btn-star btn-xs" onclick="setStage('${p.id}', 'Shortlisted')">★ Shortlist</button>`
-          : `<select class="stage-select" onchange="setStage('${p.id}', this.value)">
-              ${STAGES.map(s => `<option value="${s.name}" ${s.name === stage ? "selected" : ""}>${s.name}</option>`).join("")}
-            </select>`
-        }
-        <div style="display:flex;gap:4px;">
-          <button class="btn btn-xs" onclick="openProgramChecklist('${p.id}')">Checklist</button>
-          <button class="btn btn-xs" title="Archive / Hide" onclick="toggleArchive('${p.id}')">Hide</button>
-          ${isCustom ? `<button class="btn btn-xs btn-danger" title="Delete" onclick="deleteCustomProgram('${p.id}')">&times;</button>` : ''}
+        <select class="stage-select" onchange="setBucketStage('${p.id}', this.value)">
+          ${BUCKET_STAGES.map(s => `<option value="${s.name}" ${s.name === stage ? "selected" : ""}>${s.name}</option>`).join("")}
+        </select>
+        <div style="display:flex;gap:5px;">
+          <button class="btn btn-star btn-xs" onclick="openProgramChecklist('${p.id}')">Docs &amp; LORs</button>
+          <button class="btn btn-xs" onclick="openDetailsModal('${p.id}')">Info</button>
+          <button class="btn btn-xs btn-danger" title="Remove from Bucket List" onclick="${isCustom ? `deleteCustomProgram('${p.id}')` : `removeFromBucket('${p.id}')`}">&times;</button>
         </div>
       </div>
     </div>`;
 }
 
-function renderPipeline() {
-  const progs = filteredAndSortedPrograms();
-  const container = document.getElementById("pipelineContainer");
-  const u = activeUser();
-  const archivedSet = new Set(u.archivedIds || []);
+function renderBucket() {
+  const container = document.getElementById("bucketContainer");
+  const allBucket = getBucketPrograms();
 
-  if (viewMode === "kanban" && activeChip !== "ARCHIVED") {
-    let html = `<div class="kanban">`;
-    STAGES.forEach(st => {
+  if (!allBucket.length) {
+    container.innerHTML = `
+      <div class="empty-box">
+        <h3>Your Bucket List is Empty</h3>
+        <p>Browse opportunities page-by-page in <strong>Explore Pages</strong> and click <strong>+ Add to Bucket List</strong> on the ones you want to apply for. Only your Bucket List items will appear here so you can stay focused.</p>
+        <button class="btn btn-primary" onclick="switchTab('explore')">Browse Explore Pages &rarr;</button>
+      </div>`;
+    return;
+  }
+
+  const progs = getFilteredBucketPrograms();
+  if (!progs.length) {
+    container.innerHTML = `<div class="empty-box"><h3>No matching items in your Bucket List</h3><p>Adjust your search or track filter above.</p></div>`;
+    return;
+  }
+
+  if (bucketViewMode === "kanban") {
+    let html = `<div class="kanban-4">`;
+    BUCKET_STAGES.forEach(st => {
       const stage = st.name;
-      const items = progs.filter(p => getStage(p.id) === stage);
+      const items = progs.filter(p => getBucketStage(p.id) === stage);
       html += `<div class="col" style="--col-color:${st.color}" ondragover="onColDragOver(event)" ondragleave="onColDragLeave(event)" ondrop="onColDrop(event, '${stage}')">
         <div class="col-header"><span>${stage}</span><span class="count-pill">${items.length}</span></div>`;
-      html += items.length ? items.map(p => renderCardHtml(p, stage, true)).join("") : `<div class="empty">Drop cells here</div>`;
+      html += items.length ? items.map(p => renderBucketCardHtml(p, stage, true)).join("") : `<div class="empty">Drag Bucket items here</div>`;
       html += `</div>`;
     });
     html += `</div>`;
     container.innerHTML = html;
-  } else if (viewMode === "tracks" && activeChip !== "ARCHIVED") {
+  } else if (bucketViewMode === "tracks") {
     const trackColors = {
-      "Europe": "#fbbf24",
-      "North America": "#f59e0b",
-      "Asia / Middle East": "#22c55e",
-      "Bangladesh / Local": "#ea580c",
-      "Global": "#b3a48b"
+      "Europe": "#fbbf24", "North America": "#f59e0b", "Asia / Middle East": "#22c55e", "Bangladesh / Local": "#ea580c", "Global": "#b3a48b"
     };
-    const orderedTracks = [...ALL_TRACKS].sort((a, b) => {
-      const ap = u.preferences.preferredTracks.includes(a) ? 0 : 1;
-      const bp = u.preferences.preferredTracks.includes(b) ? 0 : 1;
-      return ap - bp;
-    });
+    const presentTracks = ALL_TRACKS.filter(tr => progs.some(p => p.track === tr));
     let html = `<div class="track-board">`;
-    orderedTracks.forEach(tr => {
+    presentTracks.forEach(tr => {
       const items = progs.filter(p => p.track === tr);
-      if (!items.length && u.preferences.onlyPreferredTracks && !u.preferences.preferredTracks.includes(tr)) return;
-      const isPref = u.preferences.preferredTracks.includes(tr);
       html += `<div class="col" style="--col-color:${trackColors[tr] || '#f59e0b'}">
-        <div class="col-header">
-          <span>${isPref ? '★ ' : ''}${tr}</span>
-          <span class="count-pill">${items.length}</span>
-        </div>`;
-      html += items.length ? items.map(p => renderCardHtml(p, getStage(p.id), false)).join("") : `<div class="empty">No matching notices in ${tr}</div>`;
-      html += `</div>`;
+        <div class="col-header"><span>★ ${tr}</span><span class="count-pill">${items.length}</span></div>
+        ${items.map(p => renderBucketCardHtml(p, getBucketStage(p.id), false)).join("")}
+      </div>`;
     });
     html += `</div>`;
     container.innerHTML = html;
   } else {
-    let rows = progs.map(p => {
-      const stage = getStage(p.id);
+    const rows = progs.map(p => {
+      const stage = getBucketStage(p.id);
       const elig = evaluateEligibility(p);
       const ready = getReadiness(p);
       const match = computeMatchScore(p);
-      const isArch = archivedSet.has(p.id);
       return `<tr>
-        <td><span class="badge ${match.cls}" title="${escapeHtml(match.tooltip)}">${match.score}%</span></td>
+        <td><span class="badge ${match.cls}">${match.score}%</span></td>
         <td><strong><a href="${p.url}" target="_blank" rel="noopener">${escapeHtml(p.title)}</a></strong><br><small style="color:var(--muted)">${escapeHtml(p.institution)} (${escapeHtml(p.country)})</small></td>
         <td><span class="badge">${escapeHtml(p.track)}</span><br><small style="color:var(--muted)">${escapeHtml(p.degree_type)}</small></td>
         <td>${deadlineBadge(p.deadline)}<br><small style="color:var(--muted)">${escapeHtml(p.funding)}</small></td>
         <td><span class="badge ${elig.cls}">${elig.label}</span></td>
-        <td>${ready.done}/${ready.total} (${ready.pct}%)</td>
+        <td><strong>${ready.done}/${ready.total}</strong> (${ready.pct}%)</td>
         <td>
-          <select class="stage-select" onchange="setStage('${p.id}', this.value)">
-            ${STAGES.map(s => `<option value="${s.name}" ${s.name === stage ? "selected" : ""}>${s.name}</option>`).join("")}
+          <select class="stage-select" onchange="setBucketStage('${p.id}', this.value)">
+            ${BUCKET_STAGES.map(s => `<option value="${s.name}" ${s.name === stage ? "selected" : ""}>${s.name}</option>`).join("")}
           </select>
         </td>
         <td style="white-space:nowrap;">
-          <button class="btn btn-xs ${stage === 'Discovered' ? 'btn-star' : ''}" onclick="toggleShortlist('${p.id}')">${stage === 'Discovered' ? '★ Shortlist' : '★'}</button>
-          <button class="btn btn-xs" onclick="openProgramChecklist('${p.id}')">Docs</button>
-          <button class="btn btn-xs" onclick="toggleArchive('${p.id}')">${isArch ? "Restore" : "Hide"}</button>
+          <button class="btn btn-star btn-xs" onclick="openProgramChecklist('${p.id}')">Docs &amp; LORs</button>
+          <button class="btn btn-xs btn-danger" onclick="removeFromBucket('${p.id}')">Remove</button>
         </td>
       </tr>`;
     }).join("");
     container.innerHTML = `<div class="table-wrap"><table>
-      <thead><tr><th>Match</th><th>Program</th><th>Track &amp; Degree</th><th>Deadline &amp; Funding</th><th>Eligibility</th><th>Docs</th><th>Stage</th><th>Actions</th></tr></thead>
-      <tbody>${rows || '<tr><td colspan="8" class="empty">No matching programs for current filters</td></tr>'}</tbody>
+      <thead><tr><th>Match</th><th>Bucket Program</th><th>Track</th><th>Deadline &amp; Funding</th><th>Eligibility</th><th>Docs</th><th>Stage</th><th>Actions</th></tr></thead>
+      <tbody>${rows}</tbody>
     </table></div>`;
   }
 }
 
-/* CHECKLISTS TAB */
+/* =====================================================
+   OPPORTUNITY DETAILS MODAL
+===================================================== */
+function openDetailsModal(id) {
+  const p = getMergedPrograms().find(x => x.id === id);
+  if (!p) return;
+  const inB = isInBucket(p.id);
+  const match = computeMatchScore(p);
+  const elig = evaluateEligibility(p);
+  const req = p.requirements || {};
+
+  document.getElementById("detailsModalContent").innerHTML = `
+    <div class="modal-header">
+      <div>
+        <div class="badges" style="margin-bottom:8px;">
+          <span class="badge ${match.cls}">${match.score}% Match</span>
+          <span class="badge">${escapeHtml(p.track)}</span>
+          <span class="badge badge-info">${escapeHtml(p.degree_type)}</span>
+          <span class="badge ${elig.cls}">${elig.label}</span>
+        </div>
+        <h3 style="line-height:1.3;">${escapeHtml(p.title)}</h3>
+        <small style="color:var(--muted);font-size:0.9rem;">${escapeHtml(p.institution)} • ${escapeHtml(p.country)}</small>
+      </div>
+      <button class="btn btn-sm" onclick="closeDetailsModal()">Close</button>
+    </div>
+
+    <p style="font-size:0.96rem;color:#ece1ce;margin-bottom:12px;">${escapeHtml(p.summary || "No additional summary available.")}</p>
+
+    <div class="detail-grid">
+      <div class="detail-cell"><small>Deadline</small><strong>${escapeHtml(p.deadline || "Check Portal")}</strong></div>
+      <div class="detail-cell"><small>Funding</small><strong>${escapeHtml(p.funding || "Check Portal")}</strong></div>
+      <div class="detail-cell"><small>Min CGPA</small><strong>${req.min_cgpa ? req.min_cgpa + " / 4.0" : "Not Specified"}</strong></div>
+      <div class="detail-cell"><small>English Requirement</small><strong>${escapeHtml(req.english || "Check Portal")} ${req.moi_accepted ? "(MOI OK)" : ""}</strong></div>
+      <div class="detail-cell"><small>GRE</small><strong>${escapeHtml(req.gre || "Not Specified")}</strong></div>
+      <div class="detail-cell"><small>Source &amp; Indexed</small><strong>${escapeHtml(p.source || "BeeHive")} (${escapeHtml(p.discovered_at || "-")})</strong></div>
+    </div>
+
+    <div style="font-size:0.89rem;color:var(--muted);margin:12px 0;">
+      <strong style="color:var(--nectar);">Why it matched:</strong> ${escapeHtml(match.tooltip)}
+    </div>
+
+    <div class="badges" style="margin-bottom:18px;">
+      ${(p.tags || []).map(t => `<span class="kw-pill">#${escapeHtml(t)}</span>`).join("")}
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:9px;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px solid var(--border);">
+      <a href="${p.url}" target="_blank" rel="noopener" class="btn btn-sm">Open Official Portal &#8599;</a>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        ${inB
+          ? `<button class="btn btn-danger btn-sm" onclick="removeFromBucket('${p.id}');openDetailsModal('${p.id}')">Remove from Bucket</button>
+             <button class="btn btn-primary btn-sm" onclick="closeDetailsModal();openProgramChecklist('${p.id}')">Work on Docs &amp; LORs &rarr;</button>`
+          : `<button class="btn btn-primary btn-sm" onclick="addToBucket('${p.id}');openDetailsModal('${p.id}')">+ Add to Bucket List</button>`
+        }
+      </div>
+    </div>
+  `;
+  document.getElementById("detailsModal").classList.add("open");
+}
+function closeDetailsModal() { document.getElementById("detailsModal").classList.remove("open"); }
+
+/* =====================================================
+   TAB 3: DOCS & LORS (SCOPED TO BUCKET LIST)
+===================================================== */
 function openProgramChecklist(id) {
-  switchTab("checklists");
+  if (!isInBucket(id)) {
+    document.getElementById("showAllInChecklist").checked = true;
+  }
+  populateChecklistSelector();
   document.getElementById("checklistProgramSelect").value = id;
+  switchTab("checklists");
   renderChecklistTab();
 }
+
 function populateChecklistSelector() {
-  const progs = getMergedPrograms();
+  const showAll = document.getElementById("showAllInChecklist")?.checked;
+  const progs = showAll ? getMergedPrograms() : getBucketPrograms();
   const sel = document.getElementById("checklistProgramSelect");
   const prev = sel.value;
-  sel.innerHTML = progs.map(p => `<option value="${p.id}">[${getStage(p.id)} • ${p.track}] ${escapeHtml(p.title)}</option>`).join("");
+  if (!progs.length) {
+    sel.innerHTML = `<option value="">-- Add opportunities to your Bucket List first --</option>`;
+    return;
+  }
+  sel.innerHTML = progs.map(p =>
+    `<option value="${p.id}">[${isInBucket(p.id) ? getBucketStage(p.id) : 'Catalog'} • ${p.track}] ${escapeHtml(p.title)}</option>`
+  ).join("");
   if (prev && progs.some(p => p.id === prev)) sel.value = prev;
 }
+
+function stepChecklistProgram(delta) {
+  const sel = document.getElementById("checklistProgramSelect");
+  if (!sel.options.length) return;
+  const next = (sel.selectedIndex + delta + sel.options.length) % sel.options.length;
+  sel.selectedIndex = next;
+  renderChecklistTab();
+}
+
 function renderChecklistTab() {
   const u = activeUser();
   const sel = document.getElementById("checklistProgramSelect");
   const prog = getMergedPrograms().find(p => p.id === sel.value);
   const ws = document.getElementById("checklistWorkspace");
-  if (!prog) { ws.innerHTML = `<div class="empty">No program selected.</div>`; return; }
+
+  if (!prog) {
+    ws.innerHTML = `
+      <div class="empty-box">
+        <h3>No Bucket List Programs Yet</h3>
+        <p>Add opportunities from <strong>Explore Pages</strong> into your <strong>Bucket List</strong> so you can prepare tailored checklists, LORs, and SOP drafts exclusively for them.</p>
+        <button class="btn btn-primary" onclick="switchTab('explore')">Go to Explore Pages &rarr;</button>
+      </div>`;
+    return;
+  }
 
   const items = getChecklistFor(prog);
   const ready = getReadiness(prog);
   const lors = u.lors[prog.id] || [];
   const sop = u.sopNotes[prog.id] || { limit: "1000 words", status: "Not Started", notes: "" };
   const vaultReady = u.masterVault.filter(v => v.status === "Ready").length;
+  const curStage = getBucketStage(prog.id);
 
   ws.innerHTML = `
     <div class="two-col">
       <div class="box">
         <h3>
-          <span>Document Checklist (${ready.done}/${ready.total} — ${ready.pct}%)</span>
-          <a href="${prog.url}" target="_blank" rel="noopener" style="font-size:0.8rem;">Open Portal &rarr;</a>
+          <span>Checklist (${ready.done}/${ready.total} — ${ready.pct}%)</span>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <select class="stage-select" onchange="setBucketStage('${prog.id}', this.value)">
+              ${BUCKET_STAGES.map(s => `<option value="${s.name}" ${s.name === curStage ? "selected" : ""}>${s.name}</option>`).join("")}
+            </select>
+            <a href="${prog.url}" target="_blank" rel="noopener" style="font-size:0.9rem;">Portal &#8599;</a>
+          </div>
         </h3>
-        <div style="font-size:0.78rem;color:var(--muted);margin-bottom:10px;">
-          Master Vault Ready: <strong style="color:var(--green)">${vaultReady}/${u.masterVault.length}</strong> (<a href="#" onclick="switchTab('vault');return false;">Open Vault</a>)
+        <div style="font-size:0.88rem;color:var(--muted);margin-bottom:12px;display:flex;flex-wrap:wrap;gap:11px;align-items:center;">
+          <span>${deadlineBadge(prog.deadline)}</span>
+          <span>Master Vault: <strong style="color:var(--green)">${vaultReady}/${u.masterVault.length}</strong> (<a href="#" onclick="switchTab('vault');return false;">Open Vault</a>)</span>
         </div>
-        <div class="progress-bar" style="margin-bottom:14px;"><div class="progress-fill" style="width:${ready.pct}%"></div></div>
+        <div class="progress-bar" style="margin-bottom:16px;"><div class="progress-fill" style="width:${ready.pct}%"></div></div>
         ${items.map((it, idx) => `
           <div class="check-item ${it.done ? 'done' : ''}">
             <input type="checkbox" ${it.done ? "checked" : ""} onchange="toggleCheckItem('${prog.id}', ${idx})" />
@@ -1998,37 +2560,37 @@ function renderChecklistTab() {
             <button class="btn btn-xs btn-danger" onclick="deleteCheckItem('${prog.id}', ${idx})">&times;</button>
           </div>
         `).join("")}
-        <div style="display:flex;gap:8px;margin-top:12px;">
+        <div style="display:flex;gap:8px;margin-top:14px;">
           <input id="newCheckText" class="input" style="flex:1;" placeholder="Add custom document requirement..." onkeydown="if(event.key==='Enter') addCheckItem('${prog.id}')" />
           <button class="btn btn-primary btn-sm" onclick="addCheckItem('${prog.id}')">+ Add</button>
         </div>
       </div>
 
-      <div style="display:flex;flex-direction:column;gap:16px;">
+      <div style="display:flex;flex-direction:column;gap:18px;">
         <div class="box">
           <h3>LOR (Recommendation Letter) Tracker</h3>
           ${lors.length ? lors.map((l, idx) => `
             <div class="check-item" style="flex-wrap:wrap;">
-              <div style="flex:1;min-width:140px;">
+              <div style="flex:1;min-width:150px;">
                 <strong>${escapeHtml(l.name)}</strong><br>
                 <small style="color:var(--muted)">${escapeHtml(l.email)}</small>
               </div>
-              <select style="font-size:0.78rem;padding:4px 6px;" onchange="updateLorStatus('${prog.id}', ${idx}, this.value)">
+              <select style="font-size:0.86rem;padding:5px 8px;" onchange="updateLorStatus('${prog.id}', ${idx}, this.value)">
                 ${["Not Asked","Requested","Reminded","Submitted"].map(st => `<option ${st === l.status ? "selected" : ""}>${st}</option>`).join("")}
               </select>
               <button class="btn btn-xs btn-danger" onclick="deleteLor('${prog.id}', ${idx})">&times;</button>
             </div>
-          `).join("") : '<div class="empty" style="padding:12px;">No referees assigned yet.</div>'}
-          <div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;">
-            <input id="lorName" class="input" style="flex:1;min-width:120px;" placeholder="Prof. Name" />
-            <input id="lorEmail" class="input" style="flex:1;min-width:120px;" placeholder="Email" />
+          `).join("") : '<div class="empty" style="padding:14px;">No referees assigned yet.</div>'}
+          <div style="display:flex;gap:7px;margin-top:12px;flex-wrap:wrap;">
+            <input id="lorName" class="input" style="flex:1;min-width:130px;" placeholder="Prof. Name" />
+            <input id="lorEmail" class="input" style="flex:1;min-width:130px;" placeholder="Email" />
             <button class="btn btn-primary btn-sm" onclick="addLor('${prog.id}')">+ Add</button>
           </div>
         </div>
 
         <div class="box">
           <h3>SOP / Research Proposal Notes</h3>
-          <div class="form-grid" style="margin-bottom:10px;">
+          <div class="form-grid" style="margin-bottom:12px;">
             <div class="field"><label>Word / Page Limit</label><input id="sopLimit" class="input" value="${escapeHtml(sop.limit)}" /></div>
             <div class="field">
               <label>Draft Status</label>
@@ -2038,7 +2600,7 @@ function renderChecklistTab() {
             </div>
           </div>
           <div class="field"><label>Draft Link &amp; Key Angles to Highlight</label><textarea id="sopNotes" rows="4" class="input">${escapeHtml(sop.notes)}</textarea></div>
-          <div style="margin-top:10px;"><button class="btn btn-primary btn-sm" onclick="saveSopNotes('${prog.id}')">Save SOP Notes</button></div>
+          <div style="margin-top:12px;"><button class="btn btn-primary btn-sm" onclick="saveSopNotes('${prog.id}')">Save SOP Notes</button></div>
         </div>
       </div>
     </div>
@@ -2055,6 +2617,7 @@ function addCheckItem(progId) {
 function deleteCheckItem(progId, idx) { activeUser().checklists[progId].splice(idx, 1); saveWorkspace(); renderAll(); }
 function resetProgramChecklist() {
   const id = document.getElementById("checklistProgramSelect").value;
+  if (!id) return;
   delete activeUser().checklists[id];
   saveWorkspace(); renderAll(); showToast("Reset to default template");
 }
@@ -2078,7 +2641,9 @@ function saveSopNotes(progId) {
   saveWorkspace(); showToast("SOP notes saved");
 }
 
-/* MASTER VAULT */
+/* =====================================================
+   TAB 4: MASTER VAULT
+===================================================== */
 function renderVault() {
   const u = activeUser();
   document.getElementById("vaultOwnerName").textContent = u.profile.name;
@@ -2090,8 +2655,8 @@ function renderVault() {
           ${["Missing","In Progress","Ready"].map(s => `<option ${s === doc.status ? "selected" : ""}>${s}</option>`).join("")}
         </select>
       </td>
-      <td><input type="date" class="input" style="padding:5px 8px;" value="${doc.expiry || ''}" onchange="updateVault(${idx}, 'expiry', this.value)" /></td>
-      <td><input class="input" style="width:100%;padding:5px 8px;" value="${escapeHtml(doc.notes || '')}" onchange="updateVault(${idx}, 'notes', this.value)" /></td>
+      <td><input type="date" class="input" style="padding:6px 9px;" value="${doc.expiry || ''}" onchange="updateVault(${idx}, 'expiry', this.value)" /></td>
+      <td><input class="input" style="width:100%;padding:6px 9px;" value="${escapeHtml(doc.notes || '')}" onchange="updateVault(${idx}, 'notes', this.value)" /></td>
       <td><button class="btn btn-xs btn-danger" onclick="deleteVault(${idx})">&times;</button></td>
     </tr>
   `).join("");
@@ -2105,7 +2670,9 @@ function addMasterDoc() {
 }
 function deleteVault(idx) { activeUser().masterVault.splice(idx, 1); saveWorkspace(); renderVault(); renderKPIs(); }
 
-/* PROFESSOR CRM + AUTO-PERSONALIZED EMAIL TEMPLATES */
+/* =====================================================
+   TAB 5: PROFESSOR CRM
+===================================================== */
 function renderEmailTemplates() {
   const p = activeUser().profile;
   const name = p.name || "[Your Name]";
@@ -2152,7 +2719,7 @@ function renderCRM() {
   }
   tbody.innerHTML = crm.map((c, idx) => `
     <tr>
-      <td><strong>${escapeHtml(c.name)}</strong><br><small style="color:var(--muted)">${escapeHtml(c.lab)}</small>${c.email ? `<br><a href="mailto:${escapeHtml(c.email)}" style="font-size:0.78rem;">${escapeHtml(c.email)}</a>` : ""}</td>
+      <td><strong>${escapeHtml(c.name)}</strong><br><small style="color:var(--muted)">${escapeHtml(c.lab)}</small>${c.email ? `<br><a href="mailto:${escapeHtml(c.email)}" style="font-size:0.86rem;">${escapeHtml(c.email)}</a>` : ""}</td>
       <td>${escapeHtml(c.uni)}</td>
       <td>
         <select onchange="updateCrmStatus(${idx}, this.value)">
@@ -2190,7 +2757,9 @@ function copyTemplate(id) {
   navigator.clipboard.writeText(document.getElementById(id).textContent).then(() => showToast("Personalized email template copied!"));
 }
 
-/* DETAILED PROFILE & ACCOUNTS TAB */
+/* =====================================================
+   TAB 6: PROFILE & ACCOUNTS
+===================================================== */
 function populateProfileForm() {
   const p = activeUser().profile;
   document.getElementById("profName").value = p.name || "";
@@ -2240,21 +2809,21 @@ function saveProfile() {
   saveWorkspace();
   renderHeaderSwitcher();
   renderAll();
-  showToast("Detailed profile saved! Match scores & email templates updated.");
+  showToast("Detailed profile saved! Match scores & templates updated.");
 }
 
 function renderProfileList() {
   const curId = activeUser().id;
   document.getElementById("profileListBox").innerHTML = workspace.users.map(u => `
     <div class="profile-row ${u.id === curId ? 'active-prof' : ''}">
-      <div style="display:flex;align-items:center;gap:10px;">
+      <div style="display:flex;align-items:center;gap:11px;">
         <div class="hex-avatar">${getInitials(u.profile.name)}</div>
         <div>
-          <strong style="font-size:0.86rem;">${escapeHtml(u.profile.name)}</strong>
-          <div style="font-size:0.74rem;color:var(--muted);">${escapeHtml(u.profile.major || "No major set")} • CGPA ${u.profile.cgpa || "-"}</div>
+          <strong style="font-size:0.95rem;">${escapeHtml(u.profile.name)}</strong>
+          <div style="font-size:0.83rem;color:var(--muted);">${escapeHtml(u.profile.major || "No major")} • ${(u.bucketIds || []).length} in Bucket</div>
         </div>
       </div>
-      <div style="display:flex;gap:5px;">
+      <div style="display:flex;gap:6px;">
         ${u.id === curId
           ? `<span class="badge badge-ok">Active</span>`
           : `<button class="btn btn-xs btn-star" onclick="switchProfile('${u.id}')">Switch</button>`
@@ -2275,16 +2844,18 @@ function renderScoutStatus() {
     return;
   }
   const srcList = (lastRunMeta.sources || []).map(s =>
-    `<li style="margin-bottom:4px;"><strong>${escapeHtml(s.source)}</strong>: ${s.status === "ok" ? `OK (scanned ${s.scanned}, +${s.new} new)` : `Error`}</li>`
+    `<li style="margin-bottom:5px;"><strong>${escapeHtml(s.source)}</strong>: ${s.status === "ok" ? `OK (scanned ${s.scanned}, +${s.new} new)` : `Error`}</li>`
   ).join("");
   box.innerHTML = `
     <p><strong>Last Run:</strong> ${escapeHtml(lastRunMeta.last_run_utc)}</p>
-    <p><strong>Total Tracked:</strong> ${lastRunMeta.total_opportunities} | <strong>New Last Run:</strong> ${lastRunMeta.new_found_last_run}</p>
-    <ul style="margin-top:10px;padding-left:18px;">${srcList || "<li>Initial seed loaded. Trigger the GitHub Action to scour live feeds.</li>"}</ul>
+    <p><strong>Total Indexed:</strong> ${lastRunMeta.total_opportunities} | <strong>New Last Run:</strong> ${lastRunMeta.new_found_last_run}</p>
+    <ul style="margin-top:10px;padding-left:20px;">${srcList || "<li>Initial seed loaded. Trigger the GitHub Action to scour live feeds.</li>"}</ul>
   `;
 }
 
-/* ADD PROGRAM & SMART LINKEDIN PASTE PARSER */
+/* =====================================================
+   ADD / LINKEDIN SMART-PASTE MODAL
+===================================================== */
 function openAddProgramModal() { document.getElementById("addModal").classList.add("open"); }
 function closeAddProgramModal() { document.getElementById("addModal").classList.remove("open"); }
 
@@ -2319,7 +2890,7 @@ function parsePastedNotice() {
   if (!foundTags.includes("linkedin")) foundTags.unshift("linkedin");
   document.getElementById("mTags").value = foundTags.slice(0, 6).join(", ");
 
-  showToast("Extracted details! Review and click Save to Shortlist.");
+  showToast("Extracted details! Review and save straight to Bucket List.");
 }
 
 function saveNewProgram() {
@@ -2341,17 +2912,21 @@ function saveNewProgram() {
     requirements: { min_cgpa: parseFloat(document.getElementById("mCgpa").value) || null, english: "Check Portal", gre: "Not Specified", moi_accepted: false },
     checklist_template: document.getElementById("mTemplate").value,
     source: "Manual / LinkedIn Paste",
-    discovered_at: new Date().toISOString().slice(0, 10)
+    discovered_at: new Date().toISOString().slice(0, 10),
+    summary: (document.getElementById("rawPasteText").value || "").trim().slice(0, 260) || "Manually added to BeeHive Bucket List."
   };
   u.customPrograms.unshift(prog);
-  u.stages[prog.id] = "Shortlisted";
+  u.bucketIds.unshift(prog.id);
+  u.stages[prog.id] = "Bucket List";
   saveWorkspace();
   closeAddProgramModal();
   renderAll();
-  showToast("Added to Shortlisted!");
+  showToast("★ Added directly to your Bucket List!");
 }
 
-/* BACKUP, IMPORT & CSV EXPORT */
+/* =====================================================
+   BACKUP, IMPORT & CSV EXPORT
+===================================================== */
 function downloadJson(obj, filename) {
   const blob = new Blob([JSON.stringify(obj, null, 2)], { type: "application/json" });
   const a = document.createElement("a");
@@ -2362,7 +2937,7 @@ function downloadJson(obj, filename) {
 function exportActiveProfileBackup() {
   const u = activeUser();
   const slug = (u.profile.name || "profile").toLowerCase().replace(/[^a-z0-9]+/g, "-");
-  downloadJson({ type: "single_profile_v2", user: u }, `beehive-profile-${slug}-${new Date().toISOString().slice(0,10)}.json`);
+  downloadJson({ type: "single_profile_v2", user: u }, `beehive-${slug}-${new Date().toISOString().slice(0,10)}.json`);
   showToast(`Exported ${u.profile.name}'s BeeHive backup`);
 }
 function exportFullWorkspace() {
@@ -2377,13 +2952,14 @@ function importBackup(ev) {
     try {
       const parsed = JSON.parse(reader.result);
       if (parsed.type === "workspace_v2" && parsed.workspace?.users?.length) {
+        parsed.workspace.users = parsed.workspace.users.map(normalizeUserAccount);
         workspace = parsed.workspace;
         saveWorkspace();
         syncUIWithActiveUser();
         renderAll();
-        showToast("Full BeeHive workspace restored!");
+        showToast("BeeHive backup restored!");
       } else if (parsed.type === "single_profile_v2" && parsed.user?.profile) {
-        const incoming = parsed.user;
+        const incoming = normalizeUserAccount(parsed.user);
         const idx = workspace.users.findIndex(u => u.id === incoming.id);
         if (idx >= 0) workspace.users[idx] = incoming;
         else workspace.users.push(incoming);
@@ -2402,8 +2978,9 @@ function importBackup(ev) {
   reader.readAsText(file);
   ev.target.value = "";
 }
-function exportCSV() {
-  const progs = filteredAndSortedPrograms();
+function exportBucketCSV() {
+  const progs = getFilteredBucketPrograms();
+  if (!progs.length) return showToast("Your Bucket List is empty");
   const header = ["Match_%","Title","Institution","Country","Track","Degree","Funding","Deadline","Stage","Docs_Ready","URL"];
   const lines = [header.join(",")];
   progs.forEach(p => {
@@ -2411,22 +2988,24 @@ function exportCSV() {
     const m = computeMatchScore(p);
     const row = [
       m.score + "%", p.title, p.institution, p.country, p.track, p.degree_type, p.funding, p.deadline,
-      getStage(p.id), `${r.done}/${r.total}`, p.url
+      getBucketStage(p.id), `${r.done}/${r.total}`, p.url
     ].map(v => `"${String(v ?? "").replace(/"/g, '""')}"`);
     lines.push(row.join(","));
   });
   const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = `beehive-pipeline-${new Date().toISOString().slice(0,10)}.csv`;
+  a.download = `beehive-bucket-list-${new Date().toISOString().slice(0,10)}.csv`;
   a.click();
-  showToast("Filtered CSV exported");
+  showToast("Bucket List CSV exported");
 }
 
 function switchTab(name) {
   document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.tab === name));
   document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + name));
-  if (name === "checklists") renderChecklistTab();
+  if (name === "explore") renderExplore();
+  if (name === "bucket") renderBucket();
+  if (name === "checklists") { populateChecklistSelector(); renderChecklistTab(); }
   if (name === "vault") renderVault();
   if (name === "crm") renderCRM();
   if (name === "profile") { populateProfileForm(); renderProfileList(); renderScoutStatus(); }
@@ -2437,18 +3016,19 @@ function escapeHtml(str) {
 }
 
 document.addEventListener("keydown", e => {
-  if (e.key === "Escape") { closeAddProgramModal(); closeNewProfileModal(); }
+  if (e.key === "Escape") { closeAddProgramModal(); closeNewProfileModal(); closeDetailsModal(); }
   if (e.key === "/" && !["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName)) {
     e.preventDefault();
-    switchTab("pipeline");
-    document.getElementById("searchInput").focus();
+    switchTab("explore");
+    document.getElementById("exploreSearch").focus();
   }
 });
 
 function renderAll() {
   renderPreferencesPanel();
   renderKPIs();
-  renderPipeline();
+  renderExplore();
+  renderBucket();
   populateChecklistSelector();
   renderChecklistTab();
   renderVault();
