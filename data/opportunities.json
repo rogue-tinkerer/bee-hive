@@ -1,5 +1,356 @@
 [
   {
+    "id": "auto-e6082393e30e",
+    "title": "MEXT Japanese Studies Scholarship 2027 in Japan | Fully Funded",
+    "institution": "Scholarship Union",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "MSc / Direct PhD",
+    "funding": "Fully Funded / Stipend",
+    "deadline": "2027-01-29",
+    "url": "https://scholarshipunion.com/mext-japanese-studies-scholarship-2027-japan/",
+    "tags": [
+      "scholarship",
+      "fully funded"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "Scholarship Union (Fully Funded)",
+    "discovered_at": "2026-12-18",
+    "summary": "MEXT Japanese Studies Scholarship 2027: a year in Japan for UK undergraduates aged 18 to 30. Deadline 29 January 2027. Check the details and apply."
+  },
+  {
+    "id": "auto-81ba96443a78",
+    "title": "Yangzhou University CSC Scholarship 2027 in China | Fully Funded",
+    "institution": "Scholarship Union",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "MSc / Direct PhD",
+    "funding": "Fully Funded / Stipend",
+    "deadline": "2027-02-15",
+    "url": "https://scholarshipunion.com/yangzhou-university-csc-scholarship-2027/",
+    "tags": [
+      "master",
+      "scholarship",
+      "fully funded"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "Scholarship Union (Fully Funded)",
+    "discovered_at": "2026-12-18",
+    "summary": "Yangzhou University CSC Scholarship 2027: fully funded master's and PhD study in China. Deadline 15 February 2027. Open to non-Chinese citizens. Apply online."
+  },
+  {
+    "id": "auto-1c2825214e1f",
+    "title": "TechLeaders Exchange Program 2027 in USA | Fully Funded",
+    "institution": "Scholarship Union",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "MSc / Direct PhD",
+    "funding": "Fully Funded / Stipend",
+    "deadline": "Check Portal",
+    "url": "https://scholarshipunion.com/techleaders-exchange-program/",
+    "tags": [
+      "fully funded"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "Scholarship Union (Fully Funded)",
+    "discovered_at": "2026-12-18",
+    "summary": "TechLeaders Exchange Program 2027: a seven-week U.S. exchange for tech professionals aged 25 to 40 from 16 countries. Check eligibility and apply online."
+  },
+  {
+    "id": "auto-329d75907ea0",
+    "title": "MEXT Teacher Training Scholarship 2027 in Japan | Fully Funded",
+    "institution": "Scholarship Union",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "MSc / Direct PhD",
+    "funding": "Fully Funded / Stipend",
+    "deadline": "Check Portal",
+    "url": "https://scholarshipunion.com/mext-teacher-training-scholarship-2027-japan/",
+    "tags": [
+      "scholarship",
+      "fully funded"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "Scholarship Union (Fully Funded)",
+    "discovered_at": "2026-12-18",
+    "summary": "MEXT Teacher Training Scholarship 2027: fully funded study in Japan for school teachers. Apply via your Japanese embassy, December to February. Learn how."
+  },
+  {
+    "id": "auto-f7113a2ed3e2",
+    "title": "Hans Rausing Scholarship 2027 in UK | Fully Funded",
+    "institution": "Scholarship Union",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "MSc / Direct PhD",
+    "funding": "Fully Funded / Stipend",
+    "deadline": "2027-02-10",
+    "url": "https://scholarshipunion.com/hans-rausing-scholarship-2027-uk/",
+    "tags": [
+      "scholarship",
+      "fully funded"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "Scholarship Union (Fully Funded)",
+    "discovered_at": "2026-12-18",
+    "summary": "Hans Rausing Scholarship 2027: fully funded PhD at Imperial College London. Deadline 10 February 2027. Open to new PhD applicants. See how to apply."
+  },
+  {
+    "id": "auto-ebb3cfe838f9",
+    "title": "China University of Geosciences Government Scholarship 2027 in China | Fully Funded",
+    "institution": "Scholarship Union",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "MSc / Direct PhD",
+    "funding": "Fully Funded / Stipend",
+    "deadline": "2027-02-28",
+    "url": "https://scholarshipunion.com/geosciences-government-scholarship-2027-china/",
+    "tags": [
+      "master",
+      "scholarship",
+      "fully funded"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "Scholarship Union (Fully Funded)",
+    "discovered_at": "2026-12-18",
+    "summary": "China University of Geosciences Government Scholarship 2027: fully funded Master's and PhD study in China. Deadline 28 February 2027. Open to non-Chinese citizens. Apply now."
+  },
+  {
+    "id": "auto-774dc64762f5",
+    "title": "USTC Fellowship in China 2027 | Fully Funded Scholarship in China",
+    "institution": "OpportunitiesCircle",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "MSc / Fellowship",
+    "funding": "Fully Funded / Stipend",
+    "deadline": "Check Portal",
+    "url": "https://www.opportunitiescircle.com/ustc-fellowship-in-china/",
+    "tags": [
+      "master",
+      "fellowship",
+      "scholarship",
+      "fully funded"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "OpportunitiesCircle (Fully Funded Scholarships & Fellowships)",
+    "discovered_at": "2026-12-18",
+    "summary": "Want to study in China? We have good news for you! The USTC Fellowship in China 2027 is an excellent opportunity for you. The University of Science and Technology of China (USTC) offers this fellowship for undergraduate, master’s, and doctoral programs to attract and support international students. The USTC scholarship in China 2027 is open […] The post USTC Fellowship in China 2027 | Fully Funded"
+  },
+  {
+    "id": "auto-b61f6db49b91",
+    "title": "Anthropic Claude Corps Fellowships 2027 in USA | Paid Fellowships",
+    "institution": "OpportunitiesCircle",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "MSc / Fellowship",
+    "funding": "Fully Funded / Stipend",
+    "deadline": "Check Portal",
+    "url": "https://www.opportunitiescircle.com/anthropic-claude-corps-fellowships/",
+    "tags": [
+      "fellowship"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "OpportunitiesCircle (Fully Funded Scholarships & Fellowships)",
+    "discovered_at": "2026-12-18",
+    "summary": "Applications are open for the Anthropic Claude Corps Fellowships 2027 in the USA. This paid fellowship program offers a fantastic opportunity for early-career individuals who want to use artificial intelligence for social impact. Claude Corps is a funded, 12-month fellowship that places fellows in non-profit organizations across the United States. Through this funded fellowship, participants will "
+  },
+  {
+    "id": "auto-6618add81cfd",
+    "title": "AIM Safety Fellowship 2027",
+    "institution": "OpportunityDesk",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "Fellowship / MSc",
+    "funding": "Fully Funded / Stipend",
+    "deadline": "2026-12-18",
+    "url": "https://opportunitydesk.org/2026/12/17/aim-safety-fellowship-2027/",
+    "tags": [
+      "fellowship"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "OpportunityDesk (Global Fellowships & Research Internships)",
+    "discovered_at": "2026-12-18",
+    "summary": "Deadline: December 18, 2026 Applications are open for the AIM Safety Fellowship 2027. This 3-month research program offers the opportunity to work alongside AI researchers and contribute to AI safety and security research. AIM Intelligence studies how AI systems fail and builds tools to improve their safety. Stinger tests for vulnerabilities, while Starfort monitors risks [...]"
+  },
+  {
+    "id": "auto-a73f13565df9",
+    "title": "Erasmus Mundus Scholarship 2027 – Applications Now Open for Fully Funded MSc in Geospatial Technologies - Global South Opportunities",
+    "institution": "Google News Scout",
+    "country": "Europe",
+    "track": "Europe",
+    "degree_type": "Direct PhD / Fellowship",
+    "funding": "Fully Funded / Stipend",
+    "deadline": "Check Portal",
+    "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9CcTRzdVBqVEd2dkU1QWt3YW9jalllQ2J6ejFCZUdaOHhXTFNYelJlbmR1UkhQWXJFdUkzV0cxNHdjRFFHRnhXRnc5OUlkUUJGOFpwdnJLTTRMV1o2QlREb3NHU09VaXlBT0xuQzBnRlFkdGs?oc=5",
+    "tags": [
+      "msc",
+      "scholarship",
+      "fully funded"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "Google News Scout (IMPRS / EPFL / ETH / KAUST / SINGA Calls)",
+    "discovered_at": "2026-12-18",
+    "summary": "Erasmus Mundus Scholarship 2027 – Applications Now Open for Fully Funded MSc in Geospatial Technologies Global South Opportunities"
+  },
+  {
+    "id": "auto-b8541dcb49e6",
+    "title": "10 Mistakes That Can Cost You a Fully Funded Erasmus Mundus Scholarship in 2027 - Global South Opportunities",
+    "institution": "Google News Scout",
+    "country": "Europe",
+    "track": "Europe",
+    "degree_type": "Direct PhD / Fellowship",
+    "funding": "Fully Funded / Stipend",
+    "deadline": "Check Portal",
+    "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFB6UGRCT3JMc2Fzdzd6OVZ3bXdOLXBUMmZONnNoQ1ZENnZzOE5WNmJsRVlrR3FUZXRJUGlxcGtXWmxJVlJ4ak5BdXhHMWcxYUhZMk9KTzg0Z05zMk5Idy00NS1RdERfSFlXVkRPU2RjSQ?oc=5",
+    "tags": [
+      "scholarship",
+      "fully funded"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "Google News Scout (IMPRS / EPFL / ETH / KAUST / SINGA Calls)",
+    "discovered_at": "2026-12-18",
+    "summary": "10 Mistakes That Can Cost You a Fully Funded Erasmus Mundus Scholarship in 2027 Global South Opportunities"
+  },
+  {
+    "id": "auto-6dd97e1c0f64",
+    "title": "2027/2029 Erasmus Mundus Master’s Scholarship in Journalism, Media and Globalisation (Fully Funded study in Europe) - Opportunities For Africans",
+    "institution": "Google News Scout",
+    "country": "Europe",
+    "track": "Europe",
+    "degree_type": "Direct PhD / Fellowship",
+    "funding": "Fully Funded / Stipend",
+    "deadline": "Check Portal",
+    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQd2JHMFZtNHllNlR1ai1mcDljR1cxSmo4NU9fTkkyZGxUVnJJY1VLNlNOQ24wZS1wWDRCbF8yMUF6YlUxOGczVDlIVDYzNlFqOXNZYVFMZ0ZLNUlmZjVpTmxFdkhoUDd3V0dRWDNGRHpaOWVnZkxMOFRvWUhrTnBma1o0TWNwUTctVXZaLXc2ak1fR3FONFl4QzJxQ19JdHZzV2c?oc=5",
+    "tags": [
+      "master",
+      "scholarship",
+      "fully funded"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "Google News Scout (IMPRS / EPFL / ETH / KAUST / SINGA Calls)",
+    "discovered_at": "2026-12-18",
+    "summary": "2027/2029 Erasmus Mundus Master’s Scholarship in Journalism, Media and Globalisation (Fully Funded study in Europe) Opportunities For Africans"
+  },
+  {
+    "id": "auto-ab8a79856db2",
+    "title": "Study abroad scholarships closing in December: Sydney, Europe, Singapore and US opportunities for Indian - The Times of India",
+    "institution": "Google News Scout",
+    "country": "Europe",
+    "track": "Europe",
+    "degree_type": "Direct PhD / Fellowship",
+    "funding": "Check Portal",
+    "deadline": "Check Portal",
+    "url": "https://news.google.com/rss/articles/CBMioAJBVV95cUxOYnJmU3QxazVXcVBRRllCeWYxZ0tqMnJxU0FGcm01cXItcExSRG5kMktWc0pteFNxWEFwTnNKYmlveFBfUV9PME5yOTRRU0R4U0hVbFdXMDBLYkZzQ253SGhkODRXWHFQQTFnY012QmR6a3llVTd5RWFzcVZiUzB2YjVkdmlUTndIRTlDWUh4SHVSWU9yNzRMTzUzYjRrUTk0cWxMMXIzNkNFcldtckRSZ1VhRWpiN2p3OEpIZ3oyWm9JNE1EUmdMM1NndGg4T2U5REJNNG1MdmxhQTIzLW1BYnRvRnhJRDlsNHJOT3pNekY0bTRmemFsenpOeDEyaENLZVozNWc4QjlnWmdDX3luaWJ2NkYtZXdfOWVkbFJfMnbSAaYCQVVfeXFMTk54bk1VeFZCNXRZbXFCckYzWE9rei1iVWRxLW5TcFZZSElHZEpCRUFpTktZaFYtMHVnNGs5Y0pHNHQwZUdadnFXNGlqU21Da0psaG1yODV6TTF6VHoxOFdzMVdGMEpNLVVBUmJENkNGdW5LV0NZc1ozOHI1VVdGTzRJZ3UzNWlweGNtRTRHcW55OUhoLThjWUFBTWpLM1BkMnJZWGlobU5pelJHdkFBNC1tZUgyenYwbWlEZG1mRjFuUUtOWWU2NGFuVGVDMl9NQ0dRMXFPNUdiMndHRjFRRm91LXUyYlNiZlRYR2ptaFMyRHNmTDdSZGdhdVNac1l5UW5zOGpUUkt2NmxWNEhvbF80THdHYksyckR5TWZEM0ljbll4Zy1B?oc=5",
+    "tags": [
+      "scholarship"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "Google News Scout (IMPRS / EPFL / ETH / KAUST / SINGA Calls)",
+    "discovered_at": "2026-12-18",
+    "summary": "Study abroad scholarships closing in December: Sydney, Europe, Singapore and US opportunities for Indian The Times of India"
+  },
+  {
+    "id": "auto-6f34e677c99f",
+    "title": "Two PhD students earn major National Science Foundation fellowships - University of Colorado Boulder",
+    "institution": "Google News Scout",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "MSc / Direct PhD",
+    "funding": "Fully Funded / Stipend",
+    "deadline": "Check Portal",
+    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPc3p2WmpUYmdlZnRYWHZYaWxQUGoyaVB6WFNyS0w1czJaQklEbm1EU1owSTk3NjBuaERpSV9HTTYxUWVHOEI1eTYwQ3Vkd3FOa25aVTJkaHVFdEtVM1pWeDQ0alhiaTY5ZFJHUXZwSFByd0NxOWhUSDJuaHNPNWU4RlZQZmNhYVdyQUVLX0ZOc0ZrOWRWQ0hUaFhPanB6VnBsbERNY0pkbkJ2UTQ?oc=5",
+    "tags": [
+      "fellowship"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "Google News Scout (Aerospace, Materials & Optics Fellowships)",
+    "discovered_at": "2026-12-18",
+    "summary": "Two PhD students earn major National Science Foundation fellowships University of Colorado Boulder"
+  },
+  {
     "id": "auto-67dbd9660db9",
     "title": "AIT RTG Scholarships 2027 in Thailand | Fully Funded",
     "institution": "Scholarship Union",
