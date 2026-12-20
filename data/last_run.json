@@ -1,7 +1,7 @@
 {
-  "last_run_utc": "2026-12-19 07:15 UTC",
-  "total_opportunities": 119,
-  "new_found_last_run": 10,
+  "last_run_utc": "2026-12-20 07:24 UTC",
+  "total_opportunities": 132,
+  "new_found_last_run": 13,
   "sources": [
     {
       "source": "Google News Scout (Aerospace, Materials & Optics Fellowships)",
@@ -13,7 +13,7 @@
       "source": "Google News Scout (IMPRS / EPFL / ETH / KAUST / SINGA Calls)",
       "status": "ok",
       "scanned": 25,
-      "new": 1
+      "new": 3
     },
     {
       "source": "Scholars4Dev (International Fully Funded MSc/PhD)",
@@ -25,13 +25,13 @@
       "source": "OpportunityDesk (Global Fellowships & Research Internships)",
       "status": "ok",
       "scanned": 10,
-      "new": 3
+      "new": 0
     },
     {
       "source": "OpportunitiesCircle (Fully Funded Scholarships & Fellowships)",
       "status": "ok",
       "scanned": 10,
-      "new": 1
+      "new": 2
     },
     {
       "source": "ScholarshipPositions (Engineering & Science)",
@@ -96,14 +96,14 @@
     {
       "source": "SPARRSO Bangladesh Notices",
       "status": "error",
-      "error": "HTTPSConnectionPool(host='sparrso.gov.bd', port=443): Max retries exceeded with url: /site/view/notices (Caused by ConnectTimeoutError(<HTTPSConnection(host='sparrso.gov.bd', port=443) at 0x7f6cb23af450>, 'Connection to sparrso.gov.bd timed out. (connect timeout=20)'))",
+      "error": "HTTPSConnectionPool(host='sparrso.gov.bd', port=443): Max retries exceeded with url: /site/view/notices (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1018)')))",
       "new": 0
     },
     {
       "source": "Scholarship Union (Fully Funded)",
       "status": "ok",
       "scanned": 10,
-      "new": 3
+      "new": 6
     },
     {
       "source": "Scholarship Union (Masters)",
