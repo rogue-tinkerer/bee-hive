@@ -1,31 +1,31 @@
 {
-  "last_run_utc": "2026-12-21 08:09 UTC",
-  "total_opportunities": 145,
-  "new_found_last_run": 13,
+  "last_run_utc": "2026-12-22 08:15 UTC",
+  "total_opportunities": 163,
+  "new_found_last_run": 18,
   "sources": [
     {
       "source": "Google News Scout (Aerospace, Materials & Optics Fellowships)",
       "status": "ok",
       "scanned": 25,
-      "new": 0
+      "new": 1
     },
     {
       "source": "Google News Scout (IMPRS / EPFL / ETH / KAUST / SINGA Calls)",
       "status": "ok",
       "scanned": 25,
-      "new": 2
+      "new": 1
     },
     {
       "source": "Scholars4Dev (International Fully Funded MSc/PhD)",
       "status": "ok",
       "scanned": 10,
-      "new": 0
+      "new": 2
     },
     {
       "source": "OpportunityDesk (Global Fellowships & Research Internships)",
-      "status": "error",
-      "error": "HTTPSConnectionPool(host='opportunitydesk.org', port=443): Read timed out. (read timeout=20)",
-      "new": 0
+      "status": "ok",
+      "scanned": 10,
+      "new": 5
     },
     {
       "source": "OpportunitiesCircle (Fully Funded Scholarships & Fellowships)",
@@ -96,32 +96,32 @@
     {
       "source": "SPARRSO Bangladesh Notices",
       "status": "error",
-      "error": "HTTPSConnectionPool(host='sparrso.gov.bd', port=443): Max retries exceeded with url: /site/view/notices (Caused by ConnectTimeoutError(<HTTPSConnection(host='sparrso.gov.bd', port=443) at 0x7f8f4c974050>, 'Connection to sparrso.gov.bd timed out. (connect timeout=20)'))",
+      "error": "HTTPSConnectionPool(host='sparrso.gov.bd', port=443): Max retries exceeded with url: /site/view/notices (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1018)')))",
       "new": 0
     },
     {
       "source": "Scholarship Union (Fully Funded)",
       "status": "ok",
       "scanned": 10,
-      "new": 6
+      "new": 7
     },
     {
       "source": "Scholarship Union (Masters)",
       "status": "ok",
       "scanned": 10,
-      "new": 1
+      "new": 0
     },
     {
       "source": "Scholarship Union (PhD)",
       "status": "ok",
       "scanned": 10,
-      "new": 1
+      "new": 0
     },
     {
       "source": "Scholarship Union (Fellowships)",
       "status": "ok",
       "scanned": 10,
-      "new": 1
+      "new": 0
     }
   ]
 }
