@@ -1,7 +1,7 @@
 {
-  "last_run_utc": "2026-12-22 08:15 UTC",
-  "total_opportunities": 163,
-  "new_found_last_run": 18,
+  "last_run_utc": "2026-12-23 08:05 UTC",
+  "total_opportunities": 179,
+  "new_found_last_run": 16,
   "sources": [
     {
       "source": "Google News Scout (Aerospace, Materials & Optics Fellowships)",
@@ -13,19 +13,19 @@
       "source": "Google News Scout (IMPRS / EPFL / ETH / KAUST / SINGA Calls)",
       "status": "ok",
       "scanned": 25,
-      "new": 1
+      "new": 2
     },
     {
       "source": "Scholars4Dev (International Fully Funded MSc/PhD)",
       "status": "ok",
       "scanned": 10,
-      "new": 2
+      "new": 0
     },
     {
       "source": "OpportunityDesk (Global Fellowships & Research Internships)",
-      "status": "ok",
-      "scanned": 10,
-      "new": 5
+      "status": "error",
+      "error": "HTTPSConnectionPool(host='opportunitydesk.org', port=443): Read timed out. (read timeout=20)",
+      "new": 0
     },
     {
       "source": "OpportunitiesCircle (Fully Funded Scholarships & Fellowships)",
@@ -103,13 +103,13 @@
       "source": "Scholarship Union (Fully Funded)",
       "status": "ok",
       "scanned": 10,
-      "new": 7
+      "new": 9
     },
     {
       "source": "Scholarship Union (Masters)",
       "status": "ok",
       "scanned": 10,
-      "new": 0
+      "new": 2
     },
     {
       "source": "Scholarship Union (PhD)",

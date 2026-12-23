@@ -1,5 +1,404 @@
 [
   {
+    "id": "auto-4f3d11aa7d63",
+    "title": "Surrey Future Leaders Scholarship 2027 in UK",
+    "institution": "Scholarship Union",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "MSc",
+    "funding": "Check Portal",
+    "deadline": "2027-01-08",
+    "url": "https://scholarshipunion.com/surrey-future-leaders-scholarship-2027/",
+    "tags": [
+      "scholarship"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "Scholarship Union (Masters)",
+    "discovered_at": "2026-12-23",
+    "summary": "Surrey Future Leaders Scholarship 2027: apply by 8 January 2027 for February entry if you are an eligible overseas student. Check the criteria."
+  },
+  {
+    "id": "auto-72174d36e8ed",
+    "title": "Manchester Humanities Studentship 2027 in UK | Fully Funded",
+    "institution": "Scholarship Union",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "MSc",
+    "funding": "Fully Funded / Stipend",
+    "deadline": "Check Portal",
+    "url": "https://scholarshipunion.com/manchester-humanities-studentship-2027-uk/",
+    "tags": [
+      "master",
+      "studentship",
+      "fully funded"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "Scholarship Union (Masters)",
+    "discovered_at": "2026-12-23",
+    "summary": "Manchester Humanities Studentship 2027 offers fully funded integrated master's and PhD study, with funding for all nationalities. Explore the options."
+  },
+  {
+    "id": "auto-020d6025a2ee",
+    "title": "MATS Summer 2027 in UK and USA | Fully Funded",
+    "institution": "Scholarship Union",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "MSc / Direct PhD",
+    "funding": "Fully Funded / Stipend",
+    "deadline": "2027-01-10",
+    "url": "https://scholarshipunion.com/mats-summer-2027/",
+    "tags": [
+      "fully funded"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "Scholarship Union (Fully Funded)",
+    "discovered_at": "2026-12-23",
+    "summary": "MATS Summer 2027 is fully funded. Apply by 10 January 2027 if you are an experienced researcher or policy practitioner. Explore the details."
+  },
+  {
+    "id": "auto-57d673a2750c",
+    "title": "APNG Camp 2027 in Malaysia | Fully Funded",
+    "institution": "Scholarship Union",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "MSc / Direct PhD",
+    "funding": "Fully Funded / Stipend",
+    "deadline": "2027-01-04",
+    "url": "https://scholarshipunion.com/apng-camp-2027-malaysia/",
+    "tags": [
+      "fellowship",
+      "fully funded"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "Scholarship Union (Fully Funded)",
+    "discovered_at": "2026-12-23",
+    "summary": "APNG Camp 2027 fellowship applications close 4 January 2027. Applicants should be from the Asia-Pacific region. Explore the details and apply."
+  },
+  {
+    "id": "auto-a895b6beed62",
+    "title": "IVF Fellowship 2027 in Azerbaijan | Fully Funded",
+    "institution": "Scholarship Union",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "MSc / Direct PhD",
+    "funding": "Fully Funded / Stipend",
+    "deadline": "2027-03-15",
+    "url": "https://scholarshipunion.com/ivf-fellowship-2027/",
+    "tags": [
+      "fellowship",
+      "fully funded"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "Scholarship Union (Fully Funded)",
+    "discovered_at": "2026-12-23",
+    "summary": "IVF Fellowship 2027 offers fully funded seats in Azerbaijan. Apply by 15 March 2027 if you are aged 16–45. Explore the fellowship and funding options."
+  },
+  {
+    "id": "auto-f23eb8ac2b05",
+    "title": "Leeds Media and Communication PhD Scholarship 2027 in UK | Fully Funded",
+    "institution": "Scholarship Union",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "MSc / Direct PhD",
+    "funding": "Fully Funded / Stipend",
+    "deadline": "2027-03-17",
+    "url": "https://scholarshipunion.com/leeds-media-and-communication-phd-scholarship-2027/",
+    "tags": [
+      "scholarship",
+      "fully funded"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "Scholarship Union (Fully Funded)",
+    "discovered_at": "2026-12-23",
+    "summary": "Leeds Media and Communication PhD Scholarship 2027 is fully funded. Apply by 17 March 2027; open to UK and international candidates. Explore the details."
+  },
+  {
+    "id": "auto-975684ea75e3",
+    "title": "NTNU Marine Bioacoustics PhD Position 2027 in Norway | Fully Funded",
+    "institution": "Scholarship Union",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "MSc / Direct PhD",
+    "funding": "Fully Funded / Stipend",
+    "deadline": "2027-01-31",
+    "url": "https://scholarshipunion.com/ntnu-marine-bioacoustics-phd-position-2027/",
+    "tags": [
+      "fully funded"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "Scholarship Union (Fully Funded)",
+    "discovered_at": "2026-12-23",
+    "summary": "NTNU Marine Bioacoustics PhD Position 2027 is fully funded and open to all nationalities. Deadline: 31 January 2027. Check eligibility and apply."
+  },
+  {
+    "id": "auto-655f641257ff",
+    "title": "EPS Václav Havel EMJM Programme 2027 in Europe | Fully Funded",
+    "institution": "Scholarship Union",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "MSc / Direct PhD",
+    "funding": "Fully Funded / Stipend",
+    "deadline": "Check Portal",
+    "url": "https://scholarshipunion.com/eps-vaclav-havel-emjm-programme-2027-europe/",
+    "tags": [
+      "scholarship",
+      "fully funded"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "Scholarship Union (Fully Funded)",
+    "discovered_at": "2026-12-23",
+    "summary": "EPS Václav Havel EMJM Programme 2027 offers fully funded Programme Country scholarships and Partner Country scholarships. Check eligibility and funding details before applying."
+  },
+  {
+    "id": "auto-133d0fcd193a",
+    "title": "BNU CSC Scholarship 2027 in China | Fully Funded",
+    "institution": "Scholarship Union",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "MSc / Direct PhD",
+    "funding": "Fully Funded / Stipend",
+    "deadline": "2027-03-31",
+    "url": "https://scholarshipunion.com/bnu-csc-scholarship-2027-china/",
+    "tags": [
+      "master",
+      "scholarship",
+      "fully funded"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "Scholarship Union (Fully Funded)",
+    "discovered_at": "2026-12-23",
+    "summary": "BNU CSC Scholarship 2027 is fully funded for international master's and PhD applicants. Deadline: 31 March 2027. Explore eligibility and apply."
+  },
+  {
+    "id": "auto-be3ce6c1c8c6",
+    "title": "University of Reading Felix Scholarship 2027 in UK | Fully Funded",
+    "institution": "Scholarship Union",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "MSc / Direct PhD",
+    "funding": "Fully Funded / Stipend",
+    "deadline": "2027-01-28",
+    "url": "https://scholarshipunion.com/university-of-reading-felix-scholarship-2027/",
+    "tags": [
+      "scholarship",
+      "fully funded"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "Scholarship Union (Fully Funded)",
+    "discovered_at": "2026-12-23",
+    "summary": "University of Reading Felix Scholarship 2027 is fully funded for eligible Indian and developing-country students. Deadline: 28 January 2027. Check your eligibility."
+  },
+  {
+    "id": "auto-c1ee488b2b85",
+    "title": "IMPRS EvolBio PhD Position 2027 in Germany | Fully Funded",
+    "institution": "Scholarship Union",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "MSc / Direct PhD",
+    "funding": "Fully Funded / Stipend",
+    "deadline": "2027-01-10",
+    "url": "https://scholarshipunion.com/imprs-evolbio-phd-position-2027-germany/",
+    "tags": [
+      "master",
+      "fully funded"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Optional",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "Scholarship Union (Fully Funded)",
+    "discovered_at": "2026-12-23",
+    "summary": "IMPRS EvolBio PhD Position 2027 is fully funded. Apply by 10 January 2027 with a relevant master's degree or diploma. Explore the requirements."
+  },
+  {
+    "id": "auto-17394a77dda6",
+    "title": "MEXT Teachers Training Student Scholarship 2027 in Japan",
+    "institution": "OpportunitiesCircle",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "MSc / Fellowship",
+    "funding": "Fully Funded / Stipend",
+    "deadline": "Check Portal",
+    "url": "https://www.opportunitiescircle.com/mext-teachers-training-student-scholarship-in-japan/",
+    "tags": [
+      "scholarship",
+      "fully funded"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "OpportunitiesCircle (Fully Funded Scholarships & Fellowships)",
+    "discovered_at": "2026-12-23",
+    "summary": "Are you looking for a chance to get international experience for free? Then you are at the right place. Opportunities Circle is here with the MEXT Teachers Training Student Scholarship in Japan. The MEXT Teachers Training Student Scholarship 2027 is a fully funded scholarship for international students. The Government of Japan offers this amazing opportunity. […] The post MEXT Teachers Training St"
+  },
+  {
+    "id": "auto-df09e865ca3a",
+    "title": "MATS Summer 2027 Fellowship in USA | Fully Funded",
+    "institution": "OpportunitiesCircle",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "MSc / Fellowship",
+    "funding": "Fully Funded / Stipend",
+    "deadline": "Check Portal",
+    "url": "https://www.opportunitiescircle.com/mats-summer-fellowship-in-usa/",
+    "tags": [
+      "fellowship",
+      "fully funded"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "OpportunitiesCircle (Fully Funded Scholarships & Fellowships)",
+    "discovered_at": "2026-12-23",
+    "summary": "Are you interested in artificial intelligence, AI safety, machine learning, or reducing the risks of advanced AI systems? Then the MATS Summer 2027 Fellowship in USA is an excellent opportunity to gain research experience in this emerging field. This fully funded fellowship in USA invites researchers from different academic and professional backgrounds to work on […] The post MATS Summer 2027 Fell"
+  },
+  {
+    "id": "auto-dd8caf27c6f3",
+    "title": "EMILDAI Erasmus Mundus Scholarships 2027–2029: Fully Funded Master's Opportunities with €1,400 Monthly Stipend - Global South Opportunities",
+    "institution": "Google News Scout",
+    "country": "Europe",
+    "track": "Europe",
+    "degree_type": "Direct PhD / Fellowship",
+    "funding": "Fully Funded / Stipend",
+    "deadline": "Check Portal",
+    "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9jZWFtY0hJbzd5a2trWTdJMWxUQ01YUkUyZER6QmdBNWZONm9HM2RxYWpCU2poeURrUUlRT0FsVUstdVJSTG80VjU3dGZuWGpDemhZSWpyQTFmR3RHSXAzOHRsY3hRazRTZXZ0WQ?oc=5",
+    "tags": [
+      "master",
+      "scholarship",
+      "fully funded"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "Google News Scout (IMPRS / EPFL / ETH / KAUST / SINGA Calls)",
+    "discovered_at": "2026-12-23",
+    "summary": "EMILDAI Erasmus Mundus Scholarships 2027–2029: Fully Funded Master's Opportunities with €1,400 Monthly Stipend Global South Opportunities"
+  },
+  {
+    "id": "auto-25ee14b4c10a",
+    "title": "UGC congratulates 159 Erasmus Mundus scholarship recipients - New Age BD",
+    "institution": "Google News Scout",
+    "country": "Europe",
+    "track": "Europe",
+    "degree_type": "Direct PhD / Fellowship",
+    "funding": "Check Portal",
+    "deadline": "Check Portal",
+    "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFB0V3IxcDhlazRLVllsX1I4WFd0RHktRGxNVE1tbFJhSWJfTi00U3lPcWxIU1E0RmJPVGVMbEV6SWVoSUVTRjlkbGEyR3hyWDEwLUVnNF91YUx5eDczaTQ3dQ?oc=5",
+    "tags": [
+      "scholarship"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "Google News Scout (IMPRS / EPFL / ETH / KAUST / SINGA Calls)",
+    "discovered_at": "2026-12-23",
+    "summary": "UGC congratulates 159 Erasmus Mundus scholarship recipients New Age BD"
+  },
+  {
+    "id": "auto-f92eae58f8b3",
+    "title": "Mechanical and Aerospace Graduate Fellowship Honors the Legacy of Pioneering Faculty - Illinois Institute of Technology",
+    "institution": "Google News Scout",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "MSc / Direct PhD",
+    "funding": "Fully Funded / Stipend",
+    "deadline": "Check Portal",
+    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNZE1nRGNNZFp6dmZ2eGRpalV0UklGUHZyV3g3V0Q3VTJzaFpOTDFNWkRUWk1VVlU2OUpBaHhid3RDa243dXdlT2JLUE5RVXN2bjNLWkZTRTRjNUlHcld4RkRzekszYThqZFBiRlhUWE1Xclg2RTMyOXF4b0ZsNENjMXEwXzdLak5Gcy12WWpBY21EZXQyTVpDNzB1dHlHLXVRc2xzMg?oc=5",
+    "tags": [
+      "aerospace",
+      "fellowship"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "Google News Scout (Aerospace, Materials & Optics Fellowships)",
+    "discovered_at": "2026-12-23",
+    "summary": "Mechanical and Aerospace Graduate Fellowship Honors the Legacy of Pioneering Faculty Illinois Institute of Technology"
+  },
+  {
     "id": "auto-c228e25bc0fe",
     "title": "AFSEE Fellowship 2027 Worldwide | Fully Funded",
     "institution": "Scholarship Union",
