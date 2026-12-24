@@ -1,5 +1,276 @@
 [
   {
+    "id": "auto-9af9e73e804a",
+    "title": "ANU Fenner PhD Scholarship 2027 in Australia | Paid",
+    "institution": "Scholarship Union",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "Direct PhD",
+    "funding": "Fully Funded / Stipend",
+    "deadline": "Check Portal",
+    "url": "https://scholarshipunion.com/anu-fenner-phd-scholarship-2027-australia/",
+    "tags": [
+      "scholarship"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "Scholarship Union (PhD)",
+    "discovered_at": "2026-12-24",
+    "summary": "ANU Fenner PhD Scholarship supports domestic and international PhD students with a stipend. Applications are open all year. Check eligibility."
+  },
+  {
+    "id": "auto-a30e6ed5d86e",
+    "title": "St Andrews Global Fellowship 2027–28 in the UK | Fully Funded",
+    "institution": "Scholarship Union",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "MSc / Direct PhD",
+    "funding": "Fully Funded / Stipend",
+    "deadline": "2027-03-01",
+    "url": "https://scholarshipunion.com/st-andrews-global-fellowship-2027-28/",
+    "tags": [
+      "fellowship",
+      "fully funded"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "Scholarship Union (Fully Funded)",
+    "discovered_at": "2026-12-24",
+    "summary": "St Andrews Global Fellowship 2027 closes 1 March 2027. Scholars with a doctorate and overseas research employment can apply. Explore the details."
+  },
+  {
+    "id": "auto-ca56cdbb4395",
+    "title": "Rochester iScholar Summer Programme 2027 in USA | Fully Funded",
+    "institution": "Scholarship Union",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "MSc / Direct PhD",
+    "funding": "Fully Funded / Stipend",
+    "deadline": "2027-01-08",
+    "url": "https://scholarshipunion.com/rochester-ischolar-summer-programme-2027/",
+    "tags": [
+      "master",
+      "fully funded"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "Scholarship Union (Fully Funded)",
+    "discovered_at": "2026-12-24",
+    "summary": "Rochester iScholar Summer Programme 2027: Apply by January 8, 2027 for chemistry research as an undergraduate, master's student or recent graduate."
+  },
+  {
+    "id": "auto-1163f929b798",
+    "title": "Imperial Lee Family Scholarships 2027 in UK | Fully Funded",
+    "institution": "Scholarship Union",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "MSc / Direct PhD",
+    "funding": "Fully Funded / Stipend",
+    "deadline": "2027-01-11",
+    "url": "https://scholarshipunion.com/imperial-lee-family-scholarships/",
+    "tags": [
+      "scholarship",
+      "fully funded"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "Scholarship Union (Fully Funded)",
+    "discovered_at": "2026-12-24",
+    "summary": "Imperial Lee Family Scholarship 2027 is fully funded. Apply by 11 January 2027; eligible applicants reside in mainland China or Hong Kong. Learn more."
+  },
+  {
+    "id": "auto-3bbab5e24bbc",
+    "title": "EU-CONEXUS Marine Biotechnology Scholarship 2027 in Europe | Fully Funded",
+    "institution": "Scholarship Union",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "MSc / Direct PhD",
+    "funding": "Fully Funded / Stipend",
+    "deadline": "2027-01-31",
+    "url": "https://scholarshipunion.com/eu-conexus-marine-biotechnology-scholarship-2027/",
+    "tags": [
+      "scholarship",
+      "fully funded"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "Scholarship Union (Fully Funded)",
+    "discovered_at": "2026-12-24",
+    "summary": "EU-CONEXUS Marine Biotechnology Scholarship 2027: first-call deadline 31 January 2027. Open to graduates from all countries. Check eligibility."
+  },
+  {
+    "id": "auto-f26466eee2ca",
+    "title": "Maria Petrou PhD Scholarship for Women 2027 in UK | Fully Funded",
+    "institution": "Scholarship Union",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "MSc / Direct PhD",
+    "funding": "Fully Funded / Stipend",
+    "deadline": "2027-03-01",
+    "url": "https://scholarshipunion.com/maria-petrou-phd-scholarship-for-women-2027/",
+    "tags": [
+      "scholarship",
+      "fully funded"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "Scholarship Union (Fully Funded)",
+    "discovered_at": "2026-12-24",
+    "summary": "Maria Petrou PhD Scholarship for Women 2027 is fully funded. Apply for a PhD by 1 March 2027; applicants of any nationality can be considered. Find out more."
+  },
+  {
+    "id": "auto-d5feb99b8d85",
+    "title": "TIIP Internship Program 2027 in Taiwan | Fully Funded",
+    "institution": "Scholarship Union",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "MSc / Direct PhD",
+    "funding": "Fully Funded / Stipend",
+    "deadline": "Check Portal",
+    "url": "https://scholarshipunion.com/tiip-internship-program-2027-in-taiwan/",
+    "tags": [
+      "research intern",
+      "fully funded"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "Scholarship Union (Fully Funded)",
+    "discovered_at": "2026-12-24",
+    "summary": "TIIP Internship Program offers overseas students a research internship. Apply by 15th Jan. Explore eligibility and benefits."
+  },
+  {
+    "id": "auto-70ae613f89c8",
+    "title": "IMPRS PhD Position 2027 in Germany | Fully Funded",
+    "institution": "Scholarship Union",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "MSc / Direct PhD",
+    "funding": "Fully Funded / Stipend",
+    "deadline": "2027-01-05",
+    "url": "https://scholarshipunion.com/imprs-phd-position-2027-germany/",
+    "tags": [
+      "fully funded"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "Scholarship Union (Fully Funded)",
+    "discovered_at": "2026-12-24",
+    "summary": "IMPRS PhD Position 2027 is fully funded. Apply by 5 January 2027; qualified candidates from all countries are welcome. Check the requirements."
+  },
+  {
+    "id": "auto-9b4d446e15dd",
+    "title": "Dubai Business Associates Leadership Programme 2027 in UAE | Fully Funded",
+    "institution": "Scholarship Union",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "MSc / Direct PhD",
+    "funding": "Fully Funded / Stipend",
+    "deadline": "2027-02-21",
+    "url": "https://scholarshipunion.com/dubai-business-associates-leadership-programme/",
+    "tags": [
+      "fully funded"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "Scholarship Union (Fully Funded)",
+    "discovered_at": "2026-12-24",
+    "summary": "Dubai Business Associates Leadership Programme 2027 is fully funded for ambitious professionals. Early bird: 21 February 2027. Explore how to apply."
+  },
+  {
+    "id": "auto-84d0f49efea3",
+    "title": "Imperial Inspires Scholarship 2027 in UK",
+    "institution": "OpportunitiesCircle",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "MSc / Fellowship",
+    "funding": "Check Portal",
+    "deadline": "Check Portal",
+    "url": "https://www.opportunitiescircle.com/imperial-inspires-scholarship-in-uk/",
+    "tags": [
+      "scholarship"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "OpportunitiesCircle (Fully Funded Scholarships & Fellowships)",
+    "discovered_at": "2026-12-24",
+    "summary": "Good news for all those looking to study in UK. The Imperial Inspires Scholarship 2027 is an excellent opportunity for international students who want to pursue higher education at Imperial College London. This funded scholarship in UK provides financial support to outstanding international students applying for undergraduate and selected postgraduate taught programs. For autumn 2027 […] The post "
+  },
+  {
+    "id": "auto-2b5f156ae6ed",
+    "title": "Two aerospace Ph.D. students awarded donor-funded fellowships - Texas A&M University",
+    "institution": "Google News Scout",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "MSc / Direct PhD",
+    "funding": "Fully Funded / Stipend",
+    "deadline": "Check Portal",
+    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPdkYyNi03d2tweWFVcEw5ckRXOGlZQ2VBMGJaMTZVRGxPWGR0bWhJWXRZaTZNUUhMUVVrbFp3NXpXWUEzUjdORm80NEtXdXJOUkdFYUxTX2VSdnlUNnZRWi1uTldVa3hzVktlTnhtNHRqcEo1T0ZkZlY4MmlvMlBUSG1XTjZSZEZVaFV6MHQxUDdXeFUtX1RnSDMzcmxXTlFqcjF2LWlGa0EzNVltM0V2WQ?oc=5",
+    "tags": [
+      "aerospace",
+      "fellowship"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "Google News Scout (Aerospace, Materials & Optics Fellowships)",
+    "discovered_at": "2026-12-24",
+    "summary": "Two aerospace Ph.D. students awarded donor-funded fellowships Texas A&M University"
+  },
+  {
     "id": "auto-4f3d11aa7d63",
     "title": "Surrey Future Leaders Scholarship 2027 in UK",
     "institution": "Scholarship Union",
