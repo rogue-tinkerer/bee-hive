@@ -1,5 +1,347 @@
 [
   {
+    "id": "auto-da5b4ff3f002",
+    "title": "Imperial Excellence Scholarship 2027 in UK",
+    "institution": "Scholarship Union",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "MSc",
+    "funding": "Check Portal",
+    "deadline": "Check Portal",
+    "url": "https://scholarshipunion.com/imperial-excellence-scholarship-2027/",
+    "tags": [
+      "master",
+      "scholarship"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "Scholarship Union (Masters)",
+    "discovered_at": "2026-12-25",
+    "summary": "Imperial Excellence Scholarship 2027 offers MBA and master's funding for prospective students. Check eligibility and programme deadlines."
+  },
+  {
+    "id": "auto-8842d21a9c5a",
+    "title": "SBW Berlin Scholarship 2027 in Germany | Fully Funded",
+    "institution": "Scholarship Union",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "MSc",
+    "funding": "Fully Funded / Stipend",
+    "deadline": "Check Portal",
+    "url": "https://scholarshipunion.com/sbw-berlin-scholarship-germany/",
+    "tags": [
+      "scholarship",
+      "fully funded"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "Scholarship Union (Masters)",
+    "discovered_at": "2026-12-25",
+    "summary": "SBW Berlin Scholarship supports international students with living costs and accommodation in Germany. Check eligibility and how to apply."
+  },
+  {
+    "id": "auto-1daaafde98e2",
+    "title": "GIST Undergraduate Scholarship 2027 in South Korea | Fully Funded",
+    "institution": "Scholarship Union",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "MSc / Direct PhD",
+    "funding": "Fully Funded / Stipend",
+    "deadline": "2027-01-29",
+    "url": "https://scholarshipunion.com/gist-undergraduate-scholarship-2027/",
+    "tags": [
+      "scholarship",
+      "fully funded"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "Scholarship Union (Fully Funded)",
+    "discovered_at": "2026-12-25",
+    "summary": "GIST Undergraduate Scholarship 2027 applications close on 29 January 2027. Explore eligibility for undergraduate study and how to apply."
+  },
+  {
+    "id": "auto-9a063c3d2add",
+    "title": "Open University PhD Studentship 2027 in UK | Fully Funded",
+    "institution": "Scholarship Union",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "MSc / Direct PhD",
+    "funding": "Fully Funded / Stipend",
+    "deadline": "2027-02-28",
+    "url": "https://scholarshipunion.com/open-university-phd-studentship-2027-uk/",
+    "tags": [
+      "studentship",
+      "fully funded"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "Scholarship Union (Fully Funded)",
+    "discovered_at": "2026-12-25",
+    "summary": "Open University PhD Studentship 2027 includes a fully funded award. The AHRC Doctoral Focal Award – A Golden Thread deadline is 28 February 2027. Home and international students can apply to one listing."
+  },
+  {
+    "id": "auto-d7b3cc308536",
+    "title": "Global Peace Summit 2027 in UK | Fully Funded",
+    "institution": "Scholarship Union",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "MSc / Direct PhD",
+    "funding": "Fully Funded / Stipend",
+    "deadline": "2027-02-20",
+    "url": "https://scholarshipunion.com/global-peace-summit-2027-uk/",
+    "tags": [
+      "fully funded"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "Scholarship Union (Fully Funded)",
+    "discovered_at": "2026-12-25",
+    "summary": "Global Peace Summit 2027 offers fully funded places. Apply by 20 February 2027; students, young professionals and community leaders can apply. Learn more."
+  },
+  {
+    "id": "auto-751b1b99f5b8",
+    "title": "Summer Scholars Program 2027 in USA | Fully Funded",
+    "institution": "Scholarship Union",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "MSc / Direct PhD",
+    "funding": "Fully Funded / Stipend",
+    "deadline": "2027-02-19",
+    "url": "https://scholarshipunion.com/summer-scholars-program/",
+    "tags": [
+      "fellowship",
+      "fully funded"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "Scholarship Union (Fully Funded)",
+    "discovered_at": "2026-12-25",
+    "summary": "Smith Summer Scholars Programme 2027 is for undergraduates. Apply by 19 February 2027 for a $3,600 fellowship. See eligibility and application details."
+  },
+  {
+    "id": "auto-e319fe23eb0e",
+    "title": "Think Big Scholarships 2027 at University of Bristol | Study in UK",
+    "institution": "OpportunitiesCircle",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "MSc / Fellowship",
+    "funding": "Check Portal",
+    "deadline": "Check Portal",
+    "url": "https://www.opportunitiescircle.com/think-big-scholarships-in-uk/",
+    "tags": [
+      "scholarship"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "OpportunitiesCircle (Fully Funded Scholarships & Fellowships)",
+    "discovered_at": "2026-12-25",
+    "summary": "The University of Bristol is offering Think Big Scholarships for international students to pursue higher education in the United Kingdom. Applications are now open for the academic year 2027. Think Big awards are offered for international students to study undergraduate and postgraduate programs at the University of Bristol. Studying at the University of Bristol will […] The post Think Big Scholar"
+  },
+  {
+    "id": "auto-8a37d68edccf",
+    "title": "FuSEP Summer Exchange Program in China 2027 | Fully Funded",
+    "institution": "OpportunitiesCircle",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "MSc / Fellowship",
+    "funding": "Fully Funded / Stipend",
+    "deadline": "Check Portal",
+    "url": "https://www.opportunitiescircle.com/fusep-summer-exchange-program-in-china/",
+    "tags": [
+      "fully funded"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "OpportunitiesCircle (Fully Funded Scholarships & Fellowships)",
+    "discovered_at": "2026-12-25",
+    "summary": "Opportunities Circle is here with another exciting opportunity! The FuSEP Summer Exchange Program 2027 in China is currently accepting applications. This fully funded exchange program in China is an exciting opportunity for all young scientists from around the world. The Future Scientist Exchange Program (FuSEP) is an initiative of the USTC in China that allows […] The post FuSEP Summer Exchange P"
+  },
+  {
+    "id": "auto-64137ada6cde",
+    "title": "BlueDot Impact Deep Field Fellowship 2027 (Funded trip to San Francisco + $10,000 stipend)",
+    "institution": "OpportunityDesk",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "Fellowship / MSc",
+    "funding": "Fully Funded / Stipend",
+    "deadline": "2027-01-24",
+    "url": "https://opportunitydesk.org/2026/12/25/bluedot-impact-deep-field-fellowship-2027/",
+    "tags": [
+      "fellowship"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "OpportunityDesk (Global Fellowships & Research Internships)",
+    "discovered_at": "2026-12-25",
+    "summary": "Deadline: January 24, 2027 Applications for the BlueDot Impact Deep Field Fellowship 2027 are now open. AI companies are trying to build machines that are more capable than all humans at all tasks. If they succeed, it will be the most transformative thing that has ever happened to our species. It could lead to a [...]"
+  },
+  {
+    "id": "auto-05f8b3686f8f",
+    "title": "Constellations Fellowship Spring 2027 ($1,000 stipend)",
+    "institution": "OpportunityDesk",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "Fellowship / MSc",
+    "funding": "Fully Funded / Stipend",
+    "deadline": "2027-01-03",
+    "url": "https://opportunitydesk.org/2026/12/25/constellations-fellowship-spring-2027/",
+    "tags": [
+      "fellowship"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "OpportunityDesk (Global Fellowships & Research Internships)",
+    "discovered_at": "2026-12-25",
+    "summary": "Deadline: January 3, 2027 Applications for the Constellations Fellowship Spring 2027 are open. The Constellations Fellowship offers 12-14 weeks of 100% remote, entry-level career experience in the field of climate change. Fellows gain real-life, hands-on professional development and career-building skills. They are fostering the next generation of climate leaders by connecting students and recent "
+  },
+  {
+    "id": "auto-5826ac303969",
+    "title": "Physical AI Fellowship 2027 for Startups",
+    "institution": "OpportunityDesk",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "Fellowship / MSc",
+    "funding": "Fully Funded / Stipend",
+    "deadline": "2027-01-29",
+    "url": "https://opportunitydesk.org/2026/12/25/physical-ai-fellowship-2027/",
+    "tags": [
+      "robotics",
+      "fellowship"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "OpportunityDesk (Global Fellowships & Research Internships)",
+    "discovered_at": "2026-12-25",
+    "summary": "Deadline: January 29, 2027 Applications are invited for the Physical AI Fellowship 2027. The Physical AI Fellowship, powered by AWS, NVIDIA, and MassRobotics, is an 8-week virtual program designed to accelerate high-potential startups at the intersection of robotics and physical AI. Fellows gain access to experts from AWS science and engineering, AWS compute and cloud [...]"
+  },
+  {
+    "id": "auto-31c684f35838",
+    "title": "Elevate Africa Fellowship 2027 for African Professionals",
+    "institution": "OpportunityDesk",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "Fellowship / MSc",
+    "funding": "Fully Funded / Stipend",
+    "deadline": "2027-01-03",
+    "url": "https://opportunitydesk.org/2026/12/25/elevate-africa-fellowship-2027/",
+    "tags": [
+      "fellowship"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "OpportunityDesk (Global Fellowships & Research Internships)",
+    "discovered_at": "2026-12-25",
+    "summary": "Deadline: January 3, 2027 Applications are open for the Elevate Africa Fellowship 2027. The Elevate Africa Fellowship (EAF) is a prestigious mid‑career pan‑African leadership program for professionals with a sustained track record of driving positive change across Africa. Designed for mid-career leaders with at least 10 years of experience, EAF helps fellows refine leadership capabilities [...]"
+  },
+  {
+    "id": "auto-25633a060c4e",
+    "title": "3 UCF Students Participate in Prestigious Department of Defense Fellowship - University of Central Florida",
+    "institution": "Google News Scout",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "MSc / Direct PhD",
+    "funding": "Fully Funded / Stipend",
+    "deadline": "Check Portal",
+    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNQzhubmk3d1ZEenVBN3JQZ29MQ2J6djA4STZ4ck5Vc0Zlc3RYTm1FcmV1anozcnQxSnI5eURxR1B4ZkhuWE53NDItZW9ycDE4VGR1UTZtaTdlWnh4dTlqc0sxQ3FteXRIQXpnTWN3MHhyVDBjSWowQmRtcHBlWlVoNHlLTkJ1ZV96WDdvLUhaLVZHM1pLbUl5dkFJaDFNUFQzS3c?oc=5",
+    "tags": [
+      "fellowship"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "Google News Scout (Aerospace, Materials & Optics Fellowships)",
+    "discovered_at": "2026-12-25",
+    "summary": "3 UCF Students Participate in Prestigious Department of Defense Fellowship University of Central Florida"
+  },
+  {
+    "id": "auto-f13c21ea64f7",
+    "title": "Farbin Fayza Receives Graduate Student Summer Fellowship from the Institute for Global Sustainability - Boston University",
+    "institution": "Google News Scout",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "MSc / Direct PhD",
+    "funding": "Fully Funded / Stipend",
+    "deadline": "Check Portal",
+    "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOYUJzOUJVNHpmeUZlTXNfNVNUVTIxMElqNlQxZkcwWXNBMzVOaS1RSVlMMWtNU19FcEEyRkJSb2J3cDlzNG1WU2FCYVZRc2k3aFFIV2pLeDlUcE9IUGhvRi1ENHFBeURlX3Vpa1RnMGdndnVkcHFnSGw3aDdCTENEejRremkyRmEyU2tsSzNQVDJxQUZQeGlmeHJHcFBXZnlCUlBtdlY4TnV6Y2VJVnZuRGN3Unk2WnJCSGNZUWJpNUJyd192emRHTnRsNUdXSmczUzJtN3VGSHdBUQ?oc=5",
+    "tags": [
+      "fellowship"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "Google News Scout (Aerospace, Materials & Optics Fellowships)",
+    "discovered_at": "2026-12-25",
+    "summary": "Farbin Fayza Receives Graduate Student Summer Fellowship from the Institute for Global Sustainability Boston University"
+  },
+  {
     "id": "auto-9af9e73e804a",
     "title": "ANU Fenner PhD Scholarship 2027 in Australia | Paid",
     "institution": "Scholarship Union",
