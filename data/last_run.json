@@ -1,13 +1,13 @@
 {
-  "last_run_utc": "2026-12-25 08:22 UTC",
-  "total_opportunities": 204,
-  "new_found_last_run": 14,
+  "last_run_utc": "2026-12-26 07:59 UTC",
+  "total_opportunities": 208,
+  "new_found_last_run": 4,
   "sources": [
     {
       "source": "Google News Scout (Aerospace, Materials & Optics Fellowships)",
       "status": "ok",
       "scanned": 25,
-      "new": 2
+      "new": 1
     },
     {
       "source": "Google News Scout (IMPRS / EPFL / ETH / KAUST / SINGA Calls)",
@@ -25,13 +25,13 @@
       "source": "OpportunityDesk (Global Fellowships & Research Internships)",
       "status": "ok",
       "scanned": 10,
-      "new": 4
+      "new": 0
     },
     {
       "source": "OpportunitiesCircle (Fully Funded Scholarships & Fellowships)",
       "status": "ok",
-      "scanned": 10,
-      "new": 2
+      "scanned": 0,
+      "new": 0
     },
     {
       "source": "ScholarshipPositions (Engineering & Science)",
@@ -78,7 +78,7 @@
     {
       "source": "DAAD Scholarship Database",
       "status": "error",
-      "error": "403 Client Error: Forbidden for url: https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/",
+      "error": "HTTPSConnectionPool(host='www2.daad.de', port=443): Max retries exceeded with url: /deutschland/stipendium/datenbank/en/21148-scholarship-database/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www2.daad.de', port=443) at 0x7f5b59f49f10>, 'Connection to www2.daad.de timed out. (connect timeout=20)'))",
       "new": 0
     },
     {
@@ -103,13 +103,13 @@
       "source": "Scholarship Union (Fully Funded)",
       "status": "ok",
       "scanned": 10,
-      "new": 4
+      "new": 3
     },
     {
       "source": "Scholarship Union (Masters)",
       "status": "ok",
       "scanned": 10,
-      "new": 2
+      "new": 0
     },
     {
       "source": "Scholarship Union (PhD)",
