@@ -1,5 +1,255 @@
 [
   {
+    "id": "auto-2b74417decbf",
+    "title": "TMU Graduate Scholarships 2027 in Taiwan",
+    "institution": "Scholarship Union",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "MSc",
+    "funding": "Check Portal",
+    "deadline": "2027-01-27",
+    "url": "https://scholarshipunion.com/tmu-graduate-scholarships-2027-in-taiwan/",
+    "tags": [
+      "master",
+      "scholarship"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "Scholarship Union (Masters)",
+    "discovered_at": "2026-12-28",
+    "summary": "TMU Graduate Admissions 2027 closes on 27 January 2027. Foreign nationals can apply for master’s and PhD programmes. Check the requirements."
+  },
+  {
+    "id": "auto-8b2a28fe7e75",
+    "title": "FMJH Sophie Germain Scholarship 2027 in France",
+    "institution": "Scholarship Union",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "MSc",
+    "funding": "Check Portal",
+    "deadline": "2027-01-24",
+    "url": "https://scholarshipunion.com/fmjh-sophie-germain-scholarship-2027-france/",
+    "tags": [
+      "master",
+      "scholarship"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "Scholarship Union (Masters)",
+    "discovered_at": "2026-12-28",
+    "summary": "FMJH Sophie Germain Scholarship 2027: Apply by 24 January 2027 for a Mathematics and Applications master's in France. Check eligibility and benefits."
+  },
+  {
+    "id": "auto-d02297ff1345",
+    "title": "FIPDes Erasmus Mundus Scholarships 2027 in Europe and Ghana | Fully Funded",
+    "institution": "Scholarship Union",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "MSc / Direct PhD",
+    "funding": "Fully Funded / Stipend",
+    "deadline": "Check Portal",
+    "url": "https://scholarshipunion.com/fipdes-erasmus-mundus-scholarships-2027/",
+    "tags": [
+      "master",
+      "scholarship",
+      "fully funded"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Optional",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "Scholarship Union (Fully Funded)",
+    "discovered_at": "2026-12-28",
+    "summary": "Erasmus Mundus Scholarships 2027 are open to applicants of all nationalities with a Bachelor's or Master's degree. Explore the funding and eligibility."
+  },
+  {
+    "id": "auto-8ef650b635d7",
+    "title": "EUI Policy Leader Fellowship 2027–2028 in Italy | Fully Funded",
+    "institution": "Scholarship Union",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "MSc / Direct PhD",
+    "funding": "Fully Funded / Stipend",
+    "deadline": "2027-02-22",
+    "url": "https://scholarshipunion.com/eui-policy-leader-fellowship/",
+    "tags": [
+      "fellowship",
+      "fully funded"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "Scholarship Union (Fully Funded)",
+    "discovered_at": "2026-12-28",
+    "summary": "STG Policy Leader Fellowship 2027 is fully funded and open to all nationalities. Deadline: 22 February 2027. Check eligibility and how to apply."
+  },
+  {
+    "id": "auto-28475d019c69",
+    "title": "QUARMEN Scholarships 2027 in Europe | Fully Funded",
+    "institution": "Scholarship Union",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "MSc / Direct PhD",
+    "funding": "Fully Funded / Stipend",
+    "deadline": "2027-03-31",
+    "url": "https://scholarshipunion.com/quarmen-scholarships-2027-in-europe/",
+    "tags": [
+      "scholarship",
+      "fully funded"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "Scholarship Union (Fully Funded)",
+    "discovered_at": "2026-12-28",
+    "summary": "QUARMEN Scholarships 2027 are fully funded and open to students of any nationality. The deadline is 31 March 2027. Explore the requirements and apply."
+  },
+  {
+    "id": "auto-3903707e5403",
+    "title": "BlueDot Deep Field Fellowship 2027 in USA | Fully Funded",
+    "institution": "Scholarship Union",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "MSc / Direct PhD",
+    "funding": "Fully Funded / Stipend",
+    "deadline": "Check Portal",
+    "url": "https://scholarshipunion.com/bluedot-deep-field-fellowship-2027-usa/",
+    "tags": [
+      "fellowship",
+      "fully funded"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "Scholarship Union (Fully Funded)",
+    "discovered_at": "2026-12-28",
+    "summary": "BlueDot Deep Field Fellowship 2027: apply by 24 Jan for the first round. Open to applicants worldwide interested in AI safety. Explore the details."
+  },
+  {
+    "id": "auto-2b861109a9ee",
+    "title": "UNSW Graduate Scholarships in Australia 2027 | Fully Funded",
+    "institution": "OpportunitiesCircle",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "MSc / Fellowship",
+    "funding": "Fully Funded / Stipend",
+    "deadline": "Check Portal",
+    "url": "https://www.opportunitiescircle.com/unsw-graduate-scholarships-in-australia/",
+    "tags": [
+      "master",
+      "scholarship",
+      "fully funded"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Optional",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "OpportunitiesCircle (Fully Funded Scholarships & Fellowships)",
+    "discovered_at": "2026-12-28",
+    "summary": "The University of New South Wales offers UNSW Graduate Scholarships in Australia 2027. The applications are open for all International students from around the globe. Students interested in pursuing a Master’s or Doctoral Degree are encouraged to apply for these graduate scholarships at the University of New South Wales. The UNSW is currently offering fully […] The post UNSW Graduate Scholarships "
+  },
+  {
+    "id": "auto-1498ba21d897",
+    "title": "Illinois Wesleyan University International Students Scholarships",
+    "institution": "Scholars4Dev",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "MSc / PhD",
+    "funding": "Check Portal",
+    "deadline": "2027-03-15",
+    "url": "https://www.scholars4dev.com/illinois-wesleyan-university-international-students-scholarships/",
+    "tags": [
+      "scholarship"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Optional",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "Scholars4Dev (International Fully Funded MSc/PhD)",
+    "discovered_at": "2026-12-28",
+    "summary": "2027 Illinois Wesleyan University Scholarships are open to international students from all countries. The merit scholarships of US$15,000 to US$38,000 a year and two full-tuition President's Scholarships are towards a Bachelor's degree at Illinois Wesleyan University in the USA. The preferred deadline is 15 March 2027 for courses starting Fall 2027. Read more » The post Illinois Wesleyan Universit"
+  },
+  {
+    "id": "auto-111fda1333e0",
+    "title": "Top 10 Scholarships in Belgium for International Students",
+    "institution": "Scholars4Dev",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "MSc / PhD",
+    "funding": "Check Portal",
+    "deadline": "Check Portal",
+    "url": "https://www.scholars4dev.com/top-10-scholarships-in-belgium-for-international-students/",
+    "tags": [
+      "scholarship"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "Scholars4Dev (International Fully Funded MSc/PhD)",
+    "discovered_at": "2026-12-28",
+    "summary": "Do you want to study in Belgium in 2027? Know more about the top scholarships in Belgium for international students, from the Belgian and Flemish governments, Belgian universities and foundations. Read more » The post Top 10 Scholarships in Belgium for International Students first appeared on Scholars4DeV ."
+  },
+  {
+    "id": "auto-602489781893",
+    "title": "New Scholarships in Belgium, Japan, the UK and the USA",
+    "institution": "Scholars4Dev",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "MSc / PhD",
+    "funding": "Check Portal",
+    "deadline": "Check Portal",
+    "url": "https://www.scholars4dev.com/new-scholarships-in-belgium-japan-the-uk-and-the-usa/",
+    "tags": [
+      "master",
+      "scholarship"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Optional",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "Scholars4Dev (International Fully Funded MSc/PhD)",
+    "discovered_at": "2026-12-28",
+    "summary": "The latest scholarships added or updated on Scholars4Dev, with the most generous and most widely open first. UNICAF Scholarships for Online Degrees at UK Universities UNICAF Do you want to pursue a UK Master’s degree online? More than $100 million worth of Unicaf scholarships have been awarded to over 80,000 students around the world so […] The post New Scholarships in Belgium, Japan, the UK and t"
+  },
+  {
     "id": "auto-0e1f2cf9dd9a",
     "title": "IMPRS-µLife PhD Position 2027 in Germany | Fully Funded",
     "institution": "Scholarship Union",
