@@ -1,5 +1,347 @@
 [
   {
+    "id": "auto-6b3f86f44d87",
+    "title": "NIAS Individual Fellowship 2028 in Netherlands | Paid",
+    "institution": "Scholarship Union",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "Research Fellowship",
+    "funding": "Fully Funded / Stipend",
+    "deadline": "2027-03-15",
+    "url": "https://scholarshipunion.com/nias-individual-fellowship-2028-netherlands/",
+    "tags": [
+      "fellowship"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "Scholarship Union (Fellowships)",
+    "discovered_at": "2026-12-31",
+    "summary": "NIAS Individual Fellowship 2028: deadline 15 March 2027, for humanities and social sciences scholars with three years' post-PhD research. See how to apply."
+  },
+  {
+    "id": "auto-9869347d52cc",
+    "title": "Theories of Architecture Fellowship Program 2027 in Netherlands | Paid",
+    "institution": "Scholarship Union",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "Research Fellowship",
+    "funding": "Fully Funded / Stipend",
+    "deadline": "2027-01-15",
+    "url": "https://scholarshipunion.com/theories-of-architecture-fellowship-program/",
+    "tags": [
+      "fellowship"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "Scholarship Union (Fellowships)",
+    "discovered_at": "2026-12-31",
+    "summary": "Theories of Architecture Fellowship Program 2027: up to 4,000 EUR for a two-week Delft residency. Deadline 15 January 2027. Scholars and practitioners, apply!"
+  },
+  {
+    "id": "auto-760ea4b56f20",
+    "title": "VinUni Research Emerging Fellowship 2027 in Vietnam | Paid",
+    "institution": "Scholarship Union",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "Direct PhD",
+    "funding": "Fully Funded / Stipend",
+    "deadline": "2027-02-28",
+    "url": "https://scholarshipunion.com/vinuni-research-emerging-fellowship-2027/",
+    "tags": [
+      "fellowship"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "Scholarship Union (PhD)",
+    "discovered_at": "2026-12-31",
+    "summary": "VinUni Research Emerging Fellowship 2027: a 2 to 6 month research stay in Hanoi for doctoral candidates and doctorate holders. Round 1 deadline: 28 February 2027. Apply now."
+  },
+  {
+    "id": "auto-de3c1c2e0070",
+    "title": "MUC Chinese Government Scholarship 2027 in China | Fully Funded",
+    "institution": "Scholarship Union",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "MSc",
+    "funding": "Fully Funded / Stipend",
+    "deadline": "2027-01-31",
+    "url": "https://scholarshipunion.com/muc-chinese-government-scholarship-2027/",
+    "tags": [
+      "master",
+      "scholarship",
+      "fully funded"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "Scholarship Union (Masters)",
+    "discovered_at": "2026-12-31",
+    "summary": "MUC Chinese Government Scholarship 2027: master's and PhD study in Beijing, China. Deadline 31 January 2027. Open to non-Chinese citizens. Apply now!"
+  },
+  {
+    "id": "auto-11c697d1abac",
+    "title": "Taiwan International Graduate Program 2027 in Taiwan | Fully Funded",
+    "institution": "Scholarship Union",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "MSc / Direct PhD",
+    "funding": "Fully Funded / Stipend",
+    "deadline": "2027-02-01",
+    "url": "https://scholarshipunion.com/taiwan-international-graduate-program-2027/",
+    "tags": [
+      "fully funded"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "Scholarship Union (Fully Funded)",
+    "discovered_at": "2026-12-31",
+    "summary": "Taiwan International Graduate Program 2027: PhD in English with Academia Sinica, open worldwide. Apply online by 1 February 2027. Check the 14 programs now."
+  },
+  {
+    "id": "auto-750128368070",
+    "title": "MPGC PhD Position 2027 in Germany | Fully Funded",
+    "institution": "Scholarship Union",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "MSc / Direct PhD",
+    "funding": "Fully Funded / Stipend",
+    "deadline": "2027-01-31",
+    "url": "https://scholarshipunion.com/mpgc-phd-position-2027-germany/",
+    "tags": [
+      "master",
+      "fully funded"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "Scholarship Union (Fully Funded)",
+    "discovered_at": "2026-12-31",
+    "summary": "MPGC PhD Position 2026: fully funded PhD posts in Mainz, Germany. Deadline 31 January 2027. Open to Master's graduates of all nationalities. Apply today!"
+  },
+  {
+    "id": "auto-de04ba7b1061",
+    "title": "Perimeter Scholars International Program 2027-2028 in Canada | Fully Funded",
+    "institution": "Scholarship Union",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "MSc / Direct PhD",
+    "funding": "Fully Funded / Stipend",
+    "deadline": "2027-01-24",
+    "url": "https://scholarshipunion.com/perimeter-scholars-international-program/",
+    "tags": [
+      "master",
+      "fully funded"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Optional",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "Scholarship Union (Fully Funded)",
+    "discovered_at": "2026-12-31",
+    "summary": "Perimeter Scholars International Program 2027-2028: fully funded master's in physics in Canada. Apply by 24 January 2027 with a physics or math degree. Check the details now."
+  },
+  {
+    "id": "auto-25289a407af1",
+    "title": "NL MPP Scholarship 2027 in Netherlands | Fully Funded",
+    "institution": "Scholarship Union",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "MSc / Direct PhD",
+    "funding": "Fully Funded / Stipend",
+    "deadline": "2027-02-01",
+    "url": "https://scholarshipunion.com/nl-mpp-scholarship-2027/",
+    "tags": [
+      "master",
+      "scholarship",
+      "fully funded"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "Scholarship Union (Fully Funded)",
+    "discovered_at": "2026-12-31",
+    "summary": "NL MPP Scholarship 2027: fully funded master's in the Netherlands. Deadline 1 February 2027. For non-EU students. Check if you qualify and apply."
+  },
+  {
+    "id": "auto-2dde4b005d7e",
+    "title": "Maritime Global Scholars Initiative 2027 in Canada (Remote)| Fully Funded",
+    "institution": "Scholarship Union",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "MSc / Direct PhD",
+    "funding": "Fully Funded / Stipend",
+    "deadline": "Check Portal",
+    "url": "https://scholarshipunion.com/maritime-global-scholars-initiative-2027/",
+    "tags": [
+      "fully funded"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "Scholarship Union (Fully Funded)",
+    "discovered_at": "2026-12-31",
+    "summary": "Maritime Global Scholars Initiative 2027: up to 100% tuition for online diplomas at Maritime College. Free to apply for those 18+ in eligible countries. Find out more."
+  },
+  {
+    "id": "auto-19faaad9a74c",
+    "title": "GIGA International Summer School 2027 in Germany | Fully Funded",
+    "institution": "Scholarship Union",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "MSc / Direct PhD",
+    "funding": "Fully Funded / Stipend",
+    "deadline": "2027-01-15",
+    "url": "https://scholarshipunion.com/giga-international-summer-school-2027/",
+    "tags": [
+      "fully funded"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "Scholarship Union (Fully Funded)",
+    "discovered_at": "2026-12-31",
+    "summary": "GIGA International Summer School 2027: fully funded. Deadline 15 January 2027. Open to PhD candidates in Brazil, Tanzania, Indonesia or Germany. Apply now."
+  },
+  {
+    "id": "auto-d2f04cc6bbf3",
+    "title": "HumAngle Strengthening Community Journalism and Human Rights Advocacy in Northern Nigeria Fellowship 2027",
+    "institution": "OpportunityDesk",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "Fellowship / MSc",
+    "funding": "Fully Funded / Stipend",
+    "deadline": "2027-01-08",
+    "url": "https://opportunitydesk.org/2026/12/30/scoja-fellowship-2027/",
+    "tags": [
+      "fellowship"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "OpportunityDesk (Global Fellowships & Research Internships)",
+    "discovered_at": "2026-12-31",
+    "summary": "Deadline: January 8, 2027 Applications are open for the Strengthening Community Journalism and Human Rights Advocacy in Northern Nigeria Fellowship 2027. With the aim of promoting accountability for human rights violations in rural contexts and locally-led solutions to various gaps in Northern Nigeria, the Fellowship will empower community journalists and advocates with techniques to strengthen [."
+  },
+  {
+    "id": "auto-2354d1bec69e",
+    "title": "FutureHouse Millennium Fellowship Program 2027 ($250,000 stipend)",
+    "institution": "OpportunityDesk",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "Fellowship / MSc",
+    "funding": "Fully Funded / Stipend",
+    "deadline": "2027-02-19",
+    "url": "https://opportunitydesk.org/2026/12/31/futurehouse-millennium-fellowship-program-2027/",
+    "tags": [
+      "fellowship"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "OpportunityDesk (Global Fellowships & Research Internships)",
+    "discovered_at": "2026-12-31",
+    "summary": "Deadline: February 19, 2027 Applications are open for the FutureHouse Millennium Fellowship Program 2027. The FutureHouse Fellowship program supports exceptional scientists charting their own paths using AI to make rigorous scientific discoveries. The face of science today is changing under our feet, primarily as a result of rapid improvements in the scientific reasoning abilities of large [...]"
+  },
+  {
+    "id": "auto-165d12014c15",
+    "title": "Masakhane Research Foundation Principal Investigator (PI) Fellowship 2027 (up to $10,000)",
+    "institution": "OpportunityDesk",
+    "country": "Global",
+    "track": "Global",
+    "degree_type": "Fellowship / MSc",
+    "funding": "Fully Funded / Stipend",
+    "deadline": "2027-01-18",
+    "url": "https://opportunitydesk.org/2026/12/31/masakhane-research-foundation-pi-fellowship-2027/",
+    "tags": [
+      "fellowship"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "OpportunityDesk (Global Fellowships & Research Internships)",
+    "discovered_at": "2026-12-31",
+    "summary": "Deadline: January 18, 2027 Applications are open for the Masakhane Research Foundation Principal Investigator (PI) Fellowship 2027. The Fellowship is a paid research fellowship for 10 early-career African researchers who are already working on natural language processing (NLP) for African languages. Each fellow leads their own research project for eight months, from January to August [...]"
+  },
+  {
+    "id": "auto-f4a979a8fbe4",
+    "title": "Erasmus Mundus Marine Biotechnology Scholarships Offer €1,400 a Month in 2027 - The Voice of Africa",
+    "institution": "Google News Scout",
+    "country": "Europe",
+    "track": "Europe",
+    "degree_type": "Direct PhD / Fellowship",
+    "funding": "Check Portal",
+    "deadline": "Check Portal",
+    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOaXpwNFBhazJQZElYRDYydjkyX1phUkJyckFMSnAwa1Ixa2NOa2NWYnJkN2lsU2lRdDZoaWhDOFB6V2NCWVVENFlEZW1tOXprdHp6VUhaTkFVUEhMZElDRENiLVlRN3NibUp0Q2o0NjNEbFh1QnBZX2hqbDVQMFZKUGQ5QWRRaEpQbUhKUlUxV2NyMlN1TzhPTGVUbTFnbnFkX2VCSEh6aw?oc=5",
+    "tags": [
+      "scholarship"
+    ],
+    "requirements": {
+      "min_cgpa": null,
+      "english": "Check Portal",
+      "gre": "Not Specified",
+      "moi_accepted": false
+    },
+    "checklist_template": "eu_ms_phd",
+    "source": "Google News Scout (IMPRS / EPFL / ETH / KAUST / SINGA Calls)",
+    "discovered_at": "2026-12-31",
+    "summary": "Erasmus Mundus Marine Biotechnology Scholarships Offer €1,400 a Month in 2027 The Voice of Africa"
+  },
+  {
     "id": "auto-5b5df661082a",
     "title": "USTB Chinese Government Scholarship 2027 in China | Fully Funded",
     "institution": "Scholarship Union",
